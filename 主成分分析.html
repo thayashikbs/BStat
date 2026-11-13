@@ -371,15 +371,17 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
             <section class="normal" id="section-">
 <div id="主成分分析" class="section level1 hasAnchor" number="10">
 <h1><span class="header-section-number">10</span> 主成分分析<a href="主成分分析.html#主成分分析" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<!-- 2026.11.07 Claude: 2026年度版として整備. 共通部分 (冒頭の説明, USArrests による分散共分散行列と相関行列の比較, 主成分負荷量・主成分得点・バイプロット, 計算結果の確認, princomp() と prcomp() の違い, 固有値1の目安) は FDS2026版 110-pca.Rmd に合わせ, データ部分は BS の R演習 (R_pca_dist.R, 2026-11-07 版) の USArrests, 従業員評価データ (testdat_jap.csv), 従業員評価データ2 (employee_scores_raw.csv) とした. BS2025版からの主な変更: 章独自の setup チャンクを削除 (index.Rmd の設定を使う), 節の構成を R演習スクリプトの順 (USArrests → 従業員評価 → 従業員評価2) に, 作図での Mac 専用フォント指定 (family = "HiraKakuProN-W3") を削除, 従業員評価データ2 (標準化の有無の比較) の節を追加 -->
+<!-- 2026.11.07 Claude: 2026年度版として整備. 共通部分 (冒頭の説明, USArrests による分散共分散行列と相関行列の比較, 主成分負荷量・主成分得点・バイプロット, 計算結果の確認, princomp() と prcomp() の違い, 固有値1の目安) は FDS2026版 110-pca.Rmd に合わせ, データ部分は BS の R演習 (R_pca_dist.R, 2026-11-07 版) の USArrests, 従業員評価データ (testdat_jap.csv), 従業員評価データ2 (employee_scores_raw.csv) とした. BS2025版からの主な変更: 章独自の setup チャンクを削除 (index.Rmd の設定を使う), 節の構成を R演習スクリプトの順 (USArrests → 従業員評価 → 従業員評価2) に, 作図での Mac 専用フォント指定 (family = "HiraKakuProN-W3") を削除, 従業員評価データ2 (標準化の有無の比較) の節を追加 . 2026.11.13 Claude: 冒頭の princomp()/prcomp() の説明を, 計算方法 (固有値分解/特異値分解) の違いが分かる形に修正し, 「(参考) 固有値分解と特異値分解」を追加 (FDS と共通) -->
 <p>主成分分析 (principal component analysis, PCA) は, 互いに相関のある多数の変数を, 情報の損失をできるだけ小さくしながら, 互いに無相関な少数の合成変数 (主成分) に集約する手法である.
 第1主成分は, 変数の線形結合のうち分散が最大となるもの, 第2主成分は, 第1主成分と無相関なもののうち分散が最大となるもの, … と順に定められる.
 主成分の係数を<strong>主成分負荷量</strong>, 各個体の主成分の値を<strong>主成分得点</strong>と呼ぶ.</p>
 <p>R では, 標準パッケージの関数<code>princomp()</code>と<code>prcomp()</code>で実行できる.</p>
 <ul>
-<li><code>princomp()</code>: 分散を n で割って計算する. 引数 <code>cor = TRUE</code> で相関行列に対する PCA</li>
-<li><code>prcomp()</code>: 不偏分散 (n − 1 で割る) を使う. 引数 <code>scale. = TRUE</code> で相関行列に対する PCA (各変数を標準化してから PCA). 計算精度の点で, こちらが推奨される</li>
+<li><code>princomp()</code>: 分散共分散行列 (引数 <code>cor = TRUE</code> なら相関行列) を<strong>固有値分解</strong>して計算する. 分散は n で割る.</li>
+<li><code>prcomp()</code>: 中心化した (引数 <code>scale. = TRUE</code> なら標準化もした) データ行列を<strong>特異値分解 (SVD)</strong> して計算する. 分散は n − 1 で割る (不偏分散).</li>
 </ul>
+<p>両者の主成分負荷量は (符号を除いて) 一致し, 寄与率も同じである. 違うのは主成分の標準偏差 (n と n − 1 の違いによる) だけである.
+R のヘルプでは, 数値計算の精度の点で <code>prcomp()</code> (特異値分解) が推奨されている. また, <code>princomp()</code> は変数の数が個体数より多い場合には使えない.</p>
 <p>本章の内容は, 授業の R 演習スクリプト <code>R_pca_dist.R</code> に対応する.</p>
 <div id="分散共分散行列か-相関行列か-usarrests" class="section level2 hasAnchor" number="10.1">
 <h2><span class="header-section-number">10.1</span> 分散共分散行列か, 相関行列か: USArrests<a href="主成分分析.html#分散共分散行列か-相関行列か-usarrests" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -599,6 +601,25 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p><code>princomp()</code> と <code>prcomp()</code> では, 主成分負荷量・主成分得点の符号が逆になっている主成分がある.
 主成分の符号は一意に定まらない (負荷量ベクトルの向きを反転させても, 分散や他の主成分との無相関性は変わらない) ので, 解釈しやすい向きに読み替えて良い.
 また, <code>prcomp()</code> は不偏分散を使うので, 主成分の標準偏差の値も少し異なる (寄与率は同じ).</p>
+<p>(参考) <strong>固有値分解と特異値分解</strong></p>
+<p><code>princomp()</code> は分散共分散行列の固有値分解, <code>prcomp()</code> はデータ行列の特異値分解で計算するが, 得られる主成分は同じである.
+中心化したデータ行列 <span class="math inline">\(X\)</span> (<span class="math inline">\(n \times p\)</span>) を <span class="math inline">\(X = UDV&#39;\)</span> と特異値分解すると,
+<span class="math inline">\(V\)</span> の列が主成分負荷量 (分散共分散行列の固有ベクトル), <span class="math inline">\(XV = UD\)</span> が主成分得点, <span class="math inline">\(D^2/(n-1)\)</span> が固有値 (主成分の分散) になる.
+分散共分散行列 <span class="math inline">\(X&#39;X/(n-1)\)</span> を明示的に作らずに計算できるので, 数値計算の誤差が小さい.</p>
+<div class="sourceCode" id="cb281"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb281-1"><a href="主成分分析.html#cb281-1" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">scale</span>(tokuten, <span class="at">scale =</span> <span class="cn">FALSE</span>)  <span class="co"># 中心化したデータ行列</span></span>
+<span id="cb281-2"><a href="主成分分析.html#cb281-2" tabindex="-1"></a>e <span class="ot">&lt;-</span> <span class="fu">eigen</span>(<span class="fu">cov</span>(X))  <span class="co"># 分散共分散行列の固有値分解</span></span>
+<span id="cb281-3"><a href="主成分分析.html#cb281-3" tabindex="-1"></a>sv <span class="ot">&lt;-</span> <span class="fu">svd</span>(X)  <span class="co"># データ行列の特異値分解 X = UDV&#39;</span></span>
+<span id="cb281-4"><a href="主成分分析.html#cb281-4" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cbind</span>(固有ベクトル <span class="ot">=</span> e<span class="sc">$</span>vectors[, <span class="dv">1</span>], <span class="at">V =</span> sv<span class="sc">$</span>v[, <span class="dv">1</span>]), <span class="dv">3</span>)  <span class="co"># 第1主成分負荷量 (符号を除いて一致)</span></span>
+<span id="cb281-5"><a href="主成分分析.html#cb281-5" tabindex="-1"></a><span class="co">#&gt;      固有ベクトル      V</span></span>
+<span id="cb281-6"><a href="主成分分析.html#cb281-6" tabindex="-1"></a><span class="co">#&gt; [1,]        0.032 -0.032</span></span>
+<span id="cb281-7"><a href="主成分分析.html#cb281-7" tabindex="-1"></a><span class="co">#&gt; [2,]        0.227 -0.227</span></span>
+<span id="cb281-8"><a href="主成分分析.html#cb281-8" tabindex="-1"></a><span class="co">#&gt; [3,]       -0.510  0.510</span></span>
+<span id="cb281-9"><a href="主成分分析.html#cb281-9" tabindex="-1"></a><span class="co">#&gt; [4,]       -0.591  0.591</span></span>
+<span id="cb281-10"><a href="主成分分析.html#cb281-10" tabindex="-1"></a><span class="co">#&gt; [5,]       -0.582  0.582</span></span>
+<span id="cb281-11"><a href="主成分分析.html#cb281-11" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(固有値 <span class="ot">=</span> e<span class="sc">$</span>values, <span class="st">`</span><span class="at">D^2/(n-1)</span><span class="st">`</span> <span class="ot">=</span> sv<span class="sc">$</span>d<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span>(<span class="fu">nrow</span>(X) <span class="sc">-</span> <span class="dv">1</span>)), <span class="dv">3</span>)</span>
+<span id="cb281-12"><a href="主成分分析.html#cb281-12" tabindex="-1"></a><span class="co">#&gt;             [,1]   [,2]   [,3] [,4]  [,5]</span></span>
+<span id="cb281-13"><a href="主成分分析.html#cb281-13" tabindex="-1"></a><span class="co">#&gt; 固有値    175.24 57.392 25.174 9.94 2.783</span></span>
+<span id="cb281-14"><a href="主成分分析.html#cb281-14" tabindex="-1"></a><span class="co">#&gt; D^2/(n-1) 175.24 57.392 25.174 9.94 2.783</span></span></code></pre></div>
 </div>
 </div>
 <div id="標準化するか-しないか-従業員評価データ2" class="section level2 hasAnchor" number="10.3">
@@ -613,117 +634,117 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   OTHrs: 残業時間 (月間, 時間), RetLik: 定着意向 (値が高いほど離職の可能性が低い)
 employee_scores.csv: 同じデータの各項目を, 平均50, 標準偏差10 に換算した偏差値形式のデータ</code></pre>
 <p><code>employee_scores_raw.csv</code> は元の単位のデータで, 時間で測った項目と点数の項目が混在している.</p>
-<div class="sourceCode" id="cb282"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb282-1"><a href="主成分分析.html#cb282-1" tabindex="-1"></a>emp_raw <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/employee_scores_raw.csv&quot;</span>)</span>
-<span id="cb282-2"><a href="主成分分析.html#cb282-2" tabindex="-1"></a>emp_raw <span class="ot">&lt;-</span> emp_raw[, <span class="sc">-</span><span class="dv">1</span>]  <span class="co"># 第1列 (ID) を除去</span></span>
-<span id="cb282-3"><a href="主成分分析.html#cb282-3" tabindex="-1"></a><span class="fu">summary</span>(emp_raw)</span>
-<span id="cb282-4"><a href="主成分分析.html#cb282-4" tabindex="-1"></a><span class="co">#&gt;     JobPerf        TechSkill       CommSkill       TeamScore     </span></span>
-<span id="cb282-5"><a href="主成分分析.html#cb282-5" tabindex="-1"></a><span class="co">#&gt;  Min.   :51.00   Min.   :42.00   Min.   :38.00   Min.   : 53.00  </span></span>
-<span id="cb282-6"><a href="主成分分析.html#cb282-6" tabindex="-1"></a><span class="co">#&gt;  1st Qu.:64.00   1st Qu.:60.00   1st Qu.:55.00   1st Qu.: 69.00  </span></span>
-<span id="cb282-7"><a href="主成分分析.html#cb282-7" tabindex="-1"></a><span class="co">#&gt;  Median :70.00   Median :66.00   Median :59.00   Median : 75.00  </span></span>
-<span id="cb282-8"><a href="主成分分析.html#cb282-8" tabindex="-1"></a><span class="co">#&gt;  Mean   :70.04   Mean   :64.77   Mean   :59.61   Mean   : 74.54  </span></span>
-<span id="cb282-9"><a href="主成分分析.html#cb282-9" tabindex="-1"></a><span class="co">#&gt;  3rd Qu.:76.00   3rd Qu.:70.00   3rd Qu.:65.00   3rd Qu.: 80.00  </span></span>
-<span id="cb282-10"><a href="主成分分析.html#cb282-10" tabindex="-1"></a><span class="co">#&gt;  Max.   :92.00   Max.   :84.00   Max.   :76.00   Max.   :101.00  </span></span>
-<span id="cb282-11"><a href="主成分分析.html#cb282-11" tabindex="-1"></a><span class="co">#&gt;     LeadPot          JobSat          WLBal          TrainHrs    </span></span>
-<span id="cb282-12"><a href="主成分分析.html#cb282-12" tabindex="-1"></a><span class="co">#&gt;  Min.   :25.00   Min.   :51.00   Min.   :35.00   Min.   : 0.00  </span></span>
-<span id="cb282-13"><a href="主成分分析.html#cb282-13" tabindex="-1"></a><span class="co">#&gt;  1st Qu.:43.00   1st Qu.:64.75   1st Qu.:57.75   1st Qu.: 4.00  </span></span>
-<span id="cb282-14"><a href="主成分分析.html#cb282-14" tabindex="-1"></a><span class="co">#&gt;  Median :49.00   Median :70.00   Median :63.00   Median : 5.00  </span></span>
-<span id="cb282-15"><a href="主成分分析.html#cb282-15" tabindex="-1"></a><span class="co">#&gt;  Mean   :48.24   Mean   :69.42   Mean   :63.50   Mean   : 5.09  </span></span>
-<span id="cb282-16"><a href="主成分分析.html#cb282-16" tabindex="-1"></a><span class="co">#&gt;  3rd Qu.:53.25   3rd Qu.:74.00   3rd Qu.:69.00   3rd Qu.: 6.00  </span></span>
-<span id="cb282-17"><a href="主成分分析.html#cb282-17" tabindex="-1"></a><span class="co">#&gt;  Max.   :69.00   Max.   :86.00   Max.   :98.00   Max.   :11.00  </span></span>
-<span id="cb282-18"><a href="主成分分析.html#cb282-18" tabindex="-1"></a><span class="co">#&gt;      OTHrs           RetLik      </span></span>
-<span id="cb282-19"><a href="主成分分析.html#cb282-19" tabindex="-1"></a><span class="co">#&gt;  Min.   : 5.00   Min.   : 56.00  </span></span>
-<span id="cb282-20"><a href="主成分分析.html#cb282-20" tabindex="-1"></a><span class="co">#&gt;  1st Qu.:17.75   1st Qu.: 73.00  </span></span>
-<span id="cb282-21"><a href="主成分分析.html#cb282-21" tabindex="-1"></a><span class="co">#&gt;  Median :21.00   Median : 80.00  </span></span>
-<span id="cb282-22"><a href="主成分分析.html#cb282-22" tabindex="-1"></a><span class="co">#&gt;  Mean   :20.71   Mean   : 79.50  </span></span>
-<span id="cb282-23"><a href="主成分分析.html#cb282-23" tabindex="-1"></a><span class="co">#&gt;  3rd Qu.:25.00   3rd Qu.: 86.25  </span></span>
-<span id="cb282-24"><a href="主成分分析.html#cb282-24" tabindex="-1"></a><span class="co">#&gt;  Max.   :32.00   Max.   :111.00</span></span>
-<span id="cb282-25"><a href="主成分分析.html#cb282-25" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">apply</span>(emp_raw, <span class="dv">2</span>, sd), <span class="dv">1</span>)  <span class="co"># 項目によって散らばりの大きさが大きく異なる</span></span>
-<span id="cb282-26"><a href="主成分分析.html#cb282-26" tabindex="-1"></a><span class="co">#&gt;   JobPerf TechSkill CommSkill TeamScore   LeadPot    JobSat     WLBal  TrainHrs </span></span>
-<span id="cb282-27"><a href="主成分分析.html#cb282-27" tabindex="-1"></a><span class="co">#&gt;       8.4       8.1       7.5       9.7       9.0       7.2       9.9       2.0 </span></span>
-<span id="cb282-28"><a href="主成分分析.html#cb282-28" tabindex="-1"></a><span class="co">#&gt;     OTHrs    RetLik </span></span>
-<span id="cb282-29"><a href="主成分分析.html#cb282-29" tabindex="-1"></a><span class="co">#&gt;       5.0      10.4</span></span></code></pre></div>
+<div class="sourceCode" id="cb283"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb283-1"><a href="主成分分析.html#cb283-1" tabindex="-1"></a>emp_raw <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/employee_scores_raw.csv&quot;</span>)</span>
+<span id="cb283-2"><a href="主成分分析.html#cb283-2" tabindex="-1"></a>emp_raw <span class="ot">&lt;-</span> emp_raw[, <span class="sc">-</span><span class="dv">1</span>]  <span class="co"># 第1列 (ID) を除去</span></span>
+<span id="cb283-3"><a href="主成分分析.html#cb283-3" tabindex="-1"></a><span class="fu">summary</span>(emp_raw)</span>
+<span id="cb283-4"><a href="主成分分析.html#cb283-4" tabindex="-1"></a><span class="co">#&gt;     JobPerf        TechSkill       CommSkill       TeamScore     </span></span>
+<span id="cb283-5"><a href="主成分分析.html#cb283-5" tabindex="-1"></a><span class="co">#&gt;  Min.   :51.00   Min.   :42.00   Min.   :38.00   Min.   : 53.00  </span></span>
+<span id="cb283-6"><a href="主成分分析.html#cb283-6" tabindex="-1"></a><span class="co">#&gt;  1st Qu.:64.00   1st Qu.:60.00   1st Qu.:55.00   1st Qu.: 69.00  </span></span>
+<span id="cb283-7"><a href="主成分分析.html#cb283-7" tabindex="-1"></a><span class="co">#&gt;  Median :70.00   Median :66.00   Median :59.00   Median : 75.00  </span></span>
+<span id="cb283-8"><a href="主成分分析.html#cb283-8" tabindex="-1"></a><span class="co">#&gt;  Mean   :70.04   Mean   :64.77   Mean   :59.61   Mean   : 74.54  </span></span>
+<span id="cb283-9"><a href="主成分分析.html#cb283-9" tabindex="-1"></a><span class="co">#&gt;  3rd Qu.:76.00   3rd Qu.:70.00   3rd Qu.:65.00   3rd Qu.: 80.00  </span></span>
+<span id="cb283-10"><a href="主成分分析.html#cb283-10" tabindex="-1"></a><span class="co">#&gt;  Max.   :92.00   Max.   :84.00   Max.   :76.00   Max.   :101.00  </span></span>
+<span id="cb283-11"><a href="主成分分析.html#cb283-11" tabindex="-1"></a><span class="co">#&gt;     LeadPot          JobSat          WLBal          TrainHrs    </span></span>
+<span id="cb283-12"><a href="主成分分析.html#cb283-12" tabindex="-1"></a><span class="co">#&gt;  Min.   :25.00   Min.   :51.00   Min.   :35.00   Min.   : 0.00  </span></span>
+<span id="cb283-13"><a href="主成分分析.html#cb283-13" tabindex="-1"></a><span class="co">#&gt;  1st Qu.:43.00   1st Qu.:64.75   1st Qu.:57.75   1st Qu.: 4.00  </span></span>
+<span id="cb283-14"><a href="主成分分析.html#cb283-14" tabindex="-1"></a><span class="co">#&gt;  Median :49.00   Median :70.00   Median :63.00   Median : 5.00  </span></span>
+<span id="cb283-15"><a href="主成分分析.html#cb283-15" tabindex="-1"></a><span class="co">#&gt;  Mean   :48.24   Mean   :69.42   Mean   :63.50   Mean   : 5.09  </span></span>
+<span id="cb283-16"><a href="主成分分析.html#cb283-16" tabindex="-1"></a><span class="co">#&gt;  3rd Qu.:53.25   3rd Qu.:74.00   3rd Qu.:69.00   3rd Qu.: 6.00  </span></span>
+<span id="cb283-17"><a href="主成分分析.html#cb283-17" tabindex="-1"></a><span class="co">#&gt;  Max.   :69.00   Max.   :86.00   Max.   :98.00   Max.   :11.00  </span></span>
+<span id="cb283-18"><a href="主成分分析.html#cb283-18" tabindex="-1"></a><span class="co">#&gt;      OTHrs           RetLik      </span></span>
+<span id="cb283-19"><a href="主成分分析.html#cb283-19" tabindex="-1"></a><span class="co">#&gt;  Min.   : 5.00   Min.   : 56.00  </span></span>
+<span id="cb283-20"><a href="主成分分析.html#cb283-20" tabindex="-1"></a><span class="co">#&gt;  1st Qu.:17.75   1st Qu.: 73.00  </span></span>
+<span id="cb283-21"><a href="主成分分析.html#cb283-21" tabindex="-1"></a><span class="co">#&gt;  Median :21.00   Median : 80.00  </span></span>
+<span id="cb283-22"><a href="主成分分析.html#cb283-22" tabindex="-1"></a><span class="co">#&gt;  Mean   :20.71   Mean   : 79.50  </span></span>
+<span id="cb283-23"><a href="主成分分析.html#cb283-23" tabindex="-1"></a><span class="co">#&gt;  3rd Qu.:25.00   3rd Qu.: 86.25  </span></span>
+<span id="cb283-24"><a href="主成分分析.html#cb283-24" tabindex="-1"></a><span class="co">#&gt;  Max.   :32.00   Max.   :111.00</span></span>
+<span id="cb283-25"><a href="主成分分析.html#cb283-25" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">apply</span>(emp_raw, <span class="dv">2</span>, sd), <span class="dv">1</span>)  <span class="co"># 項目によって散らばりの大きさが大きく異なる</span></span>
+<span id="cb283-26"><a href="主成分分析.html#cb283-26" tabindex="-1"></a><span class="co">#&gt;   JobPerf TechSkill CommSkill TeamScore   LeadPot    JobSat     WLBal  TrainHrs </span></span>
+<span id="cb283-27"><a href="主成分分析.html#cb283-27" tabindex="-1"></a><span class="co">#&gt;       8.4       8.1       7.5       9.7       9.0       7.2       9.9       2.0 </span></span>
+<span id="cb283-28"><a href="主成分分析.html#cb283-28" tabindex="-1"></a><span class="co">#&gt;     OTHrs    RetLik </span></span>
+<span id="cb283-29"><a href="主成分分析.html#cb283-29" tabindex="-1"></a><span class="co">#&gt;       5.0      10.4</span></span></code></pre></div>
 </div>
 <div id="分散共分散行列に対する-pca-標準化しない" class="section level3 unnumbered hasAnchor">
 <h3>分散共分散行列に対する PCA (標準化しない)<a href="主成分分析.html#分散共分散行列に対する-pca-標準化しない" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb283"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb283-1"><a href="主成分分析.html#cb283-1" tabindex="-1"></a>emp_pc_cov <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(emp_raw)</span>
-<span id="cb283-2"><a href="主成分分析.html#cb283-2" tabindex="-1"></a><span class="fu">summary</span>(emp_pc_cov)</span>
-<span id="cb283-3"><a href="主成分分析.html#cb283-3" tabindex="-1"></a><span class="co">#&gt; Importance of components:</span></span>
-<span id="cb283-4"><a href="主成分分析.html#cb283-4" tabindex="-1"></a><span class="co">#&gt;                            PC1     PC2     PC3     PC4     PC5     PC6     PC7</span></span>
-<span id="cb283-5"><a href="主成分分析.html#cb283-5" tabindex="-1"></a><span class="co">#&gt; Standard deviation     17.0059 11.4904 7.52855 6.96157 6.08481 5.65875 4.90989</span></span>
-<span id="cb283-6"><a href="主成分分析.html#cb283-6" tabindex="-1"></a><span class="co">#&gt; Proportion of Variance  0.4431  0.2023 0.08685 0.07426 0.05673 0.04907 0.03694</span></span>
-<span id="cb283-7"><a href="主成分分析.html#cb283-7" tabindex="-1"></a><span class="co">#&gt; Cumulative Proportion   0.4431  0.6454 0.73229 0.80655 0.86328 0.91235 0.94929</span></span>
-<span id="cb283-8"><a href="主成分分析.html#cb283-8" tabindex="-1"></a><span class="co">#&gt;                            PC8    PC9    PC10</span></span>
-<span id="cb283-9"><a href="主成分分析.html#cb283-9" tabindex="-1"></a><span class="co">#&gt; Standard deviation     4.36478 3.3894 1.59898</span></span>
-<span id="cb283-10"><a href="主成分分析.html#cb283-10" tabindex="-1"></a><span class="co">#&gt; Proportion of Variance 0.02919 0.0176 0.00392</span></span>
-<span id="cb283-11"><a href="主成分分析.html#cb283-11" tabindex="-1"></a><span class="co">#&gt; Cumulative Proportion  0.97848 0.9961 1.00000</span></span>
-<span id="cb283-12"><a href="主成分分析.html#cb283-12" tabindex="-1"></a><span class="fu">round</span>(emp_pc_cov<span class="sc">$</span>rotation[, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], <span class="dv">2</span>)</span>
-<span id="cb283-13"><a href="主成分分析.html#cb283-13" tabindex="-1"></a><span class="co">#&gt;             PC1   PC2</span></span>
-<span id="cb283-14"><a href="主成分分析.html#cb283-14" tabindex="-1"></a><span class="co">#&gt; JobPerf    0.29  0.34</span></span>
-<span id="cb283-15"><a href="主成分分析.html#cb283-15" tabindex="-1"></a><span class="co">#&gt; TechSkill  0.33  0.26</span></span>
-<span id="cb283-16"><a href="主成分分析.html#cb283-16" tabindex="-1"></a><span class="co">#&gt; CommSkill  0.32  0.24</span></span>
-<span id="cb283-17"><a href="主成分分析.html#cb283-17" tabindex="-1"></a><span class="co">#&gt; TeamScore  0.42  0.31</span></span>
-<span id="cb283-18"><a href="主成分分析.html#cb283-18" tabindex="-1"></a><span class="co">#&gt; LeadPot    0.36  0.23</span></span>
-<span id="cb283-19"><a href="主成分分析.html#cb283-19" tabindex="-1"></a><span class="co">#&gt; JobSat     0.28 -0.23</span></span>
-<span id="cb283-20"><a href="主成分分析.html#cb283-20" tabindex="-1"></a><span class="co">#&gt; WLBal      0.39 -0.50</span></span>
-<span id="cb283-21"><a href="主成分分析.html#cb283-21" tabindex="-1"></a><span class="co">#&gt; TrainHrs   0.06  0.03</span></span>
-<span id="cb283-22"><a href="主成分分析.html#cb283-22" tabindex="-1"></a><span class="co">#&gt; OTHrs     -0.08  0.24</span></span>
-<span id="cb283-23"><a href="主成分分析.html#cb283-23" tabindex="-1"></a><span class="co">#&gt; RetLik     0.39 -0.50</span></span></code></pre></div>
+<div class="sourceCode" id="cb284"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb284-1"><a href="主成分分析.html#cb284-1" tabindex="-1"></a>emp_pc_cov <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(emp_raw)</span>
+<span id="cb284-2"><a href="主成分分析.html#cb284-2" tabindex="-1"></a><span class="fu">summary</span>(emp_pc_cov)</span>
+<span id="cb284-3"><a href="主成分分析.html#cb284-3" tabindex="-1"></a><span class="co">#&gt; Importance of components:</span></span>
+<span id="cb284-4"><a href="主成分分析.html#cb284-4" tabindex="-1"></a><span class="co">#&gt;                            PC1     PC2     PC3     PC4     PC5     PC6     PC7</span></span>
+<span id="cb284-5"><a href="主成分分析.html#cb284-5" tabindex="-1"></a><span class="co">#&gt; Standard deviation     17.0059 11.4904 7.52855 6.96157 6.08481 5.65875 4.90989</span></span>
+<span id="cb284-6"><a href="主成分分析.html#cb284-6" tabindex="-1"></a><span class="co">#&gt; Proportion of Variance  0.4431  0.2023 0.08685 0.07426 0.05673 0.04907 0.03694</span></span>
+<span id="cb284-7"><a href="主成分分析.html#cb284-7" tabindex="-1"></a><span class="co">#&gt; Cumulative Proportion   0.4431  0.6454 0.73229 0.80655 0.86328 0.91235 0.94929</span></span>
+<span id="cb284-8"><a href="主成分分析.html#cb284-8" tabindex="-1"></a><span class="co">#&gt;                            PC8    PC9    PC10</span></span>
+<span id="cb284-9"><a href="主成分分析.html#cb284-9" tabindex="-1"></a><span class="co">#&gt; Standard deviation     4.36478 3.3894 1.59898</span></span>
+<span id="cb284-10"><a href="主成分分析.html#cb284-10" tabindex="-1"></a><span class="co">#&gt; Proportion of Variance 0.02919 0.0176 0.00392</span></span>
+<span id="cb284-11"><a href="主成分分析.html#cb284-11" tabindex="-1"></a><span class="co">#&gt; Cumulative Proportion  0.97848 0.9961 1.00000</span></span>
+<span id="cb284-12"><a href="主成分分析.html#cb284-12" tabindex="-1"></a><span class="fu">round</span>(emp_pc_cov<span class="sc">$</span>rotation[, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], <span class="dv">2</span>)</span>
+<span id="cb284-13"><a href="主成分分析.html#cb284-13" tabindex="-1"></a><span class="co">#&gt;             PC1   PC2</span></span>
+<span id="cb284-14"><a href="主成分分析.html#cb284-14" tabindex="-1"></a><span class="co">#&gt; JobPerf    0.29  0.34</span></span>
+<span id="cb284-15"><a href="主成分分析.html#cb284-15" tabindex="-1"></a><span class="co">#&gt; TechSkill  0.33  0.26</span></span>
+<span id="cb284-16"><a href="主成分分析.html#cb284-16" tabindex="-1"></a><span class="co">#&gt; CommSkill  0.32  0.24</span></span>
+<span id="cb284-17"><a href="主成分分析.html#cb284-17" tabindex="-1"></a><span class="co">#&gt; TeamScore  0.42  0.31</span></span>
+<span id="cb284-18"><a href="主成分分析.html#cb284-18" tabindex="-1"></a><span class="co">#&gt; LeadPot    0.36  0.23</span></span>
+<span id="cb284-19"><a href="主成分分析.html#cb284-19" tabindex="-1"></a><span class="co">#&gt; JobSat     0.28 -0.23</span></span>
+<span id="cb284-20"><a href="主成分分析.html#cb284-20" tabindex="-1"></a><span class="co">#&gt; WLBal      0.39 -0.50</span></span>
+<span id="cb284-21"><a href="主成分分析.html#cb284-21" tabindex="-1"></a><span class="co">#&gt; TrainHrs   0.06  0.03</span></span>
+<span id="cb284-22"><a href="主成分分析.html#cb284-22" tabindex="-1"></a><span class="co">#&gt; OTHrs     -0.08  0.24</span></span>
+<span id="cb284-23"><a href="主成分分析.html#cb284-23" tabindex="-1"></a><span class="co">#&gt; RetLik     0.39 -0.50</span></span></code></pre></div>
 <p>USArrests と同様に, 散らばりの大きい項目が第1主成分を支配し, 時間で測った項目 (<code>TrainHrs</code>, <code>OTHrs</code>) はほとんど寄与しない.</p>
 </div>
 <div id="相関行列に対する-pca-各項目を標準化" class="section level3 unnumbered hasAnchor">
 <h3>相関行列に対する PCA (各項目を標準化)<a href="主成分分析.html#相関行列に対する-pca-各項目を標準化" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb284"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb284-1"><a href="主成分分析.html#cb284-1" tabindex="-1"></a>emp_pc <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(emp_raw, <span class="at">scale. =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb284-2"><a href="主成分分析.html#cb284-2" tabindex="-1"></a><span class="fu">summary</span>(emp_pc)  <span class="co"># 寄与率, 累積寄与率</span></span>
-<span id="cb284-3"><a href="主成分分析.html#cb284-3" tabindex="-1"></a><span class="co">#&gt; Importance of components:</span></span>
-<span id="cb284-4"><a href="主成分分析.html#cb284-4" tabindex="-1"></a><span class="co">#&gt;                           PC1    PC2     PC3     PC4     PC5     PC6    PC7</span></span>
-<span id="cb284-5"><a href="主成分分析.html#cb284-5" tabindex="-1"></a><span class="co">#&gt; Standard deviation     2.0264 1.4079 0.86921 0.84465 0.76267 0.68903 0.6738</span></span>
-<span id="cb284-6"><a href="主成分分析.html#cb284-6" tabindex="-1"></a><span class="co">#&gt; Proportion of Variance 0.4106 0.1982 0.07555 0.07134 0.05817 0.04748 0.0454</span></span>
-<span id="cb284-7"><a href="主成分分析.html#cb284-7" tabindex="-1"></a><span class="co">#&gt; Cumulative Proportion  0.4106 0.6088 0.68438 0.75573 0.81389 0.86137 0.9068</span></span>
-<span id="cb284-8"><a href="主成分分析.html#cb284-8" tabindex="-1"></a><span class="co">#&gt;                            PC8     PC9    PC10</span></span>
-<span id="cb284-9"><a href="主成分分析.html#cb284-9" tabindex="-1"></a><span class="co">#&gt; Standard deviation     0.61489 0.53673 0.51589</span></span>
-<span id="cb284-10"><a href="主成分分析.html#cb284-10" tabindex="-1"></a><span class="co">#&gt; Proportion of Variance 0.03781 0.02881 0.02661</span></span>
-<span id="cb284-11"><a href="主成分分析.html#cb284-11" tabindex="-1"></a><span class="co">#&gt; Cumulative Proportion  0.94458 0.97339 1.00000</span></span>
-<span id="cb284-12"><a href="主成分分析.html#cb284-12" tabindex="-1"></a><span class="fu">screeplot</span>(emp_pc, <span class="at">type =</span> <span class="st">&quot;lines&quot;</span>, <span class="at">main =</span> <span class="st">&quot;スクリープロット (相関行列)&quot;</span>)</span>
-<span id="cb284-13"><a href="主成分分析.html#cb284-13" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">1</span>, <span class="at">lty =</span> <span class="dv">2</span>)  <span class="co"># 固有値 1 の目安</span></span></code></pre></div>
-<p><img src="_main_files/figure-html/unnamed-chunk-126-1.png" width="75%" /></p>
-<div class="sourceCode" id="cb285"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb285-1"><a href="主成分分析.html#cb285-1" tabindex="-1"></a>emp_pc<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span>  <span class="co"># 固有値</span></span>
-<span id="cb285-2"><a href="主成分分析.html#cb285-2" tabindex="-1"></a><span class="co">#&gt;  [1] 4.1062412 1.9820768 0.7555210 0.7134379 0.5816633 0.4747671 0.4539754</span></span>
-<span id="cb285-3"><a href="主成分分析.html#cb285-3" tabindex="-1"></a><span class="co">#&gt;  [8] 0.3780872 0.2880827 0.2661474</span></span>
-<span id="cb285-4"><a href="主成分分析.html#cb285-4" tabindex="-1"></a><span class="fu">round</span>(emp_pc<span class="sc">$</span>rotation[, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="dv">2</span>)  <span class="co"># 主成分負荷量</span></span>
-<span id="cb285-5"><a href="主成分分析.html#cb285-5" tabindex="-1"></a><span class="co">#&gt;             PC1   PC2   PC3</span></span>
-<span id="cb285-6"><a href="主成分分析.html#cb285-6" tabindex="-1"></a><span class="co">#&gt; JobPerf    0.31  0.24  0.53</span></span>
-<span id="cb285-7"><a href="主成分分析.html#cb285-7" tabindex="-1"></a><span class="co">#&gt; TechSkill  0.36  0.22  0.03</span></span>
-<span id="cb285-8"><a href="主成分分析.html#cb285-8" tabindex="-1"></a><span class="co">#&gt; CommSkill  0.37  0.23 -0.02</span></span>
-<span id="cb285-9"><a href="主成分分析.html#cb285-9" tabindex="-1"></a><span class="co">#&gt; TeamScore  0.36  0.21 -0.14</span></span>
-<span id="cb285-10"><a href="主成分分析.html#cb285-10" tabindex="-1"></a><span class="co">#&gt; LeadPot    0.35  0.15  0.07</span></span>
-<span id="cb285-11"><a href="主成分分析.html#cb285-11" tabindex="-1"></a><span class="co">#&gt; JobSat     0.33 -0.37  0.08</span></span>
-<span id="cb285-12"><a href="主成分分析.html#cb285-12" tabindex="-1"></a><span class="co">#&gt; WLBal      0.31 -0.44 -0.02</span></span>
-<span id="cb285-13"><a href="主成分分析.html#cb285-13" tabindex="-1"></a><span class="co">#&gt; TrainHrs   0.30  0.17 -0.14</span></span>
-<span id="cb285-14"><a href="主成分分析.html#cb285-14" tabindex="-1"></a><span class="co">#&gt; OTHrs     -0.12  0.57 -0.48</span></span>
-<span id="cb285-15"><a href="主成分分析.html#cb285-15" tabindex="-1"></a><span class="co">#&gt; RetLik     0.27 -0.31 -0.66</span></span></code></pre></div>
+<div class="sourceCode" id="cb285"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb285-1"><a href="主成分分析.html#cb285-1" tabindex="-1"></a>emp_pc <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(emp_raw, <span class="at">scale. =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb285-2"><a href="主成分分析.html#cb285-2" tabindex="-1"></a><span class="fu">summary</span>(emp_pc)  <span class="co"># 寄与率, 累積寄与率</span></span>
+<span id="cb285-3"><a href="主成分分析.html#cb285-3" tabindex="-1"></a><span class="co">#&gt; Importance of components:</span></span>
+<span id="cb285-4"><a href="主成分分析.html#cb285-4" tabindex="-1"></a><span class="co">#&gt;                           PC1    PC2     PC3     PC4     PC5     PC6    PC7</span></span>
+<span id="cb285-5"><a href="主成分分析.html#cb285-5" tabindex="-1"></a><span class="co">#&gt; Standard deviation     2.0264 1.4079 0.86921 0.84465 0.76267 0.68903 0.6738</span></span>
+<span id="cb285-6"><a href="主成分分析.html#cb285-6" tabindex="-1"></a><span class="co">#&gt; Proportion of Variance 0.4106 0.1982 0.07555 0.07134 0.05817 0.04748 0.0454</span></span>
+<span id="cb285-7"><a href="主成分分析.html#cb285-7" tabindex="-1"></a><span class="co">#&gt; Cumulative Proportion  0.4106 0.6088 0.68438 0.75573 0.81389 0.86137 0.9068</span></span>
+<span id="cb285-8"><a href="主成分分析.html#cb285-8" tabindex="-1"></a><span class="co">#&gt;                            PC8     PC9    PC10</span></span>
+<span id="cb285-9"><a href="主成分分析.html#cb285-9" tabindex="-1"></a><span class="co">#&gt; Standard deviation     0.61489 0.53673 0.51589</span></span>
+<span id="cb285-10"><a href="主成分分析.html#cb285-10" tabindex="-1"></a><span class="co">#&gt; Proportion of Variance 0.03781 0.02881 0.02661</span></span>
+<span id="cb285-11"><a href="主成分分析.html#cb285-11" tabindex="-1"></a><span class="co">#&gt; Cumulative Proportion  0.94458 0.97339 1.00000</span></span>
+<span id="cb285-12"><a href="主成分分析.html#cb285-12" tabindex="-1"></a><span class="fu">screeplot</span>(emp_pc, <span class="at">type =</span> <span class="st">&quot;lines&quot;</span>, <span class="at">main =</span> <span class="st">&quot;スクリープロット (相関行列)&quot;</span>)</span>
+<span id="cb285-13"><a href="主成分分析.html#cb285-13" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">1</span>, <span class="at">lty =</span> <span class="dv">2</span>)  <span class="co"># 固有値 1 の目安</span></span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-127-1.png" width="75%" /></p>
+<div class="sourceCode" id="cb286"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb286-1"><a href="主成分分析.html#cb286-1" tabindex="-1"></a>emp_pc<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span>  <span class="co"># 固有値</span></span>
+<span id="cb286-2"><a href="主成分分析.html#cb286-2" tabindex="-1"></a><span class="co">#&gt;  [1] 4.1062412 1.9820768 0.7555210 0.7134379 0.5816633 0.4747671 0.4539754</span></span>
+<span id="cb286-3"><a href="主成分分析.html#cb286-3" tabindex="-1"></a><span class="co">#&gt;  [8] 0.3780872 0.2880827 0.2661474</span></span>
+<span id="cb286-4"><a href="主成分分析.html#cb286-4" tabindex="-1"></a><span class="fu">round</span>(emp_pc<span class="sc">$</span>rotation[, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="dv">2</span>)  <span class="co"># 主成分負荷量</span></span>
+<span id="cb286-5"><a href="主成分分析.html#cb286-5" tabindex="-1"></a><span class="co">#&gt;             PC1   PC2   PC3</span></span>
+<span id="cb286-6"><a href="主成分分析.html#cb286-6" tabindex="-1"></a><span class="co">#&gt; JobPerf    0.31  0.24  0.53</span></span>
+<span id="cb286-7"><a href="主成分分析.html#cb286-7" tabindex="-1"></a><span class="co">#&gt; TechSkill  0.36  0.22  0.03</span></span>
+<span id="cb286-8"><a href="主成分分析.html#cb286-8" tabindex="-1"></a><span class="co">#&gt; CommSkill  0.37  0.23 -0.02</span></span>
+<span id="cb286-9"><a href="主成分分析.html#cb286-9" tabindex="-1"></a><span class="co">#&gt; TeamScore  0.36  0.21 -0.14</span></span>
+<span id="cb286-10"><a href="主成分分析.html#cb286-10" tabindex="-1"></a><span class="co">#&gt; LeadPot    0.35  0.15  0.07</span></span>
+<span id="cb286-11"><a href="主成分分析.html#cb286-11" tabindex="-1"></a><span class="co">#&gt; JobSat     0.33 -0.37  0.08</span></span>
+<span id="cb286-12"><a href="主成分分析.html#cb286-12" tabindex="-1"></a><span class="co">#&gt; WLBal      0.31 -0.44 -0.02</span></span>
+<span id="cb286-13"><a href="主成分分析.html#cb286-13" tabindex="-1"></a><span class="co">#&gt; TrainHrs   0.30  0.17 -0.14</span></span>
+<span id="cb286-14"><a href="主成分分析.html#cb286-14" tabindex="-1"></a><span class="co">#&gt; OTHrs     -0.12  0.57 -0.48</span></span>
+<span id="cb286-15"><a href="主成分分析.html#cb286-15" tabindex="-1"></a><span class="co">#&gt; RetLik     0.27 -0.31 -0.66</span></span></code></pre></div>
 <p>相関行列に対する PCA では, 主成分の分散 (= 相関行列の固有値) が1を超える主成分を採用するという目安 (カイザー基準) がよく使われる. 標準化した変数1つ分の分散が1なので, 「元の変数1つ分より多くの情報を持つ主成分」を残すという考え方である.
 このデータでは, 固有値が1を超える主成分は2個である.</p>
-<div class="sourceCode" id="cb286"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb286-1"><a href="主成分分析.html#cb286-1" tabindex="-1"></a><span class="fu">biplot</span>(emp_pc, <span class="at">cex =</span> <span class="fu">c</span>(<span class="fl">0.6</span>, <span class="fl">0.8</span>))</span>
-<span id="cb286-2"><a href="主成分分析.html#cb286-2" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">v =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">3</span>)</span></code></pre></div>
-<p><img src="_main_files/figure-html/unnamed-chunk-127-1.png" width="75%" /></p>
+<div class="sourceCode" id="cb287"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb287-1"><a href="主成分分析.html#cb287-1" tabindex="-1"></a><span class="fu">biplot</span>(emp_pc, <span class="at">cex =</span> <span class="fu">c</span>(<span class="fl">0.6</span>, <span class="fl">0.8</span>))</span>
+<span id="cb287-2"><a href="主成分分析.html#cb287-2" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">v =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">3</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-128-1.png" width="75%" /></p>
 <p><strong>自主課題</strong>:</p>
 <ul>
 <li>第1主成分, 第2主成分にどのような名前を付けられるか?</li>
 <li>単位の異なる項目を含むデータでは, なぜ標準化が必要か?</li>
 </ul>
 <p>偏差値形式のデータ (<code>employee_scores.csv</code>) は, 各項目の標準偏差がそろっているので, これを分散共分散行列に対する PCA にかけると, 標準化した結果とほぼ同じになる.</p>
-<div class="sourceCode" id="cb287"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb287-1"><a href="主成分分析.html#cb287-1" tabindex="-1"></a>emp <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/employee_scores.csv&quot;</span>)[, <span class="sc">-</span><span class="dv">1</span>]</span>
-<span id="cb287-2"><a href="主成分分析.html#cb287-2" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">prcomp</span>(emp))</span></code></pre></div>
+<div class="sourceCode" id="cb288"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb288-1"><a href="主成分分析.html#cb288-1" tabindex="-1"></a>emp <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/employee_scores.csv&quot;</span>)[, <span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb288-2"><a href="主成分分析.html#cb288-2" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">prcomp</span>(emp))</span></code></pre></div>
 </div>
 </div>
 <div id="課題" class="section level2 hasAnchor" number="10.4">
 <h2><span class="header-section-number">10.4</span> 課題<a href="主成分分析.html#課題" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>第2主成分の得点が高い従業員, 低い従業員は, それぞれどのような特徴を持つか.
 <code>emp_pc$x[, 2]</code> を使って調べてみよう.</p>
-<div class="sourceCode" id="cb288"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb288-1"><a href="主成分分析.html#cb288-1" tabindex="-1"></a><span class="co"># ヒント: 第2主成分得点の上位・下位5人の各項目の値</span></span>
-<span id="cb288-2"><a href="主成分分析.html#cb288-2" tabindex="-1"></a>pc2 <span class="ot">&lt;-</span> emp_pc<span class="sc">$</span>x[, <span class="dv">2</span>]</span>
-<span id="cb288-3"><a href="主成分分析.html#cb288-3" tabindex="-1"></a>emp_raw[<span class="fu">order</span>(pc2, <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>], ]</span>
-<span id="cb288-4"><a href="主成分分析.html#cb288-4" tabindex="-1"></a>emp_raw[<span class="fu">order</span>(pc2)[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>], ]</span></code></pre></div>
+<div class="sourceCode" id="cb289"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb289-1"><a href="主成分分析.html#cb289-1" tabindex="-1"></a><span class="co"># ヒント: 第2主成分得点の上位・下位5人の各項目の値</span></span>
+<span id="cb289-2"><a href="主成分分析.html#cb289-2" tabindex="-1"></a>pc2 <span class="ot">&lt;-</span> emp_pc<span class="sc">$</span>x[, <span class="dv">2</span>]</span>
+<span id="cb289-3"><a href="主成分分析.html#cb289-3" tabindex="-1"></a>emp_raw[<span class="fu">order</span>(pc2, <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>], ]</span>
+<span id="cb289-4"><a href="主成分分析.html#cb289-4" tabindex="-1"></a>emp_raw[<span class="fu">order</span>(pc2)[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>], ]</span></code></pre></div>
 
 </div>
 </div>
