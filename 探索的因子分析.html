@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>11 探索的因子分析 | ビジネス統計</title>
+  <meta name="description" content="11 探索的因子分析 | ビジネス統計" />
+  <meta name="generator" content="bookdown 0.37 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="11 探索的因子分析 | ビジネス統計" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="11 探索的因子分析 | ビジネス統計" />
+  
+  
+  
+
+<meta name="author" content="林 高樹" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="主成分分析.html"/>
+
+<script src="libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> はじめに</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#コースの目的"><i class="fa fa-check"></i><b>1.1</b> コースの目的</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#統計学統計的手法の学習について"><i class="fa fa-check"></i><b>1.2</b> 統計学/統計的手法の学習について</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#学習の目標"><i class="fa fa-check"></i>学習の目標</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#統計学統計的手法の学習方法"><i class="fa fa-check"></i>統計学/統計的手法の学習方法</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#統計学統計的手法の学習ステップ"><i class="fa fa-check"></i>統計学/統計的手法の学習ステップ</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#ビジネス応用における統計学の最近の趨勢"><i class="fa fa-check"></i><b>1.3</b> ビジネス応用における統計学の最近の趨勢</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#本書内の記載の注意点"><i class="fa fa-check"></i><b>1.4</b> 本書内の記載の注意点</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="r言語の基本.html"><a href="r言語の基本.html"><i class="fa fa-check"></i><b>2</b> R言語の基本</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="r言語の基本.html"><a href="r言語の基本.html#rの基本プログラミング"><i class="fa fa-check"></i><b>2.1</b> Rの基本プログラミング</a>
+<ul>
+<li class="chapter" data-level="" data-path="r言語の基本.html"><a href="r言語の基本.html#生成ai利用に関する注意事項"><i class="fa fa-check"></i>生成AI利用に関する注意事項</a></li>
+<li class="chapter" data-level="2.1.1" data-path="r言語の基本.html"><a href="r言語の基本.html#基本操作"><i class="fa fa-check"></i><b>2.1.1</b> 基本操作</a></li>
+<li class="chapter" data-level="2.1.2" data-path="r言語の基本.html"><a href="r言語の基本.html#基本構文"><i class="fa fa-check"></i><b>2.1.2</b> 基本構文</a></li>
+<li class="chapter" data-level="2.1.3" data-path="r言語の基本.html"><a href="r言語の基本.html#自作関数"><i class="fa fa-check"></i><b>2.1.3</b> 自作関数</a></li>
+<li class="chapter" data-level="2.1.4" data-path="r言語の基本.html"><a href="r言語の基本.html#パッケージのインストール-読み込み"><i class="fa fa-check"></i><b>2.1.4</b> パッケージのインストール &amp; 読み込み</a></li>
+<li class="chapter" data-level="2.1.5" data-path="r言語の基本.html"><a href="r言語の基本.html#ヘルプ"><i class="fa fa-check"></i><b>2.1.5</b> ヘルプ</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="r言語の基本.html"><a href="r言語の基本.html#データの型や構造"><i class="fa fa-check"></i><b>2.2</b> データの型や構造</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="r言語の基本.html"><a href="r言語の基本.html#データの値の種類-データ型"><i class="fa fa-check"></i><b>2.2.1</b> データの値の種類 (“データ型”)</a></li>
+<li class="chapter" data-level="2.2.2" data-path="r言語の基本.html"><a href="r言語の基本.html#データの配列の仕方-データ構造"><i class="fa fa-check"></i><b>2.2.2</b> データの配列の仕方 (“データ構造”)</a></li>
+<li class="chapter" data-level="2.2.3" data-path="r言語の基本.html"><a href="r言語の基本.html#ベクトル"><i class="fa fa-check"></i><b>2.2.3</b> ベクトル</a></li>
+<li class="chapter" data-level="2.2.4" data-path="r言語の基本.html"><a href="r言語の基本.html#行列"><i class="fa fa-check"></i><b>2.2.4</b> 行列</a></li>
+<li class="chapter" data-level="2.2.5" data-path="r言語の基本.html"><a href="r言語の基本.html#リスト"><i class="fa fa-check"></i><b>2.2.5</b> リスト</a></li>
+<li class="chapter" data-level="2.2.6" data-path="r言語の基本.html"><a href="r言語の基本.html#データフレーム"><i class="fa fa-check"></i><b>2.2.6</b> データフレーム</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="r言語の基本.html"><a href="r言語の基本.html#データの操作演算"><i class="fa fa-check"></i><b>2.3</b> データの操作・演算</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="r言語の基本.html"><a href="r言語の基本.html#ベクトルの結合-ソート"><i class="fa fa-check"></i><b>2.3.1</b> ベクトルの結合, ソート</a></li>
+<li class="chapter" data-level="2.3.2" data-path="r言語の基本.html"><a href="r言語の基本.html#二項演算"><i class="fa fa-check"></i><b>2.3.2</b> 二項演算</a></li>
+<li class="chapter" data-level="2.3.3" data-path="r言語の基本.html"><a href="r言語の基本.html#論理演算"><i class="fa fa-check"></i><b>2.3.3</b> 論理演算</a></li>
+<li class="chapter" data-level="2.3.4" data-path="r言語の基本.html"><a href="r言語の基本.html#条件式"><i class="fa fa-check"></i><b>2.3.4</b> 条件式</a></li>
+<li class="chapter" data-level="2.3.5" data-path="r言語の基本.html"><a href="r言語の基本.html#行列演算"><i class="fa fa-check"></i><b>2.3.5</b> 行列演算</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="r言語の基本.html"><a href="r言語の基本.html#r関数"><i class="fa fa-check"></i><b>2.4</b> R関数</a>
+<ul>
+<li class="chapter" data-level="2.4.1" data-path="r言語の基本.html"><a href="r言語の基本.html#数学基本関数"><i class="fa fa-check"></i><b>2.4.1</b> 数学基本関数</a></li>
+<li class="chapter" data-level="2.4.2" data-path="r言語の基本.html"><a href="r言語の基本.html#基本統計量の計算"><i class="fa fa-check"></i><b>2.4.2</b> 基本統計量の計算</a></li>
+<li class="chapter" data-level="2.4.3" data-path="r言語の基本.html"><a href="r言語の基本.html#確率分布"><i class="fa fa-check"></i><b>2.4.3</b> 確率分布</a></li>
+<li class="chapter" data-level="2.4.4" data-path="r言語の基本.html"><a href="r言語の基本.html#その他便利な関数"><i class="fa fa-check"></i><b>2.4.4</b> その他便利な関数</a></li>
+</ul></li>
+<li class="chapter" data-level="2.5" data-path="r言語の基本.html"><a href="r言語の基本.html#データの可視化"><i class="fa fa-check"></i><b>2.5</b> データの可視化</a></li>
+<li class="chapter" data-level="2.6" data-path="r言語の基本.html"><a href="r言語の基本.html#ファイル入出力"><i class="fa fa-check"></i><b>2.6</b> ファイル入出力</a>
+<ul>
+<li class="chapter" data-level="2.6.1" data-path="r言語の基本.html"><a href="r言語の基本.html#テキストファイル読み込み"><i class="fa fa-check"></i><b>2.6.1</b> テキストファイル読み込み</a></li>
+<li class="chapter" data-level="2.6.2" data-path="r言語の基本.html"><a href="r言語の基本.html#テキストファイル書き出し"><i class="fa fa-check"></i><b>2.6.2</b> テキストファイル書き出し</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="仮説検定.html"><a href="仮説検定.html"><i class="fa fa-check"></i><b>3</b> 仮説検定</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="仮説検定.html"><a href="仮説検定.html#平均値の差の検定"><i class="fa fa-check"></i><b>3.1</b> 平均値の差の検定</a>
+<ul>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#平均値の差の検定-ペア検定"><i class="fa fa-check"></i>平均値の差の検定 (ペア検定)</a></li>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#平均値の差の検定-1"><i class="fa fa-check"></i>平均値の差の検定</a></li>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#平均値の差の検定-ノンパラメトリック検定"><i class="fa fa-check"></i>平均値の差の検定 (ノンパラメトリック検定)</a></li>
+</ul></li>
+<li class="chapter" data-level="3.2" data-path="仮説検定.html"><a href="仮説検定.html#カイ二乗検定"><i class="fa fa-check"></i><b>3.2</b> カイ二乗検定</a>
+<ul>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#独立性検定"><i class="fa fa-check"></i>独立性検定</a></li>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#適合度検定"><i class="fa fa-check"></i>適合度検定</a></li>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#分析例-社内dx研修データ"><i class="fa fa-check"></i>分析例: 社内DX研修データ</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="分散分析-anova.html"><a href="分散分析-anova.html"><i class="fa fa-check"></i><b>4</b> 分散分析 (ANOVA)</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="分散分析-anova.html"><a href="分散分析-anova.html#元配置anova"><i class="fa fa-check"></i><b>4.1</b> 1元配置ANOVA</a>
+<ul>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#anovaの計算ロジックの確認"><i class="fa fa-check"></i>ANOVAの計算ロジックの確認*</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="分散分析-anova.html"><a href="分散分析-anova.html#元配置anova-1"><i class="fa fa-check"></i><b>4.2</b> 2元配置ANOVA</a></li>
+<li class="chapter" data-level="4.3" data-path="分散分析-anova.html"><a href="分散分析-anova.html#分析例"><i class="fa fa-check"></i><b>4.3</b> 分析例</a>
+<ul>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#データ1-口コミサイトの企業評価-仮想データ"><i class="fa fa-check"></i>データ1: 口コミサイトの企業評価 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#データ2-社内dx研修データ"><i class="fa fa-check"></i>データ2: 社内DX研修データ</a></li>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#データ3-経営科学アンケート"><i class="fa fa-check"></i>データ3: 経営科学アンケート</a></li>
+</ul></li>
+<li class="chapter" data-level="4.4" data-path="分散分析-anova.html"><a href="分散分析-anova.html#分散分析と平均値の多重比較"><i class="fa fa-check"></i><b>4.4</b> 分散分析と平均値の多重比較*</a>
+<ul>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#rによる事後分析の実行例"><i class="fa fa-check"></i>Rによる事後分析の実行例</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="線形回帰-1.html"><a href="線形回帰-1.html"><i class="fa fa-check"></i><b>5</b> 線形回帰 (1)</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="線形回帰-1.html"><a href="線形回帰-1.html#基本操作-1"><i class="fa fa-check"></i><b>5.1</b> 基本操作</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#データセット1-賃貸マンションの家賃データ"><i class="fa fa-check"></i>データセット1: 賃貸マンションの家賃データ</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#推定結果の取り出し方"><i class="fa fa-check"></i>推定結果の取り出し方</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#モデル診断"><i class="fa fa-check"></i>モデル診断</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#予測"><i class="fa fa-check"></i>予測</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#標準化回帰係数"><i class="fa fa-check"></i>標準(化)回帰係数</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="線形回帰-1.html"><a href="線形回帰-1.html#分析結果の見方分散分析表変数選択"><i class="fa fa-check"></i><b>5.2</b> 分析結果の見方・分散分析表・変数選択</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#データセット2-小売チェーンの店舗パフォーマンスデータ"><i class="fa fa-check"></i>データセット2: 小売チェーンの店舗パフォーマンスデータ</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#分析結果の見方"><i class="fa fa-check"></i>分析結果の見方</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#分散分析表の利用"><i class="fa fa-check"></i>分散分析表の利用</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#モデルの比較-変数組を追加するしないの判断"><i class="fa fa-check"></i>モデルの比較: 変数(組)を追加する・しないの判断</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#変数選択"><i class="fa fa-check"></i>変数選択</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#変数の変換によるモデルの改良"><i class="fa fa-check"></i>変数の変換によるモデルの改良</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#aicbicによるモデル比較"><i class="fa fa-check"></i>AIC/BICによるモデル比較</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#ステップワイズ法による変数選択"><i class="fa fa-check"></i>ステップワイズ法による変数選択</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#vif-多重共線性のチェック"><i class="fa fa-check"></i>VIF (多重共線性のチェック)</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="線形回帰-1.html"><a href="線形回帰-1.html#質的変数を含む回帰診断"><i class="fa fa-check"></i><b>5.3</b> 質的変数を含む回帰診断</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="線形回帰-2.html"><a href="線形回帰-2.html"><i class="fa fa-check"></i><b>6</b> 線形回帰 (2)</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="線形回帰-2.html"><a href="線形回帰-2.html#質的変数を含む回帰"><i class="fa fa-check"></i><b>6.1</b> 質的変数を含む回帰</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#データセット-キャリア年数と月収"><i class="fa fa-check"></i>データセット: キャリア年数と月収</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#業種を考慮しない回帰"><i class="fa fa-check"></i>業種を考慮しない回帰</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#業種を加えた回帰"><i class="fa fa-check"></i>業種を加えた回帰</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#交互作用項を加えたモデル"><i class="fa fa-check"></i>交互作用項を加えたモデル</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#能力試験を加えたモデル"><i class="fa fa-check"></i>能力試験を加えたモデル</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#モデル比較"><i class="fa fa-check"></i>モデル比較</a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="線形回帰-2.html"><a href="線形回帰-2.html#分散分析と回帰分析の関係-連続変数と因子型変数の違い"><i class="fa fa-check"></i><b>6.2</b> 分散分析と回帰分析の関係: 連続変数と因子型変数の違い</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#データセット-統計学の試験データ"><i class="fa fa-check"></i>データセット: 統計学の試験データ</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#lmscoremath-と-lmscorefactormath"><i class="fa fa-check"></i>lm(score~math) と lm(score~factor(math))</a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="線形回帰-2.html"><a href="線形回帰-2.html#多項式回帰"><i class="fa fa-check"></i><b>6.3</b> 多項式回帰</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#データセット-wage-賃金データ"><i class="fa fa-check"></i>データセット: Wage (賃金データ)</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#polyによる多項式回帰"><i class="fa fa-check"></i>poly()による多項式回帰</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#直交多項式と通常の多項式"><i class="fa fa-check"></i>直交多項式と通常の多項式</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#何次まで多項式を使うべきか"><i class="fa fa-check"></i>何次まで多項式を使うべきか</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html"><i class="fa fa-check"></i><b>7</b> ロジット/プロビット回帰分析</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#ロジット回帰分析の基本操作"><i class="fa fa-check"></i><b>7.1</b> ロジット回帰分析の基本操作</a>
+<ul>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#ロジットモデル-シミュレーションデータ"><i class="fa fa-check"></i>ロジットモデル: シミュレーションデータ</a></li>
+</ul></li>
+<li class="chapter" data-level="7.2" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#データ分析例"><i class="fa fa-check"></i><b>7.2</b> データ分析例</a>
+<ul>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#データ1-企業パフォーマンスデータ-集計データ-仮想"><i class="fa fa-check"></i>データ1: 企業パフォーマンス・データ (集計データ, 仮想)</a></li>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#データ2-個人ローンデフォルトデータ-仮想"><i class="fa fa-check"></i>データ2: 個人ローン・デフォルト・データ (仮想)</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#オッズ比と相対リスク"><i class="fa fa-check"></i><b>7.3</b> オッズ比と相対リスク</a></li>
+<li class="chapter" data-level="7.4" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#疑似r2の計算"><i class="fa fa-check"></i><b>7.4</b> 疑似R2の計算</a>
+<ul>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#パッケージdesctoolsの利用"><i class="fa fa-check"></i>パッケージ<strong>DescTools</strong>の利用</a></li>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#パッケージpsclの利用"><i class="fa fa-check"></i>パッケージ<strong>pscl</strong>の利用</a></li>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#パッケージperformanceの利用"><i class="fa fa-check"></i>パッケージ<strong>performance</strong>の利用</a></li>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#参考-疑似r2の使い分け"><i class="fa fa-check"></i>(参考) 疑似R2の使い分け</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="判別分析.html"><a href="判別分析.html"><i class="fa fa-check"></i><b>8</b> 判別分析</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="判別分析.html"><a href="判別分析.html#線形判別2次判別knn法-ビジネススクールの入学許可"><i class="fa fa-check"></i><b>8.1</b> 線形判別・2次判別・kNN法: ビジネススクールの入学許可</a>
+<ul>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#データ1-ビジネススクールの入学許可データ"><i class="fa fa-check"></i>データ1: ビジネススクールの入学許可データ</a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#線形判別-lda"><i class="fa fa-check"></i>線形判別 (LDA)</a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#次判別-qda"><i class="fa fa-check"></i>2次判別 (QDA)</a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#knn法"><i class="fa fa-check"></i>kNN法</a></li>
+</ul></li>
+<li class="chapter" data-level="8.2" data-path="判別分析.html"><a href="判別分析.html#データの分割学習判別評価-個人ローンのデフォルト"><i class="fa fa-check"></i><b>8.2</b> データの分割・学習・判別・評価: 個人ローンのデフォルト</a>
+<ul>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#データ2-個人ローンのデフォルトデータ-仮想"><i class="fa fa-check"></i>データ2: 個人ローンのデフォルト・データ (仮想)</a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#線形判別"><i class="fa fa-check"></i>線形判別</a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#knn法-1"><i class="fa fa-check"></i>kNN法</a></li>
+</ul></li>
+<li class="chapter" data-level="8.3" data-path="判別分析.html"><a href="判別分析.html#klar-パッケージによる判別境界の可視化"><i class="fa fa-check"></i><b>8.3</b> klaR パッケージによる判別境界の可視化</a>
+<ul>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#関数partimatによる判別境界の可視化"><i class="fa fa-check"></i>関数<code>partimat()</code>による判別境界の可視化</a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#ナイーブベイズ法"><i class="fa fa-check"></i>ナイーブ・ベイズ法</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="決定木分析.html"><a href="決定木分析.html"><i class="fa fa-check"></i><b>9</b> 決定木分析</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="決定木分析.html"><a href="決定木分析.html#導入-回帰木-vs-線形回帰"><i class="fa fa-check"></i><b>9.1</b> 導入: 回帰木 vs 線形回帰</a>
+<ul>
+<li class="chapter" data-level="" data-path="決定木分析.html"><a href="決定木分析.html#データセット1-自動車の制動距離"><i class="fa fa-check"></i>データセット1: 自動車の制動距離</a></li>
+<li class="chapter" data-level="" data-path="決定木分析.html"><a href="決定木分析.html#基本操作-回帰木"><i class="fa fa-check"></i>基本操作: 回帰木</a></li>
+</ul></li>
+<li class="chapter" data-level="9.2" data-path="決定木分析.html"><a href="決定木分析.html#回帰木"><i class="fa fa-check"></i><b>9.2</b> 回帰木</a>
+<ul>
+<li class="chapter" data-level="" data-path="決定木分析.html"><a href="決定木分析.html#データセット2-ワイン品質データ"><i class="fa fa-check"></i>データセット2: ワイン品質データ</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="決定木分析.html"><a href="決定木分析.html#分類木"><i class="fa fa-check"></i><b>9.3</b> 分類木</a>
+<ul>
+<li class="chapter" data-level="" data-path="決定木分析.html"><a href="決定木分析.html#データセット3-自動車評価データ"><i class="fa fa-check"></i>データセット3: 自動車評価データ</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="主成分分析.html"><a href="主成分分析.html"><i class="fa fa-check"></i><b>10</b> 主成分分析</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="主成分分析.html"><a href="主成分分析.html#分散共分散行列か-相関行列か-usarrests"><i class="fa fa-check"></i><b>10.1</b> 分散共分散行列か, 相関行列か: USArrests</a>
+<ul>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#データ1-usarrests-r-の組み込みデータ"><i class="fa fa-check"></i>データ1: USArrests (R の組み込みデータ)</a></li>
+</ul></li>
+<li class="chapter" data-level="10.2" data-path="主成分分析.html"><a href="主成分分析.html#基本操作-従業員評価データ"><i class="fa fa-check"></i><b>10.2</b> 基本操作: 従業員評価データ</a>
+<ul>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#データ2-従業員評価データ-仮想データ"><i class="fa fa-check"></i>データ2: 従業員評価データ (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#pca-の実行"><i class="fa fa-check"></i>PCA の実行</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#主成分負荷量"><i class="fa fa-check"></i>主成分負荷量</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#主成分得点"><i class="fa fa-check"></i>主成分得点</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#バイプロット"><i class="fa fa-check"></i>バイプロット</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#計算結果の確認"><i class="fa fa-check"></i>計算結果の確認</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#元の変数の散布図との比較"><i class="fa fa-check"></i>元の変数の散布図との比較</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#代替的な関数-prcomp"><i class="fa fa-check"></i>代替的な関数: prcomp()</a></li>
+</ul></li>
+<li class="chapter" data-level="10.3" data-path="主成分分析.html"><a href="主成分分析.html#標準化するか-しないか-従業員評価データ2"><i class="fa fa-check"></i><b>10.3</b> 標準化するか, しないか: 従業員評価データ2</a>
+<ul>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#データ3-従業員評価データ2-仮想データ"><i class="fa fa-check"></i>データ3: 従業員評価データ2 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#分散共分散行列に対する-pca-標準化しない"><i class="fa fa-check"></i>分散共分散行列に対する PCA (標準化しない)</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#相関行列に対する-pca-各項目を標準化"><i class="fa fa-check"></i>相関行列に対する PCA (各項目を標準化)</a></li>
+</ul></li>
+<li class="chapter" data-level="10.4" data-path="主成分分析.html"><a href="主成分分析.html#課題"><i class="fa fa-check"></i><b>10.4</b> 課題</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="探索的因子分析.html"><a href="探索的因子分析.html"><i class="fa fa-check"></i><b>11</b> 探索的因子分析</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="探索的因子分析.html"><a href="探索的因子分析.html#基本操作-従業員スキル自己評価データ"><i class="fa fa-check"></i><b>11.1</b> 基本操作: 従業員スキル自己評価データ</a>
+<ul>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#データ1-従業員スキル自己評価データ-仮想データ"><i class="fa fa-check"></i>データ1: 従業員スキル自己評価データ (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#因子分析の実行"><i class="fa fa-check"></i>因子分析の実行</a></li>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#因子軸の回転と因子得点"><i class="fa fa-check"></i>因子軸の回転と因子得点</a></li>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#パッケージ-psych-の関数-fa"><i class="fa fa-check"></i>パッケージ psych の関数 fa()</a></li>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#因子数の決定"><i class="fa fa-check"></i>因子数の決定</a></li>
+</ul></li>
+<li class="chapter" data-level="11.2" data-path="探索的因子分析.html"><a href="探索的因子分析.html#課題-ブランド調査データの因子分析"><i class="fa fa-check"></i><b>11.2</b> 課題: ブランド調査データの因子分析</a>
+<ul>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#データ2-ブランド調査データ-仮想データ"><i class="fa fa-check"></i>データ2: ブランド調査データ (仮想データ)</a></li>
+</ul></li>
+<li class="chapter" data-level="11.3" data-path="探索的因子分析.html"><a href="探索的因子分析.html#参考-相関ネットワークの可視化"><i class="fa fa-check"></i><b>11.3</b> (参考) 相関ネットワークの可視化</a></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">ビジネス統計</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="探索的因子分析" class="section level1 hasAnchor" number="11">
+<h1><span class="header-section-number">11</span> 探索的因子分析<a href="探索的因子分析.html#探索的因子分析" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<!-- 2026.11.14 Claude: 2026年度版として整備. 共通部分 (冒頭の説明, factanal() の出力の見方, 回転と因子得点, psych::fa() の引数, 平行分析の説明) は FDS2026版 120-fa.Rmd に合わせ, データ部分は BS の R演習 (R_fa_dist.R) の従業員スキル自己評価データ (selfeval30_jp.csv) とブランド調査データ (brand_survey.csv, 課題) とした. BS2025版からの主な変更: 章独自の setup チャンクを削除 (index.Rmd の設定を使う), 作図での Mac 専用フォント指定を削除, $loading → $loadings, 出力の見方・回転の比較・因子得点の注意 (斜交回転) の説明を追加, ブランド調査データの課題を追加, 確証的因子分析の空の節を削除 (lavaan の案内に置き換え) -->
+<p>本章の内容は, 授業の R 演習スクリプト <code>R_fa_dist.R</code> に対応する.</p>
+<p>因子分析は, 観測された変数どうしの相関関係を, 少数の観測されない<strong>共通因子</strong>によって説明しようとする手法である.
+各変数は「共通因子による部分」と「その変数に固有の部分 (独自因子)」の和として表される.
+主成分分析 (PCA) が「変数の分散をできるだけ多く説明する合成変数」を求めるのに対し, 因子分析は「変数間の相関を説明する潜在的な要因」を求める.</p>
+<ul>
+<li><strong>因子負荷量</strong>: 各変数が各因子とどの程度関連しているか</li>
+<li><strong>共通性</strong>: 各変数の分散のうち, 共通因子で説明される割合 (= 1 − 独自性)</li>
+<li><strong>因子得点</strong>: 各個体の, 各因子の値</li>
+<li><strong>因子軸の回転</strong>: 因子負荷量行列は一意に定まらないため, 解釈しやすい形 (単純構造) になるように軸を回転する. 直交回転 (varimax など) と, 因子間の相関を許す斜交回転 (promax など) がある</li>
+</ul>
+<p>R では, 標準パッケージの関数<code>factanal()</code> (最尤法) と, パッケージ<strong>psych</strong>の関数<code>fa()</code> (最尤法以外の推定法も選べる) で実行できる.</p>
+<div class="sourceCode" id="cb290"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb290-1"><a href="探索的因子分析.html#cb290-1" tabindex="-1"></a><span class="fu">library</span>(psych)  <span class="co"># fa(), fa.parallel(), vss()</span></span></code></pre></div>
+<div id="基本操作-従業員スキル自己評価データ" class="section level2 hasAnchor" number="11.1">
+<h2><span class="header-section-number">11.1</span> 基本操作: 従業員スキル自己評価データ<a href="探索的因子分析.html#基本操作-従業員スキル自己評価データ" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="データ1-従業員スキル自己評価データ-仮想データ" class="section level3 unnumbered hasAnchor">
+<h3>データ1: 従業員スキル自己評価データ (仮想データ)<a href="探索的因子分析.html#データ1-従業員スキル自己評価データ-仮想データ" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<pre><code>selfeval30_jp.csv (英語版: selfeval30_eg.csv): n = 30人, p = 5 (仮想データ)
+- 各従業員が, 自身のスキル5項目 (専門性, 分析力, リーダーシップ, プレゼン力, コミュ力) を10段階で自己評価</code></pre>
+<p>スライド「因子分析」の実行例と同じデータである.
+1列目の従業員名を行名に使う (<code>row.names = 1</code>). 文字化けする場合には, 英語版 <code>selfeval30_eg.csv</code> を使っても良い.</p>
+<div class="sourceCode" id="cb292"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb292-1"><a href="探索的因子分析.html#cb292-1" tabindex="-1"></a>tokuten <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/selfeval30_jp.csv&quot;</span>, <span class="at">header =</span> <span class="cn">TRUE</span>, <span class="at">row.names =</span> <span class="dv">1</span>)</span>
+<span id="cb292-2"><a href="探索的因子分析.html#cb292-2" tabindex="-1"></a><span class="fu">head</span>(tokuten, <span class="dv">10</span>)</span>
+<span id="cb292-3"><a href="探索的因子分析.html#cb292-3" tabindex="-1"></a><span class="co">#&gt;      専門性 分析力 リーダーシップ プレゼン力 コミュ力</span></span>
+<span id="cb292-4"><a href="探索的因子分析.html#cb292-4" tabindex="-1"></a><span class="co">#&gt; 金        4      6              5          5        4</span></span>
+<span id="cb292-5"><a href="探索的因子分析.html#cb292-5" tabindex="-1"></a><span class="co">#&gt; 加藤      4      6              3          5        7</span></span>
+<span id="cb292-6"><a href="探索的因子分析.html#cb292-6" tabindex="-1"></a><span class="co">#&gt; 伊藤      6      8              8          7        9</span></span>
+<span id="cb292-7"><a href="探索的因子分析.html#cb292-7" tabindex="-1"></a><span class="co">#&gt; 山田      3      4              6          4        6</span></span>
+<span id="cb292-8"><a href="探索的因子分析.html#cb292-8" tabindex="-1"></a><span class="co">#&gt; 鈴木      3      7              9          5        7</span></span>
+<span id="cb292-9"><a href="探索的因子分析.html#cb292-9" tabindex="-1"></a><span class="co">#&gt; 馬        7      7              8          6        9</span></span>
+<span id="cb292-10"><a href="探索的因子分析.html#cb292-10" tabindex="-1"></a><span class="co">#&gt; 王        6      9              7          6        9</span></span>
+<span id="cb292-11"><a href="探索的因子分析.html#cb292-11" tabindex="-1"></a><span class="co">#&gt; 劉        3      6              3          2        4</span></span>
+<span id="cb292-12"><a href="探索的因子分析.html#cb292-12" tabindex="-1"></a><span class="co">#&gt; 趙        5      5              2          4        6</span></span>
+<span id="cb292-13"><a href="探索的因子分析.html#cb292-13" tabindex="-1"></a><span class="co">#&gt; 呉        7      4              4          3        4</span></span>
+<span id="cb292-14"><a href="探索的因子分析.html#cb292-14" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(tokuten), <span class="dv">2</span>)</span>
+<span id="cb292-15"><a href="探索的因子分析.html#cb292-15" tabindex="-1"></a><span class="co">#&gt;                専門性 分析力 リーダーシップ プレゼン力 コミュ力</span></span>
+<span id="cb292-16"><a href="探索的因子分析.html#cb292-16" tabindex="-1"></a><span class="co">#&gt; 専門性           1.00   0.78           0.27       0.19     0.43</span></span>
+<span id="cb292-17"><a href="探索的因子分析.html#cb292-17" tabindex="-1"></a><span class="co">#&gt; 分析力           0.78   1.00           0.40       0.23     0.47</span></span>
+<span id="cb292-18"><a href="探索的因子分析.html#cb292-18" tabindex="-1"></a><span class="co">#&gt; リーダーシップ   0.27   0.40           1.00       0.59     0.70</span></span>
+<span id="cb292-19"><a href="探索的因子分析.html#cb292-19" tabindex="-1"></a><span class="co">#&gt; プレゼン力       0.19   0.23           0.59       1.00     0.72</span></span>
+<span id="cb292-20"><a href="探索的因子分析.html#cb292-20" tabindex="-1"></a><span class="co">#&gt; コミュ力         0.43   0.47           0.70       0.72     1.00</span></span></code></pre></div>
+<p>専門性と分析力, リーダーシップ・プレゼン力・コミュ力の間で, それぞれ相関が強い.</p>
+</div>
+<div id="因子分析の実行" class="section level3 unnumbered hasAnchor">
+<h3>因子分析の実行<a href="探索的因子分析.html#因子分析の実行" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>因子数 <span class="math inline">\(k = 2\)</span> の因子分析を行う (最尤法. 回転のデフォルトは varimax).</p>
+<div class="sourceCode" id="cb293"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb293-1"><a href="探索的因子分析.html#cb293-1" tabindex="-1"></a>tokuten_fac <span class="ot">&lt;-</span> <span class="fu">factanal</span>(tokuten, <span class="at">factors =</span> <span class="dv">2</span>)</span>
+<span id="cb293-2"><a href="探索的因子分析.html#cb293-2" tabindex="-1"></a>tokuten_fac</span>
+<span id="cb293-3"><a href="探索的因子分析.html#cb293-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb293-4"><a href="探索的因子分析.html#cb293-4" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
+<span id="cb293-5"><a href="探索的因子分析.html#cb293-5" tabindex="-1"></a><span class="co">#&gt; factanal(x = tokuten, factors = 2)</span></span>
+<span id="cb293-6"><a href="探索的因子分析.html#cb293-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb293-7"><a href="探索的因子分析.html#cb293-7" tabindex="-1"></a><span class="co">#&gt; Uniquenesses:</span></span>
+<span id="cb293-8"><a href="探索的因子分析.html#cb293-8" tabindex="-1"></a><span class="co">#&gt;         専門性         分析力 リーダーシップ     プレゼン力       コミュ力 </span></span>
+<span id="cb293-9"><a href="探索的因子分析.html#cb293-9" tabindex="-1"></a><span class="co">#&gt;          0.312          0.124          0.429          0.340          0.150 </span></span>
+<span id="cb293-10"><a href="探索的因子分析.html#cb293-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb293-11"><a href="探索的因子分析.html#cb293-11" tabindex="-1"></a><span class="co">#&gt; Loadings:</span></span>
+<span id="cb293-12"><a href="探索的因子分析.html#cb293-12" tabindex="-1"></a><span class="co">#&gt;                Factor1 Factor2</span></span>
+<span id="cb293-13"><a href="探索的因子分析.html#cb293-13" tabindex="-1"></a><span class="co">#&gt; 専門性         0.180   0.810  </span></span>
+<span id="cb293-14"><a href="探索的因子分析.html#cb293-14" tabindex="-1"></a><span class="co">#&gt; 分析力         0.223   0.909  </span></span>
+<span id="cb293-15"><a href="探索的因子分析.html#cb293-15" tabindex="-1"></a><span class="co">#&gt; リーダーシップ 0.714   0.246  </span></span>
+<span id="cb293-16"><a href="探索的因子分析.html#cb293-16" tabindex="-1"></a><span class="co">#&gt; プレゼン力     0.811          </span></span>
+<span id="cb293-17"><a href="探索的因子分析.html#cb293-17" tabindex="-1"></a><span class="co">#&gt; コミュ力       0.866   0.315  </span></span>
+<span id="cb293-18"><a href="探索的因子分析.html#cb293-18" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb293-19"><a href="探索的因子分析.html#cb293-19" tabindex="-1"></a><span class="co">#&gt;                Factor1 Factor2</span></span>
+<span id="cb293-20"><a href="探索的因子分析.html#cb293-20" tabindex="-1"></a><span class="co">#&gt; SS loadings      2.001   1.644</span></span>
+<span id="cb293-21"><a href="探索的因子分析.html#cb293-21" tabindex="-1"></a><span class="co">#&gt; Proportion Var   0.400   0.329</span></span>
+<span id="cb293-22"><a href="探索的因子分析.html#cb293-22" tabindex="-1"></a><span class="co">#&gt; Cumulative Var   0.400   0.729</span></span>
+<span id="cb293-23"><a href="探索的因子分析.html#cb293-23" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb293-24"><a href="探索的因子分析.html#cb293-24" tabindex="-1"></a><span class="co">#&gt; Test of the hypothesis that 2 factors are sufficient.</span></span>
+<span id="cb293-25"><a href="探索的因子分析.html#cb293-25" tabindex="-1"></a><span class="co">#&gt; The chi square statistic is 1.13 on 1 degree of freedom.</span></span>
+<span id="cb293-26"><a href="探索的因子分析.html#cb293-26" tabindex="-1"></a><span class="co">#&gt; The p-value is 0.288</span></span></code></pre></div>
+<p>出力の見方:</p>
+<ol style="list-style-type: decimal">
+<li><code>Uniquenesses</code>: 独自性 (共通因子で説明できない分散の割合)</li>
+<li><code>Loadings</code>: 因子負荷量 (絶対値 0.1 未満は空欄で表示される)</li>
+<li><code>SS loadings</code>, <code>Proportion Var</code>, <code>Cumulative Var</code>: 因子ごと, およびモデル全体の説明力</li>
+<li>適合度の検定 (帰無仮説: 因子数 <span class="math inline">\(k\)</span> で十分): p 値が大きければ, 因子数 <span class="math inline">\(k\)</span> で十分と判断する</li>
+</ol>
+<p>2つの因子で, 全体の変動の73%を説明している.
+第1因子はリーダーシップ・プレゼン力・コミュ力 (「対人スキル」), 第2因子は専門性・分析力 (「専門・分析スキル」) と解釈できる.</p>
+<div class="sourceCode" id="cb294"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb294-1"><a href="探索的因子分析.html#cb294-1" tabindex="-1"></a>tokuten_fac<span class="sc">$</span>loadings  <span class="co"># 因子負荷量</span></span>
+<span id="cb294-2"><a href="探索的因子分析.html#cb294-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb294-3"><a href="探索的因子分析.html#cb294-3" tabindex="-1"></a><span class="co">#&gt; Loadings:</span></span>
+<span id="cb294-4"><a href="探索的因子分析.html#cb294-4" tabindex="-1"></a><span class="co">#&gt;                Factor1 Factor2</span></span>
+<span id="cb294-5"><a href="探索的因子分析.html#cb294-5" tabindex="-1"></a><span class="co">#&gt; 専門性         0.180   0.810  </span></span>
+<span id="cb294-6"><a href="探索的因子分析.html#cb294-6" tabindex="-1"></a><span class="co">#&gt; 分析力         0.223   0.909  </span></span>
+<span id="cb294-7"><a href="探索的因子分析.html#cb294-7" tabindex="-1"></a><span class="co">#&gt; リーダーシップ 0.714   0.246  </span></span>
+<span id="cb294-8"><a href="探索的因子分析.html#cb294-8" tabindex="-1"></a><span class="co">#&gt; プレゼン力     0.811          </span></span>
+<span id="cb294-9"><a href="探索的因子分析.html#cb294-9" tabindex="-1"></a><span class="co">#&gt; コミュ力       0.866   0.315  </span></span>
+<span id="cb294-10"><a href="探索的因子分析.html#cb294-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb294-11"><a href="探索的因子分析.html#cb294-11" tabindex="-1"></a><span class="co">#&gt;                Factor1 Factor2</span></span>
+<span id="cb294-12"><a href="探索的因子分析.html#cb294-12" tabindex="-1"></a><span class="co">#&gt; SS loadings      2.001   1.644</span></span>
+<span id="cb294-13"><a href="探索的因子分析.html#cb294-13" tabindex="-1"></a><span class="co">#&gt; Proportion Var   0.400   0.329</span></span>
+<span id="cb294-14"><a href="探索的因子分析.html#cb294-14" tabindex="-1"></a><span class="co">#&gt; Cumulative Var   0.400   0.729</span></span>
+<span id="cb294-15"><a href="探索的因子分析.html#cb294-15" tabindex="-1"></a><span class="co"># 確認: 各因子の負荷量の2乗和 = SS loadings</span></span>
+<span id="cb294-16"><a href="探索的因子分析.html#cb294-16" tabindex="-1"></a><span class="fu">sum</span>(tokuten_fac<span class="sc">$</span>loadings[, <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb294-17"><a href="探索的因子分析.html#cb294-17" tabindex="-1"></a><span class="co">#&gt; [1] 2.000541</span></span></code></pre></div>
+</div>
+<div id="因子軸の回転と因子得点" class="section level3 unnumbered hasAnchor">
+<h3>因子軸の回転と因子得点<a href="探索的因子分析.html#因子軸の回転と因子得点" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>回転なし, promax 回転 (斜交回転の一種), varimax 回転 (直交回転, デフォルト) を比べる. 因子得点 (回帰法) も求めておく.</p>
+<div class="sourceCode" id="cb295"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb295-1"><a href="探索的因子分析.html#cb295-1" tabindex="-1"></a>tokuten_fac2 <span class="ot">&lt;-</span> <span class="fu">factanal</span>(tokuten, <span class="at">factors =</span> <span class="dv">2</span>, <span class="at">rotation =</span> <span class="st">&quot;none&quot;</span>, <span class="at">scores =</span> <span class="st">&quot;regression&quot;</span>)  <span class="co"># 回転なし</span></span>
+<span id="cb295-2"><a href="探索的因子分析.html#cb295-2" tabindex="-1"></a>tokuten_fac3 <span class="ot">&lt;-</span> <span class="fu">factanal</span>(tokuten, <span class="at">factors =</span> <span class="dv">2</span>, <span class="at">rotation =</span> <span class="st">&quot;promax&quot;</span>, <span class="at">scores =</span> <span class="st">&quot;regression&quot;</span>)  <span class="co"># promax 回転</span></span>
+<span id="cb295-3"><a href="探索的因子分析.html#cb295-3" tabindex="-1"></a>tokuten_fac4 <span class="ot">&lt;-</span> <span class="fu">factanal</span>(tokuten, <span class="at">factors =</span> <span class="dv">2</span>, <span class="at">scores =</span> <span class="st">&quot;regression&quot;</span>)  <span class="co"># varimax 回転</span></span>
+<span id="cb295-4"><a href="探索的因子分析.html#cb295-4" tabindex="-1"></a>tokuten_fac2<span class="sc">$</span>loadings</span>
+<span id="cb295-5"><a href="探索的因子分析.html#cb295-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb295-6"><a href="探索的因子分析.html#cb295-6" tabindex="-1"></a><span class="co">#&gt; Loadings:</span></span>
+<span id="cb295-7"><a href="探索的因子分析.html#cb295-7" tabindex="-1"></a><span class="co">#&gt;                Factor1 Factor2</span></span>
+<span id="cb295-8"><a href="探索的因子分析.html#cb295-8" tabindex="-1"></a><span class="co">#&gt; 専門性          0.722  -0.408 </span></span>
+<span id="cb295-9"><a href="探索的因子分析.html#cb295-9" tabindex="-1"></a><span class="co">#&gt; 分析力          0.825  -0.442 </span></span>
+<span id="cb295-10"><a href="探索的因子分析.html#cb295-10" tabindex="-1"></a><span class="co">#&gt; リーダーシップ  0.660   0.367 </span></span>
+<span id="cb295-11"><a href="探索的因子分析.html#cb295-11" tabindex="-1"></a><span class="co">#&gt; プレゼン力      0.582   0.568 </span></span>
+<span id="cb295-12"><a href="探索的因子分析.html#cb295-12" tabindex="-1"></a><span class="co">#&gt; コミュ力        0.813   0.434 </span></span>
+<span id="cb295-13"><a href="探索的因子分析.html#cb295-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb295-14"><a href="探索的因子分析.html#cb295-14" tabindex="-1"></a><span class="co">#&gt;                Factor1 Factor2</span></span>
+<span id="cb295-15"><a href="探索的因子分析.html#cb295-15" tabindex="-1"></a><span class="co">#&gt; SS loadings      2.638   1.007</span></span>
+<span id="cb295-16"><a href="探索的因子分析.html#cb295-16" tabindex="-1"></a><span class="co">#&gt; Proportion Var   0.528   0.201</span></span>
+<span id="cb295-17"><a href="探索的因子分析.html#cb295-17" tabindex="-1"></a><span class="co">#&gt; Cumulative Var   0.528   0.729</span></span>
+<span id="cb295-18"><a href="探索的因子分析.html#cb295-18" tabindex="-1"></a>tokuten_fac3<span class="sc">$</span>loadings  <span class="co"># 単純構造に近づく → 解釈しやすい</span></span>
+<span id="cb295-19"><a href="探索的因子分析.html#cb295-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb295-20"><a href="探索的因子分析.html#cb295-20" tabindex="-1"></a><span class="co">#&gt; Loadings:</span></span>
+<span id="cb295-21"><a href="探索的因子分析.html#cb295-21" tabindex="-1"></a><span class="co">#&gt;                Factor1 Factor2</span></span>
+<span id="cb295-22"><a href="探索的因子分析.html#cb295-22" tabindex="-1"></a><span class="co">#&gt; 専門性                  0.830 </span></span>
+<span id="cb295-23"><a href="探索的因子分析.html#cb295-23" tabindex="-1"></a><span class="co">#&gt; 分析力                  0.926 </span></span>
+<span id="cb295-24"><a href="探索的因子分析.html#cb295-24" tabindex="-1"></a><span class="co">#&gt; リーダーシップ  0.717         </span></span>
+<span id="cb295-25"><a href="探索的因子分析.html#cb295-25" tabindex="-1"></a><span class="co">#&gt; プレゼン力      0.869  -0.154 </span></span>
+<span id="cb295-26"><a href="探索的因子分析.html#cb295-26" tabindex="-1"></a><span class="co">#&gt; コミュ力        0.866   0.114 </span></span>
+<span id="cb295-27"><a href="探索的因子分析.html#cb295-27" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb295-28"><a href="探索的因子分析.html#cb295-28" tabindex="-1"></a><span class="co">#&gt;                Factor1 Factor2</span></span>
+<span id="cb295-29"><a href="探索的因子分析.html#cb295-29" tabindex="-1"></a><span class="co">#&gt; SS loadings      2.019   1.589</span></span>
+<span id="cb295-30"><a href="探索的因子分析.html#cb295-30" tabindex="-1"></a><span class="co">#&gt; Proportion Var   0.404   0.318</span></span>
+<span id="cb295-31"><a href="探索的因子分析.html#cb295-31" tabindex="-1"></a><span class="co">#&gt; Cumulative Var   0.404   0.722</span></span>
+<span id="cb295-32"><a href="探索的因子分析.html#cb295-32" tabindex="-1"></a>tokuten_fac4<span class="sc">$</span>loadings</span>
+<span id="cb295-33"><a href="探索的因子分析.html#cb295-33" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb295-34"><a href="探索的因子分析.html#cb295-34" tabindex="-1"></a><span class="co">#&gt; Loadings:</span></span>
+<span id="cb295-35"><a href="探索的因子分析.html#cb295-35" tabindex="-1"></a><span class="co">#&gt;                Factor1 Factor2</span></span>
+<span id="cb295-36"><a href="探索的因子分析.html#cb295-36" tabindex="-1"></a><span class="co">#&gt; 専門性         0.180   0.810  </span></span>
+<span id="cb295-37"><a href="探索的因子分析.html#cb295-37" tabindex="-1"></a><span class="co">#&gt; 分析力         0.223   0.909  </span></span>
+<span id="cb295-38"><a href="探索的因子分析.html#cb295-38" tabindex="-1"></a><span class="co">#&gt; リーダーシップ 0.714   0.246  </span></span>
+<span id="cb295-39"><a href="探索的因子分析.html#cb295-39" tabindex="-1"></a><span class="co">#&gt; プレゼン力     0.811          </span></span>
+<span id="cb295-40"><a href="探索的因子分析.html#cb295-40" tabindex="-1"></a><span class="co">#&gt; コミュ力       0.866   0.315  </span></span>
+<span id="cb295-41"><a href="探索的因子分析.html#cb295-41" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb295-42"><a href="探索的因子分析.html#cb295-42" tabindex="-1"></a><span class="co">#&gt;                Factor1 Factor2</span></span>
+<span id="cb295-43"><a href="探索的因子分析.html#cb295-43" tabindex="-1"></a><span class="co">#&gt; SS loadings      2.001   1.644</span></span>
+<span id="cb295-44"><a href="探索的因子分析.html#cb295-44" tabindex="-1"></a><span class="co">#&gt; Proportion Var   0.400   0.329</span></span>
+<span id="cb295-45"><a href="探索的因子分析.html#cb295-45" tabindex="-1"></a><span class="co">#&gt; Cumulative Var   0.400   0.729</span></span></code></pre></div>
+<p>回転なしでは, 第1因子が全ての変数に大きな負荷量を持ち, 解釈しにくい.
+varimax 回転では多くの変数がもう一方の因子にも 0.2〜0.3 程度の負荷量を持っていたが, promax 回転では, もう一方の因子への負荷量が小さく (多くは 0.1 未満で空欄に) なり, 解釈しやすくなった.</p>
+<div class="sourceCode" id="cb296"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb296-1"><a href="探索的因子分析.html#cb296-1" tabindex="-1"></a><span class="fu">head</span>(tokuten_fac3<span class="sc">$</span>scores, <span class="dv">10</span>)  <span class="co"># 因子得点</span></span>
+<span id="cb296-2"><a href="探索的因子分析.html#cb296-2" tabindex="-1"></a><span class="co">#&gt;         Factor1      Factor2</span></span>
+<span id="cb296-3"><a href="探索的因子分析.html#cb296-3" tabindex="-1"></a><span class="co">#&gt; 金   -0.7837982  0.335754006</span></span>
+<span id="cb296-4"><a href="探索的因子分析.html#cb296-4" tabindex="-1"></a><span class="co">#&gt; 加藤  0.2189680 -0.001191321</span></span>
+<span id="cb296-5"><a href="探索的因子分析.html#cb296-5" tabindex="-1"></a><span class="co">#&gt; 伊藤  1.3516629  0.387409265</span></span>
+<span id="cb296-6"><a href="探索的因子分析.html#cb296-6" tabindex="-1"></a><span class="co">#&gt; 山田  0.2522934 -0.724666432</span></span>
+<span id="cb296-7"><a href="探索的因子分析.html#cb296-7" tabindex="-1"></a><span class="co">#&gt; 鈴木  0.6064807  0.063030681</span></span>
+<span id="cb296-8"><a href="探索的因子分析.html#cb296-8" tabindex="-1"></a><span class="co">#&gt; 馬    1.2557424  0.259283499</span></span>
+<span id="cb296-9"><a href="探索的因子分析.html#cb296-9" tabindex="-1"></a><span class="co">#&gt; 王    0.9225957  0.895755121</span></span>
+<span id="cb296-10"><a href="探索的因子分析.html#cb296-10" tabindex="-1"></a><span class="co">#&gt; 劉   -1.4625531  0.583660747</span></span>
+<span id="cb296-11"><a href="探索的因子分析.html#cb296-11" tabindex="-1"></a><span class="co">#&gt; 趙   -0.3456374  0.030858914</span></span>
+<span id="cb296-12"><a href="探索的因子分析.html#cb296-12" tabindex="-1"></a><span class="co">#&gt; 呉   -1.1159191  0.242931675</span></span></code></pre></div>
+<p>注) 斜交回転 (promax) の因子得点は, 計算方法によっては因子間の相関が正しく反映されない.
+因子得点を他の分析 (回帰分析やクラスター分析など) に使うときは, 直交回転 (varimax) の因子得点を使う方が無難である.</p>
+<div class="sourceCode" id="cb297"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb297-1"><a href="探索的因子分析.html#cb297-1" tabindex="-1"></a><span class="co"># 因子負荷量の棒グラフ</span></span>
+<span id="cb297-2"><a href="探索的因子分析.html#cb297-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb297-3"><a href="探索的因子分析.html#cb297-3" tabindex="-1"></a><span class="fu">barplot</span>(tokuten_fac<span class="sc">$</span>loadings[, <span class="dv">1</span>], <span class="at">col =</span> <span class="st">&quot;orange&quot;</span>, <span class="at">las =</span> <span class="dv">2</span>, <span class="at">main =</span> <span class="st">&quot;Factor1 (varimax)&quot;</span>)</span>
+<span id="cb297-4"><a href="探索的因子分析.html#cb297-4" tabindex="-1"></a><span class="fu">barplot</span>(tokuten_fac<span class="sc">$</span>loadings[, <span class="dv">2</span>], <span class="at">col =</span> <span class="st">&quot;lightblue&quot;</span>, <span class="at">las =</span> <span class="dv">2</span>, <span class="at">main =</span> <span class="st">&quot;Factor2 (varimax)&quot;</span>)</span>
+<span id="cb297-5"><a href="探索的因子分析.html#cb297-5" tabindex="-1"></a><span class="fu">barplot</span>(tokuten_fac3<span class="sc">$</span>loadings[, <span class="dv">1</span>], <span class="at">col =</span> <span class="st">&quot;orange&quot;</span>, <span class="at">las =</span> <span class="dv">2</span>, <span class="at">main =</span> <span class="st">&quot;Factor1 (promax)&quot;</span>)</span>
+<span id="cb297-6"><a href="探索的因子分析.html#cb297-6" tabindex="-1"></a><span class="fu">barplot</span>(tokuten_fac3<span class="sc">$</span>loadings[, <span class="dv">2</span>], <span class="at">col =</span> <span class="st">&quot;lightblue&quot;</span>, <span class="at">las =</span> <span class="dv">2</span>, <span class="at">main =</span> <span class="st">&quot;Factor2 (promax)&quot;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-137-1.png" width="75%" /></p>
+<div class="sourceCode" id="cb298"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb298-1"><a href="探索的因子分析.html#cb298-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb299"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb299-1"><a href="探索的因子分析.html#cb299-1" tabindex="-1"></a><span class="co"># 因子得点と因子負荷量のバイプロット</span></span>
+<span id="cb299-2"><a href="探索的因子分析.html#cb299-2" tabindex="-1"></a><span class="fu">biplot</span>(tokuten_fac3<span class="sc">$</span>scores, tokuten_fac3<span class="sc">$</span>loadings, <span class="at">cex =</span> <span class="fu">c</span>(<span class="fl">0.7</span>, <span class="fl">0.9</span>))</span>
+<span id="cb299-3"><a href="探索的因子分析.html#cb299-3" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">v =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">3</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-138-1.png" width="75%" /></p>
+<div class="sourceCode" id="cb300"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb300-1"><a href="探索的因子分析.html#cb300-1" tabindex="-1"></a><span class="co"># 共通性と独自性</span></span>
+<span id="cb300-2"><a href="探索的因子分析.html#cb300-2" tabindex="-1"></a>tokuten_fac3<span class="sc">$</span>uniquenesses  <span class="co"># 独自性</span></span>
+<span id="cb300-3"><a href="探索的因子分析.html#cb300-3" tabindex="-1"></a><span class="co">#&gt;         専門性         分析力 リーダーシップ     プレゼン力       コミュ力 </span></span>
+<span id="cb300-4"><a href="探索的因子分析.html#cb300-4" tabindex="-1"></a><span class="co">#&gt;      0.3122369      0.1238380      0.4294971      0.3395409      0.1502496</span></span>
+<span id="cb300-5"><a href="探索的因子分析.html#cb300-5" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> tokuten_fac3<span class="sc">$</span>uniquenesses  <span class="co"># 共通性</span></span>
+<span id="cb300-6"><a href="探索的因子分析.html#cb300-6" tabindex="-1"></a><span class="co">#&gt;         専門性         分析力 リーダーシップ     プレゼン力       コミュ力 </span></span>
+<span id="cb300-7"><a href="探索的因子分析.html#cb300-7" tabindex="-1"></a><span class="co">#&gt;      0.6877631      0.8761620      0.5705029      0.6604591      0.8497504</span></span></code></pre></div>
+<p>例えば, リーダーシップの独自性は0.43なので, リーダーシップの分散の約57%は共通因子で説明できる.</p>
+<p><strong>自主課題</strong>:
+因子数を変える (例えば <code>factors = 1</code>) と, 出力 (特に適合度の検定) はどう変わるか確かめてみよう.</p>
+</div>
+<div id="パッケージ-psych-の関数-fa" class="section level3 unnumbered hasAnchor">
+<h3>パッケージ psych の関数 fa()<a href="探索的因子分析.html#パッケージ-psych-の関数-fa" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>関数<code>fa()</code>は因子分析の多機能な関数で, 最尤法以外の推定法 (主因子法など) も選べ, 適合度や信頼性などの指標も計算する.</p>
+<pre><code>fa() の主な引数:
+- fm (推定方法): &quot;ml&quot; (最尤法), &quot;pa&quot; (主因子法), &quot;gls&quot; (一般化最小2乗法),
+                 &quot;wls&quot; (重み付き最小2乗法), &quot;minres&quot; (最小残差法)
+- rotate (回転方法):
+  - 直交回転: &quot;none&quot;, &quot;quartimax&quot;, &quot;varimax&quot;
+  - 斜交回転: &quot;simplimax&quot;, &quot;oblimin&quot;, &quot;promax&quot;
+※ デフォルト: rotate = &quot;oblimin&quot;, fm = &quot;minres&quot;</code></pre>
+<div class="sourceCode" id="cb302"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb302-1"><a href="探索的因子分析.html#cb302-1" tabindex="-1"></a>tokuten_fa <span class="ot">&lt;-</span> <span class="fu">fa</span>(<span class="at">r =</span> tokuten, <span class="at">nfactors =</span> <span class="dv">2</span>, <span class="at">rotate =</span> <span class="st">&quot;none&quot;</span>, <span class="at">fm =</span> <span class="st">&quot;pa&quot;</span>, <span class="at">scores =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb302-2"><a href="探索的因子分析.html#cb302-2" tabindex="-1"></a>tokuten_fa  <span class="co"># 標準化された負荷量 (パターン行列) などを表示</span></span>
+<span id="cb302-3"><a href="探索的因子分析.html#cb302-3" tabindex="-1"></a><span class="co">#&gt; Factor Analysis using method =  pa</span></span>
+<span id="cb302-4"><a href="探索的因子分析.html#cb302-4" tabindex="-1"></a><span class="co">#&gt; Call: fa(r = tokuten, nfactors = 2, rotate = &quot;none&quot;, scores = TRUE, </span></span>
+<span id="cb302-5"><a href="探索的因子分析.html#cb302-5" tabindex="-1"></a><span class="co">#&gt;     fm = &quot;pa&quot;)</span></span>
+<span id="cb302-6"><a href="探索的因子分析.html#cb302-6" tabindex="-1"></a><span class="co">#&gt; Standardized loadings (pattern matrix) based upon correlation matrix</span></span>
+<span id="cb302-7"><a href="探索的因子分析.html#cb302-7" tabindex="-1"></a><span class="co">#&gt;                 PA1   PA2   h2   u2 com</span></span>
+<span id="cb302-8"><a href="探索的因子分析.html#cb302-8" tabindex="-1"></a><span class="co">#&gt; 専門性         0.65  0.56 0.74 0.26 2.0</span></span>
+<span id="cb302-9"><a href="探索的因子分析.html#cb302-9" tabindex="-1"></a><span class="co">#&gt; 分析力         0.73  0.53 0.82 0.18 1.8</span></span>
+<span id="cb302-10"><a href="探索的因子分析.html#cb302-10" tabindex="-1"></a><span class="co">#&gt; リーダーシップ 0.70 -0.28 0.57 0.43 1.3</span></span>
+<span id="cb302-11"><a href="探索的因子分析.html#cb302-11" tabindex="-1"></a><span class="co">#&gt; プレゼン力     0.66 -0.46 0.65 0.35 1.8</span></span>
+<span id="cb302-12"><a href="探索的因子分析.html#cb302-12" tabindex="-1"></a><span class="co">#&gt; コミュ力       0.88 -0.29 0.86 0.14 1.2</span></span>
+<span id="cb302-13"><a href="探索的因子分析.html#cb302-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb302-14"><a href="探索的因子分析.html#cb302-14" tabindex="-1"></a><span class="co">#&gt;                        PA1  PA2</span></span>
+<span id="cb302-15"><a href="探索的因子分析.html#cb302-15" tabindex="-1"></a><span class="co">#&gt; SS loadings           2.67 0.97</span></span>
+<span id="cb302-16"><a href="探索的因子分析.html#cb302-16" tabindex="-1"></a><span class="co">#&gt; Proportion Var        0.53 0.19</span></span>
+<span id="cb302-17"><a href="探索的因子分析.html#cb302-17" tabindex="-1"></a><span class="co">#&gt; Cumulative Var        0.53 0.73</span></span>
+<span id="cb302-18"><a href="探索的因子分析.html#cb302-18" tabindex="-1"></a><span class="co">#&gt; Proportion Explained  0.73 0.27</span></span>
+<span id="cb302-19"><a href="探索的因子分析.html#cb302-19" tabindex="-1"></a><span class="co">#&gt; Cumulative Proportion 0.73 1.00</span></span>
+<span id="cb302-20"><a href="探索的因子分析.html#cb302-20" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb302-21"><a href="探索的因子分析.html#cb302-21" tabindex="-1"></a><span class="co">#&gt; Mean item complexity =  1.6</span></span>
+<span id="cb302-22"><a href="探索的因子分析.html#cb302-22" tabindex="-1"></a><span class="co">#&gt; Test of the hypothesis that 2 factors are sufficient.</span></span>
+<span id="cb302-23"><a href="探索的因子分析.html#cb302-23" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb302-24"><a href="探索的因子分析.html#cb302-24" tabindex="-1"></a><span class="co">#&gt; df null model =  10  with the objective function =  2.71 with Chi Square =  71.85</span></span>
+<span id="cb302-25"><a href="探索的因子分析.html#cb302-25" tabindex="-1"></a><span class="co">#&gt; df of  the model are 1  and the objective function was  0.05 </span></span>
+<span id="cb302-26"><a href="探索的因子分析.html#cb302-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb302-27"><a href="探索的因子分析.html#cb302-27" tabindex="-1"></a><span class="co">#&gt; The root mean square of the residuals (RMSR) is  0.02 </span></span>
+<span id="cb302-28"><a href="探索的因子分析.html#cb302-28" tabindex="-1"></a><span class="co">#&gt; The df corrected root mean square of the residuals is  0.06 </span></span>
+<span id="cb302-29"><a href="探索的因子分析.html#cb302-29" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb302-30"><a href="探索的因子分析.html#cb302-30" tabindex="-1"></a><span class="co">#&gt; The harmonic n.obs is  30 with the empirical chi square  0.22  with prob &lt;  0.64 </span></span>
+<span id="cb302-31"><a href="探索的因子分析.html#cb302-31" tabindex="-1"></a><span class="co">#&gt; The total n.obs was  30  with Likelihood Chi Square =  1.17  with prob &lt;  0.28 </span></span>
+<span id="cb302-32"><a href="探索的因子分析.html#cb302-32" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb302-33"><a href="探索的因子分析.html#cb302-33" tabindex="-1"></a><span class="co">#&gt; Tucker Lewis Index of factoring reliability =  0.971</span></span>
+<span id="cb302-34"><a href="探索的因子分析.html#cb302-34" tabindex="-1"></a><span class="co">#&gt; RMSEA index =  0.067  and the 90 % confidence intervals are  0 0.506</span></span>
+<span id="cb302-35"><a href="探索的因子分析.html#cb302-35" tabindex="-1"></a><span class="co">#&gt; BIC =  -2.23</span></span>
+<span id="cb302-36"><a href="探索的因子分析.html#cb302-36" tabindex="-1"></a><span class="co">#&gt; Fit based upon off diagonal values = 1</span></span>
+<span id="cb302-37"><a href="探索的因子分析.html#cb302-37" tabindex="-1"></a><span class="co">#&gt; Measures of factor score adequacy             </span></span>
+<span id="cb302-38"><a href="探索的因子分析.html#cb302-38" tabindex="-1"></a><span class="co">#&gt;                                                    PA1  PA2</span></span>
+<span id="cb302-39"><a href="探索的因子分析.html#cb302-39" tabindex="-1"></a><span class="co">#&gt; Correlation of (regression) scores with factors   0.96 0.90</span></span>
+<span id="cb302-40"><a href="探索的因子分析.html#cb302-40" tabindex="-1"></a><span class="co">#&gt; Multiple R square of scores with factors          0.93 0.80</span></span>
+<span id="cb302-41"><a href="探索的因子分析.html#cb302-41" tabindex="-1"></a><span class="co">#&gt; Minimum correlation of possible factor scores     0.85 0.61</span></span>
+<span id="cb302-42"><a href="探索的因子分析.html#cb302-42" tabindex="-1"></a>tokuten_fa<span class="sc">$</span>communality  <span class="co"># 共通性</span></span>
+<span id="cb302-43"><a href="探索的因子分析.html#cb302-43" tabindex="-1"></a><span class="co">#&gt;         専門性         分析力 リーダーシップ     プレゼン力       コミュ力 </span></span>
+<span id="cb302-44"><a href="探索的因子分析.html#cb302-44" tabindex="-1"></a><span class="co">#&gt;      0.7389937      0.8200296      0.5703119      0.6514026      0.8550856</span></span></code></pre></div>
+<p>回転しない場合, 第1因子 (<code>PA1</code>) は全ての変数に大きな正の負荷量を持つ「総合的なスキル」, 第2因子 (<code>PA2</code>) は専門性・分析力と対人スキルの3項目で符号が逆になる「専門・分析 vs 対人」の対比となる.
+回転しない因子は, 主成分分析の主成分と似た解釈になることが多い.</p>
+<p>(参考) 斜交回転 (oblimin) と比べてみる. 関数<code>fa()</code>の結果は, そのまま<code>biplot()</code>に与えることができる (斜交回転にはパッケージ<strong>GPArotation</strong>が必要).</p>
+<div class="sourceCode" id="cb303"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb303-1"><a href="探索的因子分析.html#cb303-1" tabindex="-1"></a>tokuten_fa2 <span class="ot">&lt;-</span> <span class="fu">fa</span>(<span class="at">r =</span> tokuten, <span class="at">nfactors =</span> <span class="dv">2</span>, <span class="at">rotate =</span> <span class="st">&quot;oblimin&quot;</span>, <span class="at">fm =</span> <span class="st">&quot;pa&quot;</span>, <span class="at">scores =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb303-2"><a href="探索的因子分析.html#cb303-2" tabindex="-1"></a><span class="fu">print</span>(tokuten_fa2<span class="sc">$</span>loadings, <span class="at">cutoff =</span> <span class="fl">0.3</span>)</span>
+<span id="cb303-3"><a href="探索的因子分析.html#cb303-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb303-4"><a href="探索的因子分析.html#cb303-4" tabindex="-1"></a><span class="co">#&gt; Loadings:</span></span>
+<span id="cb303-5"><a href="探索的因子分析.html#cb303-5" tabindex="-1"></a><span class="co">#&gt;                PA1    PA2   </span></span>
+<span id="cb303-6"><a href="探索的因子分析.html#cb303-6" tabindex="-1"></a><span class="co">#&gt; 専門性                 0.872</span></span>
+<span id="cb303-7"><a href="探索的因子分析.html#cb303-7" tabindex="-1"></a><span class="co">#&gt; 分析力                 0.883</span></span>
+<span id="cb303-8"><a href="探索的因子分析.html#cb303-8" tabindex="-1"></a><span class="co">#&gt; リーダーシップ  0.728       </span></span>
+<span id="cb303-9"><a href="探索的因子分析.html#cb303-9" tabindex="-1"></a><span class="co">#&gt; プレゼン力      0.859       </span></span>
+<span id="cb303-10"><a href="探索的因子分析.html#cb303-10" tabindex="-1"></a><span class="co">#&gt; コミュ力        0.862       </span></span>
+<span id="cb303-11"><a href="探索的因子分析.html#cb303-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb303-12"><a href="探索的因子分析.html#cb303-12" tabindex="-1"></a><span class="co">#&gt;                  PA1   PA2</span></span>
+<span id="cb303-13"><a href="探索的因子分析.html#cb303-13" tabindex="-1"></a><span class="co">#&gt; SS loadings    2.015 1.580</span></span>
+<span id="cb303-14"><a href="探索的因子分析.html#cb303-14" tabindex="-1"></a><span class="co">#&gt; Proportion Var 0.403 0.316</span></span>
+<span id="cb303-15"><a href="探索的因子分析.html#cb303-15" tabindex="-1"></a><span class="co">#&gt; Cumulative Var 0.403 0.719</span></span>
+<span id="cb303-16"><a href="探索的因子分析.html#cb303-16" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb303-17"><a href="探索的因子分析.html#cb303-17" tabindex="-1"></a><span class="fu">biplot</span>(tokuten_fa, <span class="at">main =</span> <span class="st">&quot;回転なし&quot;</span>)</span>
+<span id="cb303-18"><a href="探索的因子分析.html#cb303-18" tabindex="-1"></a><span class="fu">biplot</span>(tokuten_fa2, <span class="at">main =</span> <span class="st">&quot;oblimin 回転&quot;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-141-1.png" width="75%" /></p>
+<div class="sourceCode" id="cb304"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb304-1"><a href="探索的因子分析.html#cb304-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div>
+<p>(参考) 関数<code>fa.diagram()</code>は, 各変数がどの因子と強く関連するか (と因子間の相関) を図示する.</p>
+<div class="sourceCode" id="cb305"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb305-1"><a href="探索的因子分析.html#cb305-1" tabindex="-1"></a><span class="fu">fa.diagram</span>(tokuten_fa2)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-142-1.png" width="75%" /></p>
+</div>
+<div id="因子数の決定" class="section level3 unnumbered hasAnchor">
+<h3>因子数の決定<a href="探索的因子分析.html#因子数の決定" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><strong>平行分析 (parallel analysis)</strong></p>
+<div class="sourceCode" id="cb306"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb306-1"><a href="探索的因子分析.html#cb306-1" tabindex="-1"></a><span class="fu">fa.parallel</span>(tokuten, <span class="at">fm =</span> <span class="st">&quot;ml&quot;</span>, <span class="at">fa =</span> <span class="st">&quot;fa&quot;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-143-1.png" width="75%" /></p>
+<pre><code>#&gt; Parallel analysis suggests that the number of factors =  2  and the number of components =  NA</code></pre>
+<p>平行分析では, 実データの相関行列の固有値と, 同じサイズの乱数データの固有値を比べ, 実データの固有値が乱数データの固有値を上回る因子数を目安にする.</p>
+<p><strong>VSS (Very Simple Structure) 規準</strong></p>
+<div class="sourceCode" id="cb308"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb308-1"><a href="探索的因子分析.html#cb308-1" tabindex="-1"></a>res_vss <span class="ot">&lt;-</span> <span class="fu">vss</span>(tokuten, <span class="at">n =</span> <span class="dv">4</span>, <span class="at">fm =</span> <span class="st">&quot;ml&quot;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-144-1.png" width="75%" /></p>
+<div class="sourceCode" id="cb309"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb309-1"><a href="探索的因子分析.html#cb309-1" tabindex="-1"></a><span class="fu">print</span>(res_vss)</span>
+<span id="cb309-2"><a href="探索的因子分析.html#cb309-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb309-3"><a href="探索的因子分析.html#cb309-3" tabindex="-1"></a><span class="co">#&gt; Very Simple Structure</span></span>
+<span id="cb309-4"><a href="探索的因子分析.html#cb309-4" tabindex="-1"></a><span class="co">#&gt; Call: vss(x = tokuten, n = 4, fm = &quot;ml&quot;)</span></span>
+<span id="cb309-5"><a href="探索的因子分析.html#cb309-5" tabindex="-1"></a><span class="co">#&gt; VSS complexity 1 achieves a maximimum of 0.81  with  3  factors</span></span>
+<span id="cb309-6"><a href="探索的因子分析.html#cb309-6" tabindex="-1"></a><span class="co">#&gt; VSS complexity 2 achieves a maximimum of 0.96  with  2  factors</span></span>
+<span id="cb309-7"><a href="探索的因子分析.html#cb309-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb309-8"><a href="探索的因子分析.html#cb309-8" tabindex="-1"></a><span class="co">#&gt; The Velicer MAP achieves a minimum of 0.19  with  2  factors </span></span>
+<span id="cb309-9"><a href="探索的因子分析.html#cb309-9" tabindex="-1"></a><span class="co">#&gt; BIC achieves a minimum of  -2.27  with  2  factors</span></span>
+<span id="cb309-10"><a href="探索的因子分析.html#cb309-10" tabindex="-1"></a><span class="co">#&gt; Sample Size adjusted BIC achieves a minimum of  0.84  with  2  factors</span></span>
+<span id="cb309-11"><a href="探索的因子分析.html#cb309-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb309-12"><a href="探索的因子分析.html#cb309-12" tabindex="-1"></a><span class="co">#&gt; Statistics by number of factors </span></span>
+<span id="cb309-13"><a href="探索的因子分析.html#cb309-13" tabindex="-1"></a><span class="co">#&gt;   vss1 vss2  map dof   chisq    prob sqresid  fit RMSEA  BIC SABIC complex</span></span>
+<span id="cb309-14"><a href="探索的因子分析.html#cb309-14" tabindex="-1"></a><span class="co">#&gt; 1 0.78 0.00 0.22   5 2.2e+01 0.00057    2.31 0.78 0.333  4.8 20.36     1.0</span></span>
+<span id="cb309-15"><a href="探索的因子分析.html#cb309-15" tabindex="-1"></a><span class="co">#&gt; 2 0.80 0.96 0.19   1 1.1e+00 0.28840    0.44 0.96 0.056 -2.3  0.84     1.1</span></span>
+<span id="cb309-16"><a href="探索的因子分析.html#cb309-16" tabindex="-1"></a><span class="co">#&gt; 3 0.81 0.92 0.38  -2 1.2e-08      NA    0.31 0.97    NA   NA    NA     1.2</span></span>
+<span id="cb309-17"><a href="探索的因子分析.html#cb309-17" tabindex="-1"></a><span class="co">#&gt; 4 0.49 0.83 1.00  -4 3.0e-13      NA    0.23 0.98    NA   NA    NA     1.8</span></span>
+<span id="cb309-18"><a href="探索的因子分析.html#cb309-18" tabindex="-1"></a><span class="co">#&gt;    eChisq    SRMR eCRMS eBIC</span></span>
+<span id="cb309-19"><a href="探索的因子分析.html#cb309-19" tabindex="-1"></a><span class="co">#&gt; 1 2.1e+01 1.9e-01 0.265  4.0</span></span>
+<span id="cb309-20"><a href="探索的因子分析.html#cb309-20" tabindex="-1"></a><span class="co">#&gt; 2 2.7e-01 2.1e-02 0.067 -3.1</span></span>
+<span id="cb309-21"><a href="探索的因子分析.html#cb309-21" tabindex="-1"></a><span class="co">#&gt; 3 2.6e-09 2.1e-06    NA   NA</span></span>
+<span id="cb309-22"><a href="探索的因子分析.html#cb309-22" tabindex="-1"></a><span class="co">#&gt; 4 1.7e-13 1.7e-08    NA   NA</span></span></code></pre></div>
+<p>VSS 規準のほか, Velicer の MAP 規準や BIC なども因子数の目安として表示される.
+平行分析, VSS (complexity 2), MAP, BIC のいずれも, 因子数 2 を示している.
+ただし, <span class="math inline">\(n = 30\)</span>, 変数5つは因子分析としては小さいデータで, 推定が不安定になりやすく, 因子数を3以上にすると自由度が負になる (推定できない) ことにも注意する.</p>
+</div>
+</div>
+<div id="課題-ブランド調査データの因子分析" class="section level2 hasAnchor" number="11.2">
+<h2><span class="header-section-number">11.2</span> 課題: ブランド調査データの因子分析<a href="探索的因子分析.html#課題-ブランド調査データの因子分析" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="データ2-ブランド調査データ-仮想データ" class="section level3 unnumbered hasAnchor">
+<h3>データ2: ブランド調査データ (仮想データ)<a href="探索的因子分析.html#データ2-ブランド調査データ-仮想データ" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<pre><code>brand_survey.csv: n = 100人, p = 12 (仮想データ)
+- 消費者へのアンケート調査の回答, 12項目 (Item1〜Item12, 10段階評価)
+- 1列目は回答者ID (通し番号)</code></pre>
+<div class="sourceCode" id="cb311"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb311-1"><a href="探索的因子分析.html#cb311-1" tabindex="-1"></a>survey <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/brand_survey.csv&quot;</span>)</span>
+<span id="cb311-2"><a href="探索的因子分析.html#cb311-2" tabindex="-1"></a>survey <span class="ot">&lt;-</span> survey[, <span class="sc">-</span><span class="dv">1</span>]  <span class="co"># 第1列 (ID) を除去</span></span></code></pre></div>
+<p><strong>自主課題</strong>: 因子分析を実行してみよう. 手順のヒント:</p>
+<ol style="list-style-type: decimal">
+<li>相関行列 <code>round(cor(survey), 2)</code> を見て, 相関の強い項目のまとまりを探す</li>
+<li>固有値 <code>eigen(cor(survey))$values</code> と <code>fa.parallel(survey, fa = "fa")</code> で因子数を決める</li>
+<li><code>factanal(survey, factors = 因子数, rotation = "promax")</code> を実行し, <code>print(..., cutoff = 0.3)</code> で因子負荷量を表示して, どの項目がどの因子にまとまるかを確認する</li>
+<li>独自性の大きい (どの因子にもあまり負荷しない) 項目はどれか確認する</li>
+</ol>
+</div>
+</div>
+<div id="参考-相関ネットワークの可視化" class="section level2 hasAnchor" number="11.3">
+<h2><span class="header-section-number">11.3</span> (参考) 相関ネットワークの可視化<a href="探索的因子分析.html#参考-相関ネットワークの可視化" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>パッケージ<strong>qgraph</strong>の関数<code>qgraph()</code>で, 変数間の相関を「相関ネットワーク」として可視化できる.
+相関係数の絶対値が 0.2 以上の組を線で結び, 線の太さが相関の強さを表す.</p>
+<div class="sourceCode" id="cb312"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb312-1"><a href="探索的因子分析.html#cb312-1" tabindex="-1"></a><span class="fu">library</span>(qgraph)</span>
+<span id="cb312-2"><a href="探索的因子分析.html#cb312-2" tabindex="-1"></a><span class="fu">qgraph</span>(<span class="fu">cor</span>(tokuten), <span class="at">edge.labels =</span> <span class="cn">TRUE</span>, <span class="at">minimum =</span> <span class="fl">0.2</span>, <span class="at">edge.color =</span> <span class="st">&quot;black&quot;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-146-1.png" width="75%" /></p>
+<p>専門性・分析力と, リーダーシップ・プレゼン力・コミュ力の2つのまとまりが見える.</p>
+<p>検証的因子分析 (CFA) や構造方程式モデリング (SEM) は, パッケージ<strong>lavaan</strong>の関数<code>cfa()</code>, <code>sem()</code>で実行できる.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="主成分分析.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": true,
+"twitter": true,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": null,
+"text": null
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": null,
+"text": null
+},
+"download": null,
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
