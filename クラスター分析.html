@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>12 クラスター分析 | ビジネス統計</title>
+  <meta name="description" content="12 クラスター分析 | ビジネス統計" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="12 クラスター分析 | ビジネス統計" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="12 クラスター分析 | ビジネス統計" />
+  
+  
+  
+
+<meta name="author" content="林 高樹" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="探索的因子分析.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> はじめに</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#コースの目的"><i class="fa fa-check"></i><b>1.1</b> コースの目的</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#統計学統計的手法の学習について"><i class="fa fa-check"></i><b>1.2</b> 統計学/統計的手法の学習について</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#学習の目標"><i class="fa fa-check"></i>学習の目標</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#統計学統計的手法の学習方法"><i class="fa fa-check"></i>統計学/統計的手法の学習方法</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#統計学統計的手法の学習ステップ"><i class="fa fa-check"></i>統計学/統計的手法の学習ステップ</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#ビジネス応用における統計学の最近の趨勢"><i class="fa fa-check"></i><b>1.3</b> ビジネス応用における統計学の最近の趨勢</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#本書内の記載の注意点"><i class="fa fa-check"></i><b>1.4</b> 本書内の記載の注意点</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="r言語の基本.html"><a href="r言語の基本.html"><i class="fa fa-check"></i><b>2</b> R言語の基本</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="r言語の基本.html"><a href="r言語の基本.html#rの基本プログラミング"><i class="fa fa-check"></i><b>2.1</b> Rの基本プログラミング</a>
+<ul>
+<li class="chapter" data-level="" data-path="r言語の基本.html"><a href="r言語の基本.html#生成ai利用に関する注意事項"><i class="fa fa-check"></i>生成AI利用に関する注意事項</a></li>
+<li class="chapter" data-level="2.1.1" data-path="r言語の基本.html"><a href="r言語の基本.html#基本操作"><i class="fa fa-check"></i><b>2.1.1</b> 基本操作</a></li>
+<li class="chapter" data-level="2.1.2" data-path="r言語の基本.html"><a href="r言語の基本.html#基本構文"><i class="fa fa-check"></i><b>2.1.2</b> 基本構文</a></li>
+<li class="chapter" data-level="2.1.3" data-path="r言語の基本.html"><a href="r言語の基本.html#自作関数"><i class="fa fa-check"></i><b>2.1.3</b> 自作関数</a></li>
+<li class="chapter" data-level="2.1.4" data-path="r言語の基本.html"><a href="r言語の基本.html#パッケージのインストール-読み込み"><i class="fa fa-check"></i><b>2.1.4</b> パッケージのインストール &amp; 読み込み</a></li>
+<li class="chapter" data-level="2.1.5" data-path="r言語の基本.html"><a href="r言語の基本.html#ヘルプ"><i class="fa fa-check"></i><b>2.1.5</b> ヘルプ</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="r言語の基本.html"><a href="r言語の基本.html#データの型や構造"><i class="fa fa-check"></i><b>2.2</b> データの型や構造</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="r言語の基本.html"><a href="r言語の基本.html#データの値の種類-データ型"><i class="fa fa-check"></i><b>2.2.1</b> データの値の種類 (“データ型”)</a></li>
+<li class="chapter" data-level="2.2.2" data-path="r言語の基本.html"><a href="r言語の基本.html#データの配列の仕方-データ構造"><i class="fa fa-check"></i><b>2.2.2</b> データの配列の仕方 (“データ構造”)</a></li>
+<li class="chapter" data-level="2.2.3" data-path="r言語の基本.html"><a href="r言語の基本.html#ベクトル"><i class="fa fa-check"></i><b>2.2.3</b> ベクトル</a></li>
+<li class="chapter" data-level="2.2.4" data-path="r言語の基本.html"><a href="r言語の基本.html#行列"><i class="fa fa-check"></i><b>2.2.4</b> 行列</a></li>
+<li class="chapter" data-level="2.2.5" data-path="r言語の基本.html"><a href="r言語の基本.html#リスト"><i class="fa fa-check"></i><b>2.2.5</b> リスト</a></li>
+<li class="chapter" data-level="2.2.6" data-path="r言語の基本.html"><a href="r言語の基本.html#データフレーム"><i class="fa fa-check"></i><b>2.2.6</b> データフレーム</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="r言語の基本.html"><a href="r言語の基本.html#データの操作演算"><i class="fa fa-check"></i><b>2.3</b> データの操作・演算</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="r言語の基本.html"><a href="r言語の基本.html#ベクトルの結合-ソート"><i class="fa fa-check"></i><b>2.3.1</b> ベクトルの結合, ソート</a></li>
+<li class="chapter" data-level="2.3.2" data-path="r言語の基本.html"><a href="r言語の基本.html#二項演算"><i class="fa fa-check"></i><b>2.3.2</b> 二項演算</a></li>
+<li class="chapter" data-level="2.3.3" data-path="r言語の基本.html"><a href="r言語の基本.html#論理演算"><i class="fa fa-check"></i><b>2.3.3</b> 論理演算</a></li>
+<li class="chapter" data-level="2.3.4" data-path="r言語の基本.html"><a href="r言語の基本.html#条件式"><i class="fa fa-check"></i><b>2.3.4</b> 条件式</a></li>
+<li class="chapter" data-level="2.3.5" data-path="r言語の基本.html"><a href="r言語の基本.html#行列演算"><i class="fa fa-check"></i><b>2.3.5</b> 行列演算</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="r言語の基本.html"><a href="r言語の基本.html#r関数"><i class="fa fa-check"></i><b>2.4</b> R関数</a>
+<ul>
+<li class="chapter" data-level="2.4.1" data-path="r言語の基本.html"><a href="r言語の基本.html#数学基本関数"><i class="fa fa-check"></i><b>2.4.1</b> 数学基本関数</a></li>
+<li class="chapter" data-level="2.4.2" data-path="r言語の基本.html"><a href="r言語の基本.html#基本統計量の計算"><i class="fa fa-check"></i><b>2.4.2</b> 基本統計量の計算</a></li>
+<li class="chapter" data-level="2.4.3" data-path="r言語の基本.html"><a href="r言語の基本.html#確率分布"><i class="fa fa-check"></i><b>2.4.3</b> 確率分布</a></li>
+<li class="chapter" data-level="2.4.4" data-path="r言語の基本.html"><a href="r言語の基本.html#その他便利な関数"><i class="fa fa-check"></i><b>2.4.4</b> その他便利な関数</a></li>
+</ul></li>
+<li class="chapter" data-level="2.5" data-path="r言語の基本.html"><a href="r言語の基本.html#データの可視化"><i class="fa fa-check"></i><b>2.5</b> データの可視化</a></li>
+<li class="chapter" data-level="2.6" data-path="r言語の基本.html"><a href="r言語の基本.html#ファイル入出力"><i class="fa fa-check"></i><b>2.6</b> ファイル入出力</a>
+<ul>
+<li class="chapter" data-level="2.6.1" data-path="r言語の基本.html"><a href="r言語の基本.html#テキストファイル読み込み"><i class="fa fa-check"></i><b>2.6.1</b> テキストファイル読み込み</a></li>
+<li class="chapter" data-level="2.6.2" data-path="r言語の基本.html"><a href="r言語の基本.html#テキストファイル書き出し"><i class="fa fa-check"></i><b>2.6.2</b> テキストファイル書き出し</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="仮説検定.html"><a href="仮説検定.html"><i class="fa fa-check"></i><b>3</b> 仮説検定</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="仮説検定.html"><a href="仮説検定.html#平均値の差の検定"><i class="fa fa-check"></i><b>3.1</b> 平均値の差の検定</a>
+<ul>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#平均値の差の検定-ペア検定"><i class="fa fa-check"></i>平均値の差の検定 (ペア検定)</a></li>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#平均値の差の検定-対応のない2標本"><i class="fa fa-check"></i>平均値の差の検定 (対応のない2標本)</a></li>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#平均値の差の検定-ノンパラメトリック検定"><i class="fa fa-check"></i>平均値の差の検定 (ノンパラメトリック検定)</a></li>
+</ul></li>
+<li class="chapter" data-level="3.2" data-path="仮説検定.html"><a href="仮説検定.html#カイ二乗検定"><i class="fa fa-check"></i><b>3.2</b> カイ二乗検定</a>
+<ul>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#独立性検定"><i class="fa fa-check"></i>独立性検定</a></li>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#適合度検定"><i class="fa fa-check"></i>適合度検定</a></li>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#分析例"><i class="fa fa-check"></i>分析例</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="分散分析-anova.html"><a href="分散分析-anova.html"><i class="fa fa-check"></i><b>4</b> 分散分析 (ANOVA)</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="分散分析-anova.html"><a href="分散分析-anova.html#元配置anova"><i class="fa fa-check"></i><b>4.1</b> 1元配置ANOVA</a>
+<ul>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#anovaの計算ロジックの確認"><i class="fa fa-check"></i>ANOVAの計算ロジックの確認*</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="分散分析-anova.html"><a href="分散分析-anova.html#元配置anova-1"><i class="fa fa-check"></i><b>4.2</b> 2元配置ANOVA</a></li>
+<li class="chapter" data-level="4.3" data-path="分散分析-anova.html"><a href="分散分析-anova.html#分析例-1"><i class="fa fa-check"></i><b>4.3</b> 分析例</a>
+<ul>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#データ-口コミサイトの企業評価-仮想データ"><i class="fa fa-check"></i>データ: 口コミサイトの企業評価 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#データ-社内dx研修の理解度テスト-仮想データ-1"><i class="fa fa-check"></i>データ: 社内DX研修の理解度テスト (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#データ-授業経営科学へのフィードバック-実データ-授業アンケート"><i class="fa fa-check"></i>データ: 授業「経営科学」へのフィードバック (実データ: 授業アンケート)</a></li>
+</ul></li>
+<li class="chapter" data-level="4.4" data-path="分散分析-anova.html"><a href="分散分析-anova.html#分散分析と平均値の多重比較"><i class="fa fa-check"></i><b>4.4</b> 分散分析と平均値の多重比較*</a>
+<ul>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#rによる事後分析の実行例"><i class="fa fa-check"></i>Rによる事後分析の実行例</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="線形回帰-1.html"><a href="線形回帰-1.html"><i class="fa fa-check"></i><b>5</b> 線形回帰 (1)</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="線形回帰-1.html"><a href="線形回帰-1.html#基本操作-1"><i class="fa fa-check"></i><b>5.1</b> 基本操作</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#データ-賃貸マンションの家賃-仮想データ"><i class="fa fa-check"></i>データ: 賃貸マンションの家賃 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#推定結果の取り出し方"><i class="fa fa-check"></i>推定結果の取り出し方</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#モデル診断"><i class="fa fa-check"></i>モデル診断</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#予測"><i class="fa fa-check"></i>予測</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#標準化回帰係数"><i class="fa fa-check"></i>標準(化)回帰係数</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="線形回帰-1.html"><a href="線形回帰-1.html#結果の見方分散分析表変数選択"><i class="fa fa-check"></i><b>5.2</b> 結果の見方・分散分析表・変数選択</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#データ-小売チェーンの店舗パフォーマンス-仮想データ"><i class="fa fa-check"></i>データ: 小売チェーンの店舗パフォーマンス (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#分析結果の見方"><i class="fa fa-check"></i>分析結果の見方</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#分散分析表の利用"><i class="fa fa-check"></i>分散分析表の利用</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#モデルの比較-変数組を追加するしないの判断"><i class="fa fa-check"></i>モデルの比較: 変数(組)を追加する・しないの判断</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#変数選択"><i class="fa fa-check"></i>変数選択</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#変数の変換によるモデルの改良"><i class="fa fa-check"></i>変数の変換によるモデルの改良</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#aicbicによるモデル比較"><i class="fa fa-check"></i>AIC/BICによるモデル比較</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#ステップワイズ法による変数選択"><i class="fa fa-check"></i>ステップワイズ法による変数選択</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#vif-多重共線性のチェック"><i class="fa fa-check"></i>VIF (多重共線性のチェック)</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="線形回帰-1.html"><a href="線形回帰-1.html#質的変数を含む回帰診断"><i class="fa fa-check"></i><b>5.3</b> 質的変数を含む回帰診断</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="線形回帰-2.html"><a href="線形回帰-2.html"><i class="fa fa-check"></i><b>6</b> 線形回帰 (2)</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="線形回帰-2.html"><a href="線形回帰-2.html#説明変数に質的変数を含む回帰"><i class="fa fa-check"></i><b>6.1</b> 説明変数に質的変数を含む回帰</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#データ-キャリア年数と月収-仮想データ"><i class="fa fa-check"></i>データ: キャリア年数と月収 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#業種を考慮しない回帰"><i class="fa fa-check"></i>業種を考慮しない回帰</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#業種を加えた回帰"><i class="fa fa-check"></i>業種を加えた回帰</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#交互作用項を加えたモデル"><i class="fa fa-check"></i>交互作用項を加えたモデル</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#能力試験を加えたモデル"><i class="fa fa-check"></i>能力試験を加えたモデル</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#モデル比較"><i class="fa fa-check"></i>モデル比較</a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="線形回帰-2.html"><a href="線形回帰-2.html#分散分析と回帰分析の関係"><i class="fa fa-check"></i><b>6.2</b> 分散分析と回帰分析の関係</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#データ-統計学の試験の得点-仮想データ"><i class="fa fa-check"></i>データ: 統計学の試験の得点 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#lmscore-math-vs-lmscore-factormath"><i class="fa fa-check"></i><code>lm(score ~ math)</code> vs <code>lm(score ~ factor(math))</code></a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="線形回帰-2.html"><a href="線形回帰-2.html#多項式回帰"><i class="fa fa-check"></i><b>6.3</b> 多項式回帰</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#データ-男性労働者の賃金-実データ-islr-の-wage"><i class="fa fa-check"></i>データ: 男性労働者の賃金 (実データ: ISLR の <code>Wage</code>)</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#関数polyによる多項式回帰"><i class="fa fa-check"></i>関数<code>poly()</code>による多項式回帰</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#直交多項式と通常の多項式"><i class="fa fa-check"></i>直交多項式と通常の多項式</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#何次まで多項式を使うべきか"><i class="fa fa-check"></i>何次まで多項式を使うべきか</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html"><i class="fa fa-check"></i><b>7</b> ロジット/プロビット回帰分析</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#基本操作-2"><i class="fa fa-check"></i><b>7.1</b> 基本操作</a>
+<ul>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#シミュレーションデータによる確認"><i class="fa fa-check"></i>シミュレーションデータによる確認</a></li>
+</ul></li>
+<li class="chapter" data-level="7.2" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#データ分析例"><i class="fa fa-check"></i><b>7.2</b> データ分析例</a>
+<ul>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#データ-企業パフォーマンス-集計データ-仮想データ"><i class="fa fa-check"></i>データ: 企業パフォーマンス (集計データ, 仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#データ-個人ローンのデフォルト-仮想データ"><i class="fa fa-check"></i>データ: 個人ローンのデフォルト (仮想データ)</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#オッズ比と相対リスク"><i class="fa fa-check"></i><b>7.3</b> オッズ比と相対リスク</a></li>
+<li class="chapter" data-level="7.4" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#疑似r2の計算"><i class="fa fa-check"></i><b>7.4</b> 疑似R2の計算</a>
+<ul>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#パッケージdesctools"><i class="fa fa-check"></i>パッケージ<strong>DescTools</strong></a></li>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#パッケージpscl"><i class="fa fa-check"></i>パッケージ<strong>pscl</strong></a></li>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#パッケージperformance"><i class="fa fa-check"></i>パッケージ<strong>performance</strong></a></li>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#参考-疑似r2の使い分け"><i class="fa fa-check"></i>(参考) 疑似R2の使い分け</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="判別分析.html"><a href="判別分析.html"><i class="fa fa-check"></i><b>8</b> 判別分析</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="判別分析.html"><a href="判別分析.html#線形判別2次判別"><i class="fa fa-check"></i><b>8.1</b> 線形判別・2次判別</a>
+<ul>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#データ-ビジネススクールの入学許可-実データ-j.-ledolter-の教材より"><i class="fa fa-check"></i>データ: ビジネススクールの入学許可 (実データ: J. Ledolter の教材より)</a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#線形判別-lda"><i class="fa fa-check"></i>線形判別 (LDA)</a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#次判別-qda"><i class="fa fa-check"></i>2次判別 (QDA)</a></li>
+</ul></li>
+<li class="chapter" data-level="8.2" data-path="判別分析.html"><a href="判別分析.html#knn法"><i class="fa fa-check"></i><b>8.2</b> kNN法</a></li>
+<li class="chapter" data-level="8.3" data-path="判別分析.html"><a href="判別分析.html#学習データとテストデータによる評価"><i class="fa fa-check"></i><b>8.3</b> 学習データとテストデータによる評価</a>
+<ul>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#データ-個人ローンのデフォルト-仮想データ-1"><i class="fa fa-check"></i>データ: 個人ローンのデフォルト (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#線形判別"><i class="fa fa-check"></i>線形判別</a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#knn法-1"><i class="fa fa-check"></i>kNN法</a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="判別分析.html"><a href="判別分析.html#判別境界の可視化"><i class="fa fa-check"></i><b>8.4</b> 判別境界の可視化</a>
+<ul>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#パッケージklarの関数partimat"><i class="fa fa-check"></i>パッケージ<strong>klaR</strong>の関数<code>partimat()</code></a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#ナイーブベイズ法"><i class="fa fa-check"></i>ナイーブ・ベイズ法</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="決定木分析.html"><a href="決定木分析.html"><i class="fa fa-check"></i><b>9</b> 決定木分析</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="決定木分析.html"><a href="決定木分析.html#導入-回帰木-vs-線形回帰"><i class="fa fa-check"></i><b>9.1</b> 導入: 回帰木 vs 線形回帰</a>
+<ul>
+<li class="chapter" data-level="" data-path="決定木分析.html"><a href="決定木分析.html#データ-自動車の速度と制動距離-実データ-r-の組み込みデータ-cars"><i class="fa fa-check"></i>データ: 自動車の速度と制動距離 (実データ: R の組み込みデータ <code>cars</code>)</a></li>
+<li class="chapter" data-level="" data-path="決定木分析.html"><a href="決定木分析.html#回帰木の基本操作"><i class="fa fa-check"></i>回帰木の基本操作</a></li>
+</ul></li>
+<li class="chapter" data-level="9.2" data-path="決定木分析.html"><a href="決定木分析.html#回帰木"><i class="fa fa-check"></i><b>9.2</b> 回帰木</a>
+<ul>
+<li class="chapter" data-level="" data-path="決定木分析.html"><a href="決定木分析.html#データ-白ワインの品質-実データ-uci-wine-quality"><i class="fa fa-check"></i>データ: 白ワインの品質 (実データ: UCI Wine Quality)</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="決定木分析.html"><a href="決定木分析.html#分類木"><i class="fa fa-check"></i><b>9.3</b> 分類木</a>
+<ul>
+<li class="chapter" data-level="" data-path="決定木分析.html"><a href="決定木分析.html#データ-自動車の評価-実データ-uci-car-evaluation"><i class="fa fa-check"></i>データ: 自動車の評価 (実データ: UCI Car Evaluation)</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="主成分分析.html"><a href="主成分分析.html"><i class="fa fa-check"></i><b>10</b> 主成分分析</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="主成分分析.html"><a href="主成分分析.html#導入"><i class="fa fa-check"></i><b>10.1</b> 導入</a>
+<ul>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#データ-米国50州の凶悪犯罪-実データ-r-の組み込みデータ-usarrests"><i class="fa fa-check"></i>データ: 米国50州の凶悪犯罪 (実データ: R の組み込みデータ <code>USArrests</code>)</a></li>
+</ul></li>
+<li class="chapter" data-level="10.2" data-path="主成分分析.html"><a href="主成分分析.html#基本操作-3"><i class="fa fa-check"></i><b>10.2</b> 基本操作</a>
+<ul>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#データ-従業員評価-仮想データ"><i class="fa fa-check"></i>データ: 従業員評価 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#pca-の実行"><i class="fa fa-check"></i>PCA の実行</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#主成分負荷量"><i class="fa fa-check"></i>主成分負荷量</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#主成分得点"><i class="fa fa-check"></i>主成分得点</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#バイプロット"><i class="fa fa-check"></i>バイプロット</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#計算結果の確認"><i class="fa fa-check"></i>計算結果の確認</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#元の変数の散布図との比較"><i class="fa fa-check"></i>元の変数の散布図との比較</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#関数prcomp"><i class="fa fa-check"></i>関数<code>prcomp()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="10.3" data-path="主成分分析.html"><a href="主成分分析.html#分散共分散行列-vs-相関行列"><i class="fa fa-check"></i><b>10.3</b> 分散共分散行列 vs 相関行列</a>
+<ul>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#データ-従業員評価2-仮想データ"><i class="fa fa-check"></i>データ: 従業員評価2 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#分散共分散行列に対する-pca-標準化しない"><i class="fa fa-check"></i>分散共分散行列に対する PCA (標準化しない)</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#相関行列に対する-pca-各項目を標準化"><i class="fa fa-check"></i>相関行列に対する PCA (各項目を標準化)</a></li>
+</ul></li>
+<li class="chapter" data-level="10.4" data-path="主成分分析.html"><a href="主成分分析.html#課題"><i class="fa fa-check"></i><b>10.4</b> 課題</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="探索的因子分析.html"><a href="探索的因子分析.html"><i class="fa fa-check"></i><b>11</b> 探索的因子分析</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="探索的因子分析.html"><a href="探索的因子分析.html#基本操作-4"><i class="fa fa-check"></i><b>11.1</b> 基本操作</a>
+<ul>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#データ-従業員スキル自己評価-仮想データ"><i class="fa fa-check"></i>データ: 従業員スキル自己評価 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#因子分析の実行"><i class="fa fa-check"></i>因子分析の実行</a></li>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#因子軸の回転と因子得点"><i class="fa fa-check"></i>因子軸の回転と因子得点</a></li>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#パッケージpsychの関数fa"><i class="fa fa-check"></i>パッケージ<strong>psych</strong>の関数<code>fa()</code></a></li>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#因子数の決定"><i class="fa fa-check"></i>因子数の決定</a></li>
+</ul></li>
+<li class="chapter" data-level="11.2" data-path="探索的因子分析.html"><a href="探索的因子分析.html#課題-1"><i class="fa fa-check"></i><b>11.2</b> 課題</a>
+<ul>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#データ-ブランド調査-仮想データ"><i class="fa fa-check"></i>データ: ブランド調査 (仮想データ)</a></li>
+</ul></li>
+<li class="chapter" data-level="11.3" data-path="探索的因子分析.html"><a href="探索的因子分析.html#参考-相関構造の可視化"><i class="fa fa-check"></i><b>11.3</b> (参考) 相関構造の可視化</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="クラスター分析.html"><a href="クラスター分析.html"><i class="fa fa-check"></i><b>12</b> クラスター分析</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="クラスター分析.html"><a href="クラスター分析.html#基本操作-5"><i class="fa fa-check"></i><b>12.1</b> 基本操作</a>
+<ul>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#データ-従業員評価-仮想データ-1"><i class="fa fa-check"></i>データ: 従業員評価 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#距離行列"><i class="fa fa-check"></i>距離行列</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#階層型クラスタリング"><i class="fa fa-check"></i>階層型クラスタリング</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#結合方法の比較"><i class="fa fa-check"></i>結合方法の比較</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#k-means-法"><i class="fa fa-check"></i>k-means 法</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#変数のクラスタリング"><i class="fa fa-check"></i>変数のクラスタリング</a></li>
+</ul></li>
+<li class="chapter" data-level="12.2" data-path="クラスター分析.html"><a href="クラスター分析.html#課題-2"><i class="fa fa-check"></i><b>12.2</b> 課題</a>
+<ul>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#データ-従業員スキル自己評価-仮想データ-1"><i class="fa fa-check"></i>データ: 従業員スキル自己評価 (仮想データ)</a></li>
+</ul></li>
+<li class="chapter" data-level="12.3" data-path="クラスター分析.html"><a href="クラスター分析.html#疎なデータと距離の選び方"><i class="fa fa-check"></i><b>12.3</b> 疎なデータと距離の選び方</a>
+<ul>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#データ-pos-データ-実データを加工したもの"><i class="fa fa-check"></i>データ: POS データ (実データを加工したもの)</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#購入個数にもとづく距離"><i class="fa fa-check"></i>購入個数にもとづく距離</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#購入の有無-01-にもとづく距離"><i class="fa fa-check"></i>購入の有無 (0/1) にもとづく距離</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#コサイン距離"><i class="fa fa-check"></i>コサイン距離</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#参考-次元縮約-顧客-レシート-のクラスタリング"><i class="fa fa-check"></i>(参考) 次元縮約 → 顧客 (レシート) のクラスタリング</a></li>
+</ul></li>
+<li class="chapter" data-level="12.4" data-path="クラスター分析.html"><a href="クラスター分析.html#参考-hartigan-ルール"><i class="fa fa-check"></i><b>12.4</b> (参考) Hartigan ルール</a></li>
+<li class="chapter" data-level="12.5" data-path="クラスター分析.html"><a href="クラスター分析.html#参考-ワインの化学的特性のクラスタリング"><i class="fa fa-check"></i><b>12.5</b> (参考) ワインの化学的特性のクラスタリング</a>
+<ul>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#データ-白ワインの品質-実データ-uci-wine-quality-1"><i class="fa fa-check"></i>データ: 白ワインの品質 (実データ: UCI Wine Quality)</a></li>
+</ul></li>
+<li class="chapter" data-level="12.6" data-path="クラスター分析.html"><a href="クラスター分析.html#参考-発展的なクラスター分析"><i class="fa fa-check"></i><b>12.6</b> (参考) 発展的なクラスター分析</a>
+<ul>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#関数agnes"><i class="fa fa-check"></i>関数<code>agnes()</code></a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#関数pheatmap"><i class="fa fa-check"></i>関数<code>pheatmap()</code></a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#関数pam-k-medoids-法"><i class="fa fa-check"></i>関数<code>pam()</code> (K-medoids 法)</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#モデルベーストクラスタリング"><i class="fa fa-check"></i>モデルベースト・クラスタリング</a></li>
+</ul></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">ビジネス統計</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="クラスター分析" class="section level1 hasAnchor" number="12">
+<h1><span class="header-section-number">12</span> クラスター分析<a href="クラスター分析.html#クラスター分析" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<!-- 2026.11.20 Claude: 2026年度版の案. データ部分は BS の R演習 (R_clust_dist.R) の従業員評価データ (testdat_eng.csv), 従業員スキル自己評価データ (selfeval30_jp.csv, 課題), POS データ (pos_sample500.csv, UTF-8 版) に対応. BS2025版からの主な変更: 章独自の setup チャンクを削除 (index.Rmd の設定を使う), 作図での Mac 専用フォント指定を削除, POS データを UTF-8 版に (文字コードの指定が不要), k-means に nstart を指定, クラスターの特徴を aggregate() で表示, 見出しを 2026-11-14 の方針に. BS2025版のワインデータの例, Hartigan ルール (useful::FitKMeans), agnes・pheatmap・pam の節は (参考) として残した. 共通部分 (冒頭の説明, 距離行列, inversion, k-means の nstart, 疎なデータでの距離の選び方, 個体数が多い場合の注意, Hartigan ルール, agnes・pheatmap・pam・モデルベースト・クラスタリングの説明) は FDS2026版 130-clust.Rmd に合わせた (2026-11-21) -->
+<p>クラスター分析は, 個体 (または変数) を, 互いに似たもの同士のグループ (クラスター) に分ける手法である.
+あらかじめ正解のグループが与えられていない (教師なし学習) 点で, 判別分析や分類木などの分類の手法とは異なる.
+主な方法として, 個体を1つずつ順に結合していき, その過程を樹形図 (デンドログラム) で表す<strong>階層型クラスタリング</strong>と, あらかじめ決めたクラスター数 <span class="math inline">\(K\)</span> に一度に分ける<strong>非階層型クラスタリング</strong> (代表は k-means 法) がある.</p>
+<p>結果は, 次のような分析者の選択に大きく左右される.</p>
+<ul>
+<li>変数の変換・標準化をするか</li>
+<li>個体間の距離 (非類似度) をどう測るか: ユークリッド距離, マンハッタン距離, 相関係数に基づく距離, コサイン距離など</li>
+<li>クラスター同士の結合方法 (階層型の場合): 完全連結法, 単連結法, 平均連結法, 重心法, ウォード法など</li>
+<li>クラスター数 <span class="math inline">\(K\)</span></li>
+</ul>
+<p>R では, 標準パッケージ<strong>stats</strong>の関数<code>hclust()</code> (階層型) と<code>kmeans()</code> (k-means 法) で実行できる.</p>
+<p>本章の内容は, 授業の R 演習スクリプト <code>R_clust_dist.R</code> に対応する.</p>
+<div id="基本操作-5" class="section level2 hasAnchor" number="12.1">
+<h2><span class="header-section-number">12.1</span> 基本操作<a href="クラスター分析.html#基本操作-5" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="データ-従業員評価-仮想データ-1" class="section level3 unnumbered hasAnchor">
+<h3>データ: 従業員評価 (仮想データ)<a href="クラスター分析.html#データ-従業員評価-仮想データ-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<pre><code>testdat_eng.csv (日本語版: testdat_jap.csv): n = 9人, p = 5 (仮想データ)
+- 各従業員の5項目 (専門性, 分析力, リーダーシップ, プレゼン力, コミュ力) を100点満点で評価</code></pre>
+<p>主成分分析の章でも使ったデータである.</p>
+<div class="sourceCode" id="cb314"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb314-1"><a href="クラスター分析.html#cb314-1" tabindex="-1"></a>tokuten <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/testdat_eng.csv&quot;</span>, <span class="at">skip =</span> <span class="dv">1</span>, <span class="at">header =</span> <span class="cn">TRUE</span>, <span class="at">row.names =</span> <span class="dv">1</span>)</span>
+<span id="cb314-2"><a href="クラスター分析.html#cb314-2" tabindex="-1"></a><span class="co"># tokuten &lt;- read.csv(&#39;class/testdat_jap.csv&#39;, skip = 1, header = TRUE,</span></span>
+<span id="cb314-3"><a href="クラスター分析.html#cb314-3" tabindex="-1"></a><span class="co"># row.names = 1) # 日本語版</span></span>
+<span id="cb314-4"><a href="クラスター分析.html#cb314-4" tabindex="-1"></a>tokuten</span>
+<span id="cb314-5"><a href="クラスター分析.html#cb314-5" tabindex="-1"></a><span class="co">#&gt;          Expertise Analytics Leadership Presentation Communication</span></span>
+<span id="cb314-6"><a href="クラスター分析.html#cb314-6" tabindex="-1"></a><span class="co">#&gt; yamada          80        87         70           65            67</span></span>
+<span id="cb314-7"><a href="クラスター分析.html#cb314-7" tabindex="-1"></a><span class="co">#&gt; suzuki          85        83         65           68            63</span></span>
+<span id="cb314-8"><a href="クラスター分析.html#cb314-8" tabindex="-1"></a><span class="co">#&gt; tanaka          75        70         80           79            75</span></span>
+<span id="cb314-9"><a href="クラスター分析.html#cb314-9" tabindex="-1"></a><span class="co">#&gt; nakamura        70        72         85           83            79</span></span>
+<span id="cb314-10"><a href="クラスター分析.html#cb314-10" tabindex="-1"></a><span class="co">#&gt; ohno            88        85         85           90            91</span></span>
+<span id="cb314-11"><a href="クラスター分析.html#cb314-11" tabindex="-1"></a><span class="co">#&gt; Matsui          75        78         79           85            80</span></span>
+<span id="cb314-12"><a href="クラスター分析.html#cb314-12" tabindex="-1"></a><span class="co">#&gt; takagi          80        80         75           75            80</span></span>
+<span id="cb314-13"><a href="クラスター分析.html#cb314-13" tabindex="-1"></a><span class="co">#&gt; miura           83        72         85           80            83</span></span>
+<span id="cb314-14"><a href="クラスター分析.html#cb314-14" tabindex="-1"></a><span class="co">#&gt; sato            69        82         77           70            80</span></span></code></pre></div>
+</div>
+<div id="距離行列" class="section level3 unnumbered hasAnchor">
+<h3>距離行列<a href="クラスター分析.html#距離行列" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>階層型クラスタリングは, 関数<code>hclust()</code>に距離行列を与えて実行する.
+距離行列は関数<code>dist()</code>で計算する (デフォルトはユークリッド距離. <code>method = "manhattan"</code>, <code>"maximum"</code>, <code>"canberra"</code>, <code>"binary"</code> なども指定可).
+個体 (行) ではなく変数 (列) をクラスタリングする場合は, データを転置 (<code>t()</code>) してから <code>dist()</code> を適用する.
+ここでは5項目とも同じ100点満点の尺度なので, 標準化せずに距離を計算する (単位や散らばりの大きさが異なる場合は, 標準化してから距離を計算するのが基本である).</p>
+<div class="sourceCode" id="cb315"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb315-1"><a href="クラスター分析.html#cb315-1" tabindex="-1"></a>tokuten_dist <span class="ot">&lt;-</span> <span class="fu">dist</span>(tokuten)  <span class="co"># デフォルト: ユークリッド距離</span></span>
+<span id="cb315-2"><a href="クラスター分析.html#cb315-2" tabindex="-1"></a><span class="co"># method = &#39;manhattan&#39;, &#39;maximum&#39;, &#39;canberra&#39;, &#39;binary&#39; なども指定可</span></span>
+<span id="cb315-3"><a href="クラスター分析.html#cb315-3" tabindex="-1"></a><span class="fu">round</span>(tokuten_dist, <span class="dv">2</span>)</span>
+<span id="cb315-4"><a href="クラスター分析.html#cb315-4" tabindex="-1"></a><span class="co">#&gt;          yamada suzuki tanaka nakamura  ohno Matsui takagi miura</span></span>
+<span id="cb315-5"><a href="クラスター分析.html#cb315-5" tabindex="-1"></a><span class="co">#&gt; suzuki     9.54                                                 </span></span>
+<span id="cb315-6"><a href="クラスター分析.html#cb315-6" tabindex="-1"></a><span class="co">#&gt; tanaka    25.96  27.55                                          </span></span>
+<span id="cb315-7"><a href="クラスター分析.html#cb315-7" tabindex="-1"></a><span class="co">#&gt; nakamura  31.91  35.03   9.27                                   </span></span>
+<span id="cb315-8"><a href="クラスター分析.html#cb315-8" tabindex="-1"></a><span class="co">#&gt; ohno      38.65  41.00  28.21    26.19                          </span></span>
+<span id="cb315-9"><a href="クラスター分析.html#cb315-9" tabindex="-1"></a><span class="co">#&gt; Matsui    27.50  29.98  11.22    10.10 20.00                    </span></span>
+<span id="cb315-10"><a href="クラスター分析.html#cb315-10" tabindex="-1"></a><span class="co">#&gt; takagi    18.52  21.73  13.82    18.14 23.13  12.04             </span></span>
+<span id="cb315-11"><a href="クラスター分析.html#cb315-11" tabindex="-1"></a><span class="co">#&gt; miura     30.66  32.70  12.57    13.93 18.92  13.04  14.39      </span></span>
+<span id="cb315-12"><a href="クラスター分析.html#cb315-12" tabindex="-1"></a><span class="co">#&gt; sato      19.72  26.34  17.18    18.30 30.90  16.76  12.41 21.66</span></span></code></pre></div>
+<p><strong>自主課題</strong>: 最初に結合されるのはどの2人か? 次は?</p>
+</div>
+<div id="階層型クラスタリング" class="section level3 unnumbered hasAnchor">
+<h3>階層型クラスタリング<a href="クラスター分析.html#階層型クラスタリング" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><code>hclust()</code>のデフォルトでは, クラスターどうしの結合方法は完全連結法 (最遠隣法) である.</p>
+<div class="sourceCode" id="cb316"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb316-1"><a href="クラスター分析.html#cb316-1" tabindex="-1"></a>tokuten_hc_1 <span class="ot">&lt;-</span> <span class="fu">hclust</span>(tokuten_dist)  <span class="co"># method = &#39;complete&#39;</span></span>
+<span id="cb316-2"><a href="クラスター分析.html#cb316-2" tabindex="-1"></a>tokuten_hc_1<span class="sc">$</span>merge  <span class="co"># クラスター形成履歴 (負: 個体番号, 正: クラスター番号)</span></span>
+<span id="cb316-3"><a href="クラスター分析.html#cb316-3" tabindex="-1"></a><span class="co">#&gt;      [,1] [,2]</span></span>
+<span id="cb316-4"><a href="クラスター分析.html#cb316-4" tabindex="-1"></a><span class="co">#&gt; [1,]   -3   -4</span></span>
+<span id="cb316-5"><a href="クラスター分析.html#cb316-5" tabindex="-1"></a><span class="co">#&gt; [2,]   -1   -2</span></span>
+<span id="cb316-6"><a href="クラスター分析.html#cb316-6" tabindex="-1"></a><span class="co">#&gt; [3,]   -6    1</span></span>
+<span id="cb316-7"><a href="クラスター分析.html#cb316-7" tabindex="-1"></a><span class="co">#&gt; [4,]   -7   -9</span></span>
+<span id="cb316-8"><a href="クラスター分析.html#cb316-8" tabindex="-1"></a><span class="co">#&gt; [5,]   -8    3</span></span>
+<span id="cb316-9"><a href="クラスター分析.html#cb316-9" tabindex="-1"></a><span class="co">#&gt; [6,]    4    5</span></span>
+<span id="cb316-10"><a href="クラスター分析.html#cb316-10" tabindex="-1"></a><span class="co">#&gt; [7,]   -5    6</span></span>
+<span id="cb316-11"><a href="クラスター分析.html#cb316-11" tabindex="-1"></a><span class="co">#&gt; [8,]    2    7</span></span>
+<span id="cb316-12"><a href="クラスター分析.html#cb316-12" tabindex="-1"></a>tokuten_hc_1<span class="sc">$</span>height  <span class="co"># デンドログラムの枝の高さ (結合時のクラスター間距離)</span></span>
+<span id="cb316-13"><a href="クラスター分析.html#cb316-13" tabindex="-1"></a><span class="co">#&gt; [1]  9.273618  9.539392 11.224972 12.409674 13.928388 21.656408 30.903074</span></span>
+<span id="cb316-14"><a href="クラスター分析.html#cb316-14" tabindex="-1"></a><span class="co">#&gt; [8] 41.000000</span></span></code></pre></div>
+<p><code>$merge</code>にはクラスターが形成される過程が, <code>$height</code>には結合が行われたときのクラスター間の距離が格納されている.
+これらを使って描いたものがデンドログラムである.</p>
+<div class="sourceCode" id="cb317"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb317-1"><a href="クラスター分析.html#cb317-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb317-2"><a href="クラスター分析.html#cb317-2" tabindex="-1"></a><span class="fu">plot</span>(tokuten_hc_1)</span>
+<span id="cb317-3"><a href="クラスター分析.html#cb317-3" tabindex="-1"></a><span class="fu">plot</span>(tokuten_hc_1, <span class="at">hang =</span> <span class="sc">-</span><span class="dv">1</span>)  <span class="co"># 葉の位置 (高さ) をそろえる</span></span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-150-1.png" alt="" width="75%" /></p>
+<div class="sourceCode" id="cb318"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb318-1"><a href="クラスター分析.html#cb318-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div>
+<p>関数<code>cutree()</code>でクラスター数を指定してデンドログラムを切断すると, 各個体の所属クラスターが得られる.
+各クラスターの特徴は, クラスターごとに各変数の平均値を求めて調べる.</p>
+<div class="sourceCode" id="cb319"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb319-1"><a href="クラスター分析.html#cb319-1" tabindex="-1"></a>(tokuten_cls2 <span class="ot">&lt;-</span> <span class="fu">cutree</span>(tokuten_hc_1, <span class="at">k =</span> <span class="dv">2</span>))</span>
+<span id="cb319-2"><a href="クラスター分析.html#cb319-2" tabindex="-1"></a><span class="co">#&gt;   yamada   suzuki   tanaka nakamura     ohno   Matsui   takagi    miura </span></span>
+<span id="cb319-3"><a href="クラスター分析.html#cb319-3" tabindex="-1"></a><span class="co">#&gt;        1        1        2        2        2        2        2        2 </span></span>
+<span id="cb319-4"><a href="クラスター分析.html#cb319-4" tabindex="-1"></a><span class="co">#&gt;     sato </span></span>
+<span id="cb319-5"><a href="クラスター分析.html#cb319-5" tabindex="-1"></a><span class="co">#&gt;        2</span></span>
+<span id="cb319-6"><a href="クラスター分析.html#cb319-6" tabindex="-1"></a><span class="fu">aggregate</span>(tokuten, <span class="at">by =</span> <span class="fu">list</span>(<span class="at">cluster =</span> tokuten_cls2), <span class="at">FUN =</span> mean)  <span class="co"># 各クラスターの特徴 (各変数の平均値)</span></span>
+<span id="cb319-7"><a href="クラスター分析.html#cb319-7" tabindex="-1"></a><span class="co">#&gt;   cluster Expertise Analytics Leadership Presentation Communication</span></span>
+<span id="cb319-8"><a href="クラスター分析.html#cb319-8" tabindex="-1"></a><span class="co">#&gt; 1       1  82.50000        85   67.50000     66.50000      65.00000</span></span>
+<span id="cb319-9"><a href="クラスター分析.html#cb319-9" tabindex="-1"></a><span class="co">#&gt; 2       2  77.14286        77   80.85714     80.28571      81.14286</span></span>
+<span id="cb319-10"><a href="クラスター分析.html#cb319-10" tabindex="-1"></a><span class="fu">table</span>(tokuten_cls2)  <span class="co"># 各クラスターの人数</span></span>
+<span id="cb319-11"><a href="クラスター分析.html#cb319-11" tabindex="-1"></a><span class="co">#&gt; tokuten_cls2</span></span>
+<span id="cb319-12"><a href="クラスター分析.html#cb319-12" tabindex="-1"></a><span class="co">#&gt; 1 2 </span></span>
+<span id="cb319-13"><a href="クラスター分析.html#cb319-13" tabindex="-1"></a><span class="co">#&gt; 2 7</span></span></code></pre></div>
+<p>2つのクラスターのうち, 一方 (yamada, suzuki) は専門性・分析力が高く対人スキル (リーダーシップ・プレゼン力・コミュ力) が低め, もう一方はその逆の傾向を持つ.</p>
+</div>
+<div id="結合方法の比較" class="section level3 unnumbered hasAnchor">
+<h3>結合方法の比較<a href="クラスター分析.html#結合方法の比較" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>クラスターどうしの距離の測り方 (結合方法) によって, デンドログラムの形は変わる.</p>
+<div class="sourceCode" id="cb320"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb320-1"><a href="クラスター分析.html#cb320-1" tabindex="-1"></a>tokuten_hc_2 <span class="ot">&lt;-</span> <span class="fu">hclust</span>(tokuten_dist, <span class="at">method =</span> <span class="st">&quot;single&quot;</span>)  <span class="co"># 単連結法 (最近隣法)</span></span>
+<span id="cb320-2"><a href="クラスター分析.html#cb320-2" tabindex="-1"></a>tokuten_hc_3 <span class="ot">&lt;-</span> <span class="fu">hclust</span>(tokuten_dist, <span class="at">method =</span> <span class="st">&quot;ward.D2&quot;</span>)  <span class="co"># ウォード法</span></span>
+<span id="cb320-3"><a href="クラスター分析.html#cb320-3" tabindex="-1"></a>tokuten_hc_4 <span class="ot">&lt;-</span> <span class="fu">hclust</span>(tokuten_dist, <span class="at">method =</span> <span class="st">&quot;average&quot;</span>)  <span class="co"># 平均連結法 (群平均法)</span></span>
+<span id="cb320-4"><a href="クラスター分析.html#cb320-4" tabindex="-1"></a>tokuten_hc_5 <span class="ot">&lt;-</span> <span class="fu">hclust</span>(tokuten_dist, <span class="at">method =</span> <span class="st">&quot;centroid&quot;</span>)  <span class="co"># 重心法 (注: 距離の2乗を使うのが本来の定義)</span></span>
+<span id="cb320-5"><a href="クラスター分析.html#cb320-5" tabindex="-1"></a>tokuten_hc_6 <span class="ot">&lt;-</span> <span class="fu">hclust</span>(tokuten_dist, <span class="at">method =</span> <span class="st">&quot;median&quot;</span>)  <span class="co"># メジアン法</span></span>
+<span id="cb320-6"><a href="クラスター分析.html#cb320-6" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>))</span>
+<span id="cb320-7"><a href="クラスター分析.html#cb320-7" tabindex="-1"></a><span class="fu">plot</span>(tokuten_hc_1, <span class="at">main =</span> <span class="st">&quot;complete&quot;</span>)</span>
+<span id="cb320-8"><a href="クラスター分析.html#cb320-8" tabindex="-1"></a><span class="fu">plot</span>(tokuten_hc_2, <span class="at">main =</span> <span class="st">&quot;single&quot;</span>)</span>
+<span id="cb320-9"><a href="クラスター分析.html#cb320-9" tabindex="-1"></a><span class="fu">plot</span>(tokuten_hc_3, <span class="at">main =</span> <span class="st">&quot;ward.D2&quot;</span>)</span>
+<span id="cb320-10"><a href="クラスター分析.html#cb320-10" tabindex="-1"></a><span class="fu">plot</span>(tokuten_hc_4, <span class="at">main =</span> <span class="st">&quot;average&quot;</span>)</span>
+<span id="cb320-11"><a href="クラスター分析.html#cb320-11" tabindex="-1"></a><span class="fu">plot</span>(tokuten_hc_5, <span class="at">main =</span> <span class="st">&quot;centroid&quot;</span>)</span>
+<span id="cb320-12"><a href="クラスター分析.html#cb320-12" tabindex="-1"></a><span class="fu">plot</span>(tokuten_hc_6, <span class="at">main =</span> <span class="st">&quot;median&quot;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-152-1.png" alt="" width="75%" /></p>
+<div class="sourceCode" id="cb321"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb321-1"><a href="クラスター分析.html#cb321-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div>
+<p>重心法とメジアン法では, 枝の高さが逆転する「inversion (逆転)」が起きている.</p>
+<div class="sourceCode" id="cb322"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb322-1"><a href="クラスター分析.html#cb322-1" tabindex="-1"></a><span class="fu">round</span>(tokuten_hc_5<span class="sc">$</span>height, <span class="dv">2</span>)  <span class="co"># 2回目の結合の高さが, 1回目より低い</span></span>
+<span id="cb322-2"><a href="クラスター分析.html#cb322-2" tabindex="-1"></a><span class="co">#&gt; [1]  9.27  8.34  9.54  9.78 10.21 12.12 18.59 19.31</span></span></code></pre></div>
+<p>「inversion (逆転) 現象」とは, 本来ならばステップが進むにつれてより”遠く”にあるクラスターと結合していくべきところ, より”近い”クラスターどうしが後から結合してしまい, デンドログラムの枝の高さが逆転する現象である. 重心法やメジアン法では, 結合の高さが単調に増加することが保証されないために起こる.
+inversion が起きるとデンドログラムが解釈しにくくなるので, 他の結合方法を検討する.</p>
+</div>
+<div id="k-means-法" class="section level3 unnumbered hasAnchor">
+<h3>k-means 法<a href="クラスター分析.html#k-means-法" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>関数<code>kmeans()</code>を使う. 初期値によって結果が変わるので, <code>nstart</code> で初期値を変えて複数回実行し, 最も良い結果 (クラスター内の平方和が最小のもの) を採用する.</p>
+<div class="sourceCode" id="cb323"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb323-1"><a href="クラスター分析.html#cb323-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb323-2"><a href="クラスター分析.html#cb323-2" tabindex="-1"></a>(tokuten_km3 <span class="ot">&lt;-</span> <span class="fu">kmeans</span>(tokuten, <span class="at">centers =</span> <span class="dv">3</span>, <span class="at">nstart =</span> <span class="dv">20</span>))  <span class="co"># nstart: 初期値を変えて20回実行</span></span>
+<span id="cb323-3"><a href="クラスター分析.html#cb323-3" tabindex="-1"></a><span class="co">#&gt; K-means clustering with 3 clusters of sizes 2, 6, 1</span></span>
+<span id="cb323-4"><a href="クラスター分析.html#cb323-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb323-5"><a href="クラスター分析.html#cb323-5" tabindex="-1"></a><span class="co">#&gt; Cluster means:</span></span>
+<span id="cb323-6"><a href="クラスター分析.html#cb323-6" tabindex="-1"></a><span class="co">#&gt;   Expertise Analytics Leadership Presentation Communication</span></span>
+<span id="cb323-7"><a href="クラスター分析.html#cb323-7" tabindex="-1"></a><span class="co">#&gt; 1  82.50000  85.00000   67.50000     66.50000          65.0</span></span>
+<span id="cb323-8"><a href="クラスター分析.html#cb323-8" tabindex="-1"></a><span class="co">#&gt; 2  75.33333  75.66667   80.16667     78.66667          79.5</span></span>
+<span id="cb323-9"><a href="クラスター分析.html#cb323-9" tabindex="-1"></a><span class="co">#&gt; 3  88.00000  85.00000   85.00000     90.00000          91.0</span></span>
+<span id="cb323-10"><a href="クラスター分析.html#cb323-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb323-11"><a href="クラスター分析.html#cb323-11" tabindex="-1"></a><span class="co">#&gt; Clustering vector:</span></span>
+<span id="cb323-12"><a href="クラスター分析.html#cb323-12" tabindex="-1"></a><span class="co">#&gt;   yamada   suzuki   tanaka nakamura     ohno   Matsui   takagi    miura </span></span>
+<span id="cb323-13"><a href="クラスター分析.html#cb323-13" tabindex="-1"></a><span class="co">#&gt;        1        1        2        2        3        2        2        2 </span></span>
+<span id="cb323-14"><a href="クラスター分析.html#cb323-14" tabindex="-1"></a><span class="co">#&gt;     sato </span></span>
+<span id="cb323-15"><a href="クラスター分析.html#cb323-15" tabindex="-1"></a><span class="co">#&gt;        2 </span></span>
+<span id="cb323-16"><a href="クラスター分析.html#cb323-16" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb323-17"><a href="クラスター分析.html#cb323-17" tabindex="-1"></a><span class="co">#&gt; Within cluster sum of squares by cluster:</span></span>
+<span id="cb323-18"><a href="クラスター分析.html#cb323-18" tabindex="-1"></a><span class="co">#&gt; [1]  45.5000 540.3333   0.0000</span></span>
+<span id="cb323-19"><a href="クラスター分析.html#cb323-19" tabindex="-1"></a><span class="co">#&gt;  (between_SS / total_SS =  72.9 %)</span></span>
+<span id="cb323-20"><a href="クラスター分析.html#cb323-20" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb323-21"><a href="クラスター分析.html#cb323-21" tabindex="-1"></a><span class="co">#&gt; Available components:</span></span>
+<span id="cb323-22"><a href="クラスター分析.html#cb323-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb323-23"><a href="クラスター分析.html#cb323-23" tabindex="-1"></a><span class="co">#&gt; [1] &quot;cluster&quot;      &quot;centers&quot;      &quot;totss&quot;        &quot;withinss&quot;     &quot;tot.withinss&quot;</span></span>
+<span id="cb323-24"><a href="クラスター分析.html#cb323-24" tabindex="-1"></a><span class="co">#&gt; [6] &quot;betweenss&quot;    &quot;size&quot;         &quot;iter&quot;         &quot;ifault&quot;</span></span>
+<span id="cb323-25"><a href="クラスター分析.html#cb323-25" tabindex="-1"></a>tokuten_km3<span class="sc">$</span>cluster</span>
+<span id="cb323-26"><a href="クラスター分析.html#cb323-26" tabindex="-1"></a><span class="co">#&gt;   yamada   suzuki   tanaka nakamura     ohno   Matsui   takagi    miura </span></span>
+<span id="cb323-27"><a href="クラスター分析.html#cb323-27" tabindex="-1"></a><span class="co">#&gt;        1        1        2        2        3        2        2        2 </span></span>
+<span id="cb323-28"><a href="クラスター分析.html#cb323-28" tabindex="-1"></a><span class="co">#&gt;     sato </span></span>
+<span id="cb323-29"><a href="クラスター分析.html#cb323-29" tabindex="-1"></a><span class="co">#&gt;        2</span></span>
+<span id="cb323-30"><a href="クラスター分析.html#cb323-30" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb323-31"><a href="クラスター分析.html#cb323-31" tabindex="-1"></a><span class="fu">kmeans</span>(tokuten, <span class="at">centers =</span> <span class="dv">2</span>, <span class="at">nstart =</span> <span class="dv">20</span>)<span class="sc">$</span>cluster</span>
+<span id="cb323-32"><a href="クラスター分析.html#cb323-32" tabindex="-1"></a><span class="co">#&gt;   yamada   suzuki   tanaka nakamura     ohno   Matsui   takagi    miura </span></span>
+<span id="cb323-33"><a href="クラスター分析.html#cb323-33" tabindex="-1"></a><span class="co">#&gt;        1        1        2        2        2        2        2        2 </span></span>
+<span id="cb323-34"><a href="クラスター分析.html#cb323-34" tabindex="-1"></a><span class="co">#&gt;     sato </span></span>
+<span id="cb323-35"><a href="クラスター分析.html#cb323-35" tabindex="-1"></a><span class="co">#&gt;        2</span></span></code></pre></div>
+</div>
+<div id="変数のクラスタリング" class="section level3 unnumbered hasAnchor">
+<h3>変数のクラスタリング<a href="クラスター分析.html#変数のクラスタリング" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>データを転置すると, 変数 (評価項目) のクラスタリングになる.</p>
+<div class="sourceCode" id="cb324"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb324-1"><a href="クラスター分析.html#cb324-1" tabindex="-1"></a>tokuten_hc_v <span class="ot">&lt;-</span> <span class="fu">hclust</span>(<span class="fu">dist</span>(<span class="fu">t</span>(tokuten)), <span class="at">method =</span> <span class="st">&quot;ward.D2&quot;</span>)</span>
+<span id="cb324-2"><a href="クラスター分析.html#cb324-2" tabindex="-1"></a><span class="fu">plot</span>(tokuten_hc_v, <span class="at">hang =</span> <span class="sc">-</span><span class="dv">1</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-155-1.png" alt="" width="75%" /></p>
+<div class="sourceCode" id="cb325"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb325-1"><a href="クラスター分析.html#cb325-1" tabindex="-1"></a><span class="fu">cutree</span>(tokuten_hc_v, <span class="at">k =</span> <span class="dv">2</span>)</span>
+<span id="cb325-2"><a href="クラスター分析.html#cb325-2" tabindex="-1"></a><span class="co">#&gt;     Expertise     Analytics    Leadership  Presentation Communication </span></span>
+<span id="cb325-3"><a href="クラスター分析.html#cb325-3" tabindex="-1"></a><span class="co">#&gt;             1             1             2             2             2</span></span>
+<span id="cb325-4"><a href="クラスター分析.html#cb325-4" tabindex="-1"></a><span class="fu">aggregate</span>(<span class="fu">t</span>(tokuten), <span class="at">by =</span> <span class="fu">list</span>(<span class="at">cluster =</span> <span class="fu">cutree</span>(tokuten_hc_v, <span class="at">k =</span> <span class="dv">2</span>)), <span class="at">FUN =</span> mean)  <span class="co"># 従業員ごとの, クラスター内の変数の平均</span></span>
+<span id="cb325-5"><a href="クラスター分析.html#cb325-5" tabindex="-1"></a><span class="co">#&gt;   cluster   yamada   suzuki tanaka nakamura     ohno   Matsui   takagi    miura</span></span>
+<span id="cb325-6"><a href="クラスター分析.html#cb325-6" tabindex="-1"></a><span class="co">#&gt; 1       1 83.50000 84.00000   72.5 71.00000 86.50000 76.50000 80.00000 77.50000</span></span>
+<span id="cb325-7"><a href="クラスター分析.html#cb325-7" tabindex="-1"></a><span class="co">#&gt; 2       2 67.33333 65.33333   78.0 82.33333 88.66667 81.33333 76.66667 82.66667</span></span>
+<span id="cb325-8"><a href="クラスター分析.html#cb325-8" tabindex="-1"></a><span class="co">#&gt;   mean.t(tokuten)</span></span>
+<span id="cb325-9"><a href="クラスター分析.html#cb325-9" tabindex="-1"></a><span class="co">#&gt; 1        75.50000</span></span>
+<span id="cb325-10"><a href="クラスター分析.html#cb325-10" tabindex="-1"></a><span class="co">#&gt; 2        75.66667</span></span></code></pre></div>
+<p>専門性・分析力と, リーダーシップ・プレゼン力・コミュ力の2つにまとまる (因子分析の結果と同じまとまり).</p>
+</div>
+</div>
+<div id="課題-2" class="section level2 hasAnchor" number="12.2">
+<h2><span class="header-section-number">12.2</span> 課題<a href="クラスター分析.html#課題-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="データ-従業員スキル自己評価-仮想データ-1" class="section level3 unnumbered hasAnchor">
+<h3>データ: 従業員スキル自己評価 (仮想データ)<a href="クラスター分析.html#データ-従業員スキル自己評価-仮想データ-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<pre><code>selfeval30_jp.csv: n = 30人, p = 5 (仮想データ)
+- 各従業員が, 自身のスキル5項目 (専門性, 分析力, リーダーシップ, プレゼン力, コミュ力) を10段階で自己評価</code></pre>
+<p>因子分析の章で使ったデータである.</p>
+<div class="sourceCode" id="cb327"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb327-1"><a href="クラスター分析.html#cb327-1" tabindex="-1"></a>tokuten30 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/selfeval30_jp.csv&quot;</span>, <span class="at">header =</span> <span class="cn">TRUE</span>, <span class="at">row.names =</span> <span class="dv">1</span>)</span></code></pre></div>
+<p><strong>自主課題</strong>: クラスター分析を実行してみよう. 手順のヒント:</p>
+<ol style="list-style-type: decimal">
+<li>ウォード法 <code>hclust(dist(tokuten30), method = "ward.D2")</code> でデンドログラムを描き, クラスター数を決める</li>
+<li><code>cutree()</code> で切断し, <code>aggregate()</code> で各クラスターの5項目の平均を比べて, クラスターに名前を付ける</li>
+<li>k-means 法 (<code>set.seed(1); kmeans(tokuten30, centers = k, nstart = 20)</code>) の結果と <code>table()</code> で比べる</li>
+<li>(発展) 因子分析の因子得点を使ってクラスター分析すると, 結果はどう変わるか</li>
+</ol>
+</div>
+</div>
+<div id="疎なデータと距離の選び方" class="section level2 hasAnchor" number="12.3">
+<h2><span class="header-section-number">12.3</span> 疎なデータと距離の選び方<a href="クラスター分析.html#疎なデータと距離の選び方" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="データ-pos-データ-実データを加工したもの" class="section level3 unnumbered hasAnchor">
+<h3>データ: POS データ (実データを加工したもの)<a href="クラスター分析.html#データ-pos-データ-実データを加工したもの" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<pre><code>pos_sample500.csv: n = 500件, p = 16
+- 土産物などを扱う店舗のレシート500件 (実際のデータに加工を加え, ランダムに抽出. ID は含まない)
+- 行: レシート (1回の買い物), 列: 16の商品カテゴリー, 値: 各カテゴリーの購入個数 (0, 1, 2, ...)</code></pre>
+<p>大半のセルが 0 の, 疎 (スパース) なデータである.</p>
+<div class="sourceCode" id="cb329"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb329-1"><a href="クラスター分析.html#cb329-1" tabindex="-1"></a>posdat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/pos_sample500.csv&quot;</span>)</span>
+<span id="cb329-2"><a href="クラスター分析.html#cb329-2" tabindex="-1"></a><span class="fu">dim</span>(posdat)</span>
+<span id="cb329-3"><a href="クラスター分析.html#cb329-3" tabindex="-1"></a><span class="co">#&gt; [1] 500  16</span></span>
+<span id="cb329-4"><a href="クラスター分析.html#cb329-4" tabindex="-1"></a><span class="fu">colSums</span>(posdat)  <span class="co"># カテゴリーごとの購入個数の合計</span></span>
+<span id="cb329-5"><a href="クラスター分析.html#cb329-5" tabindex="-1"></a><span class="co">#&gt;         洋菓子土産         和菓子土産       地域限定菓子         水産加工品 </span></span>
+<span id="cb329-6"><a href="クラスター分析.html#cb329-6" tabindex="-1"></a><span class="co">#&gt;                289                604                 21                 92 </span></span>
+<span id="cb329-7"><a href="クラスター分析.html#cb329-7" tabindex="-1"></a><span class="co">#&gt;         地元名産品         畜産加工品         農産加工品 ご当地グロッサリー </span></span>
+<span id="cb329-8"><a href="クラスター分析.html#cb329-8" tabindex="-1"></a><span class="co">#&gt;                 45                 25                 17                 34 </span></span>
+<span id="cb329-9"><a href="クラスター分析.html#cb329-9" tabindex="-1"></a><span class="co">#&gt;           玩具土産           雑貨土産             雑貨類             菓子類 </span></span>
+<span id="cb329-10"><a href="クラスター分析.html#cb329-10" tabindex="-1"></a><span class="co">#&gt;                 15                 18                 39                 64 </span></span>
+<span id="cb329-11"><a href="クラスター分析.html#cb329-11" tabindex="-1"></a><span class="co">#&gt;               麺類        パン.弁当類               飲料         デザート等 </span></span>
+<span id="cb329-12"><a href="クラスター分析.html#cb329-12" tabindex="-1"></a><span class="co">#&gt;                 20                 58                230                 22</span></span>
+<span id="cb329-13"><a href="クラスター分析.html#cb329-13" tabindex="-1"></a><span class="fu">mean</span>(posdat <span class="sc">==</span> <span class="dv">0</span>)  <span class="co"># 0 のセルの割合</span></span>
+<span id="cb329-14"><a href="クラスター分析.html#cb329-14" tabindex="-1"></a><span class="co">#&gt; [1] 0.891625</span></span></code></pre></div>
+</div>
+<div id="購入個数にもとづく距離" class="section level3 unnumbered hasAnchor">
+<h3>購入個数にもとづく距離<a href="クラスター分析.html#購入個数にもとづく距離" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>16の商品カテゴリー (列) を, 買われ方の似ている度合いでクラスタリングする.</p>
+<div class="sourceCode" id="cb330"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb330-1"><a href="クラスター分析.html#cb330-1" tabindex="-1"></a>pos_dist <span class="ot">&lt;-</span> <span class="fu">dist</span>(<span class="fu">t</span>(posdat))  <span class="co"># カテゴリー間の距離</span></span>
+<span id="cb330-2"><a href="クラスター分析.html#cb330-2" tabindex="-1"></a><span class="co"># pos_dist &lt;- dist(posdat) # 顧客 (レシート) 間の距離</span></span>
+<span id="cb330-3"><a href="クラスター分析.html#cb330-3" tabindex="-1"></a>pos_hc <span class="ot">&lt;-</span> <span class="fu">hclust</span>(pos_dist, <span class="at">method =</span> <span class="st">&quot;ward.D2&quot;</span>)</span>
+<span id="cb330-4"><a href="クラスター分析.html#cb330-4" tabindex="-1"></a>pos_hc<span class="sc">$</span>merge  <span class="co"># クラスター形成履歴</span></span>
+<span id="cb330-5"><a href="クラスター分析.html#cb330-5" tabindex="-1"></a><span class="co">#&gt;       [,1] [,2]</span></span>
+<span id="cb330-6"><a href="クラスター分析.html#cb330-6" tabindex="-1"></a><span class="co">#&gt;  [1,]   -9  -10</span></span>
+<span id="cb330-7"><a href="クラスター分析.html#cb330-7" tabindex="-1"></a><span class="co">#&gt;  [2,]   -6  -13</span></span>
+<span id="cb330-8"><a href="クラスター分析.html#cb330-8" tabindex="-1"></a><span class="co">#&gt;  [3,]   -7    1</span></span>
+<span id="cb330-9"><a href="クラスター分析.html#cb330-9" tabindex="-1"></a><span class="co">#&gt;  [4,]    2    3</span></span>
+<span id="cb330-10"><a href="クラスター分析.html#cb330-10" tabindex="-1"></a><span class="co">#&gt;  [5,]   -8    4</span></span>
+<span id="cb330-11"><a href="クラスター分析.html#cb330-11" tabindex="-1"></a><span class="co">#&gt;  [6,]   -3    5</span></span>
+<span id="cb330-12"><a href="クラスター分析.html#cb330-12" tabindex="-1"></a><span class="co">#&gt;  [7,]  -16    6</span></span>
+<span id="cb330-13"><a href="クラスター分析.html#cb330-13" tabindex="-1"></a><span class="co">#&gt;  [8,]  -11    7</span></span>
+<span id="cb330-14"><a href="クラスター分析.html#cb330-14" tabindex="-1"></a><span class="co">#&gt;  [9,]   -5    8</span></span>
+<span id="cb330-15"><a href="クラスター分析.html#cb330-15" tabindex="-1"></a><span class="co">#&gt; [10,]  -12    9</span></span>
+<span id="cb330-16"><a href="クラスター分析.html#cb330-16" tabindex="-1"></a><span class="co">#&gt; [11,]  -14   10</span></span>
+<span id="cb330-17"><a href="クラスター分析.html#cb330-17" tabindex="-1"></a><span class="co">#&gt; [12,]   -4   11</span></span>
+<span id="cb330-18"><a href="クラスター分析.html#cb330-18" tabindex="-1"></a><span class="co">#&gt; [13,]  -15   12</span></span>
+<span id="cb330-19"><a href="クラスター分析.html#cb330-19" tabindex="-1"></a><span class="co">#&gt; [14,]   -1   13</span></span>
+<span id="cb330-20"><a href="クラスター分析.html#cb330-20" tabindex="-1"></a><span class="co">#&gt; [15,]   -2   14</span></span>
+<span id="cb330-21"><a href="クラスター分析.html#cb330-21" tabindex="-1"></a>pos_hc<span class="sc">$</span>height  <span class="co"># デンドログラムの枝の高さ</span></span>
+<span id="cb330-22"><a href="クラスター分析.html#cb330-22" tabindex="-1"></a><span class="co">#&gt;  [1]  7.280110  8.062258  8.103497  8.644844  9.014803  9.549370  9.702724</span></span>
+<span id="cb330-23"><a href="クラスター分析.html#cb330-23" tabindex="-1"></a><span class="co">#&gt;  [8] 10.785793 12.548572 13.754999 15.099669 18.753461 30.374223 41.487118</span></span>
+<span id="cb330-24"><a href="クラスター分析.html#cb330-24" tabindex="-1"></a><span class="co">#&gt; [15] 65.724108</span></span>
+<span id="cb330-25"><a href="クラスター分析.html#cb330-25" tabindex="-1"></a><span class="fu">plot</span>(pos_hc, <span class="at">hang =</span> <span class="sc">-</span><span class="dv">1</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-158-1.png" alt="" width="75%" /></p>
+<p>購入個数の多いカテゴリー (和菓子土産, 洋菓子土産, 飲料) が, それだけで他から遠く離れ, 残りのカテゴリーが鎖のように順に1つずつ結合している.
+このように, クラスターが連鎖的に長く伸びる形で形成される現象を「chaining (連鎖)」と呼ぶ.
+ここでは, 購入個数の大小 (売れ筋かどうか) が距離をほとんど決めてしまい, 「一緒に買われやすいか」が反映されていない.</p>
+</div>
+<div id="購入の有無-01-にもとづく距離" class="section level3 unnumbered hasAnchor">
+<h3>購入の有無 (0/1) にもとづく距離<a href="クラスター分析.html#購入の有無-01-にもとづく距離" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>購入個数を, 購入の有無 (0/1) に変換してから距離を計算してみる.</p>
+<div class="sourceCode" id="cb331"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb331-1"><a href="クラスター分析.html#cb331-1" tabindex="-1"></a>posdat2 <span class="ot">&lt;-</span> posdat</span>
+<span id="cb331-2"><a href="クラスター分析.html#cb331-2" tabindex="-1"></a>posdat2[posdat2 <span class="sc">&gt;=</span> <span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb331-3"><a href="クラスター分析.html#cb331-3" tabindex="-1"></a>pos_hc2 <span class="ot">&lt;-</span> <span class="fu">hclust</span>(<span class="fu">dist</span>(<span class="fu">t</span>(posdat2)), <span class="at">method =</span> <span class="st">&quot;ward.D2&quot;</span>)</span>
+<span id="cb331-4"><a href="クラスター分析.html#cb331-4" tabindex="-1"></a><span class="fu">plot</span>(pos_hc2, <span class="at">hang =</span> <span class="sc">-</span><span class="dv">1</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-159-1.png" alt="" width="75%" /></p>
+<p>0/1 に変換しても, 購入される頻度の高いカテゴリー (洋菓子土産, 和菓子土産, 飲料) が他から離れ, 残りが鎖状に結合する傾向は残る.
+ユークリッド距離では, 「購入される頻度」の違いがそのまま距離の大きさに表れるためである.</p>
+</div>
+<div id="コサイン距離" class="section level3 unnumbered hasAnchor">
+<h3>コサイン距離<a href="クラスター分析.html#コサイン距離" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>コサイン類似度に基づく距離 ($d = 1 - $ コサイン類似度) は, 2つのベクトルの「向き」の近さで距離を測るので, 購入個数の大小の影響を受けにくい.
+パッケージ<strong>proxy</strong>の関数<code>dist()</code>で計算できる (標準の<code>dist()</code>と名前が同じなので, <code>proxy::dist()</code>と書く).</p>
+<div class="sourceCode" id="cb332"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb332-1"><a href="クラスター分析.html#cb332-1" tabindex="-1"></a><span class="co"># install.packages(&#39;proxy&#39;)</span></span>
+<span id="cb332-2"><a href="クラスター分析.html#cb332-2" tabindex="-1"></a><span class="fu">library</span>(proxy)</span>
+<span id="cb332-3"><a href="クラスター分析.html#cb332-3" tabindex="-1"></a>pos_hc3 <span class="ot">&lt;-</span> <span class="fu">hclust</span>(proxy<span class="sc">::</span><span class="fu">dist</span>(<span class="fu">t</span>(posdat), <span class="at">method =</span> <span class="st">&quot;cosine&quot;</span>), <span class="at">method =</span> <span class="st">&quot;ward.D2&quot;</span>)  <span class="co"># 購入個数</span></span>
+<span id="cb332-4"><a href="クラスター分析.html#cb332-4" tabindex="-1"></a><span class="fu">plot</span>(pos_hc3, <span class="at">hang =</span> <span class="sc">-</span><span class="dv">1</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-160-1.png" alt="" width="75%" /></p>
+<div class="sourceCode" id="cb333"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb333-1"><a href="クラスター分析.html#cb333-1" tabindex="-1"></a>pos_hc4 <span class="ot">&lt;-</span> <span class="fu">hclust</span>(proxy<span class="sc">::</span><span class="fu">dist</span>(<span class="fu">t</span>(posdat2), <span class="at">method =</span> <span class="st">&quot;cosine&quot;</span>), <span class="at">method =</span> <span class="st">&quot;ward.D2&quot;</span>)  <span class="co"># 購入の有無</span></span>
+<span id="cb333-2"><a href="クラスター分析.html#cb333-2" tabindex="-1"></a><span class="fu">plot</span>(pos_hc4, <span class="at">hang =</span> <span class="sc">-</span><span class="dv">1</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-160-2.png" alt="" width="75%" /></p>
+<p>コサイン距離では, 頻度の高いカテゴリーだけが孤立することはなくなり, 同じレシートで一緒に買われやすいカテゴリーどうしがまとまる.
+データ間の距離の選び方 (と, データの前処理) が, 結果に大きく影響することが分かる.</p>
+<div class="sourceCode" id="cb334"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb334-1"><a href="クラスター分析.html#cb334-1" tabindex="-1"></a><span class="co"># マンハッタン距離</span></span>
+<span id="cb334-2"><a href="クラスター分析.html#cb334-2" tabindex="-1"></a>pos_dist <span class="ot">&lt;-</span> <span class="fu">dist</span>(<span class="fu">t</span>(posdat), <span class="at">method =</span> <span class="st">&quot;manhattan&quot;</span>)</span></code></pre></div>
+</div>
+<div id="参考-次元縮約-顧客-レシート-のクラスタリング" class="section level3 unnumbered hasAnchor">
+<h3>(参考) 次元縮約 → 顧客 (レシート) のクラスタリング<a href="クラスター分析.html#参考-次元縮約-顧客-レシート-のクラスタリング" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>変数の数が多い場合には, クラスタリングの前に主成分分析などで変数の次元を落とすことがある.
+ここでは, 16の商品カテゴリーを主成分分析で5つの主成分にまとめ, その主成分得点でレシートをクラスタリングする.</p>
+<div class="sourceCode" id="cb335"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb335-1"><a href="クラスター分析.html#cb335-1" tabindex="-1"></a>posdat_pc <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(posdat, <span class="at">scale. =</span> <span class="cn">TRUE</span>)  <span class="co"># 標準化</span></span>
+<span id="cb335-2"><a href="クラスター分析.html#cb335-2" tabindex="-1"></a><span class="fu">summary</span>(posdat_pc)</span>
+<span id="cb335-3"><a href="クラスター分析.html#cb335-3" tabindex="-1"></a><span class="co">#&gt; Importance of components:</span></span>
+<span id="cb335-4"><a href="クラスター分析.html#cb335-4" tabindex="-1"></a><span class="co">#&gt;                            PC1     PC2     PC3     PC4     PC5    PC6     PC7</span></span>
+<span id="cb335-5"><a href="クラスター分析.html#cb335-5" tabindex="-1"></a><span class="co">#&gt; Standard deviation     1.26384 1.22037 1.10340 1.07873 1.03901 1.0245 0.99523</span></span>
+<span id="cb335-6"><a href="クラスター分析.html#cb335-6" tabindex="-1"></a><span class="co">#&gt; Proportion of Variance 0.09983 0.09308 0.07609 0.07273 0.06747 0.0656 0.06191</span></span>
+<span id="cb335-7"><a href="クラスター分析.html#cb335-7" tabindex="-1"></a><span class="co">#&gt; Cumulative Proportion  0.09983 0.19291 0.26901 0.34174 0.40921 0.4748 0.53672</span></span>
+<span id="cb335-8"><a href="クラスター分析.html#cb335-8" tabindex="-1"></a><span class="co">#&gt;                           PC8    PC9    PC10    PC11    PC12    PC13   PC14</span></span>
+<span id="cb335-9"><a href="クラスター分析.html#cb335-9" tabindex="-1"></a><span class="co">#&gt; Standard deviation     0.9911 0.9847 0.96511 0.93339 0.91726 0.89735 0.8772</span></span>
+<span id="cb335-10"><a href="クラスター分析.html#cb335-10" tabindex="-1"></a><span class="co">#&gt; Proportion of Variance 0.0614 0.0606 0.05821 0.05445 0.05259 0.05033 0.0481</span></span>
+<span id="cb335-11"><a href="クラスター分析.html#cb335-11" tabindex="-1"></a><span class="co">#&gt; Cumulative Proportion  0.5981 0.6587 0.71693 0.77138 0.82397 0.87430 0.9224</span></span>
+<span id="cb335-12"><a href="クラスター分析.html#cb335-12" tabindex="-1"></a><span class="co">#&gt;                          PC15    PC16</span></span>
+<span id="cb335-13"><a href="クラスター分析.html#cb335-13" tabindex="-1"></a><span class="co">#&gt; Standard deviation     0.8070 0.76844</span></span>
+<span id="cb335-14"><a href="クラスター分析.html#cb335-14" tabindex="-1"></a><span class="co">#&gt; Proportion of Variance 0.0407 0.03691</span></span>
+<span id="cb335-15"><a href="クラスター分析.html#cb335-15" tabindex="-1"></a><span class="co">#&gt; Cumulative Proportion  0.9631 1.00000</span></span>
+<span id="cb335-16"><a href="クラスター分析.html#cb335-16" tabindex="-1"></a>posdat_score5 <span class="ot">&lt;-</span> posdat_pc<span class="sc">$</span>x[, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]  <span class="co"># 主成分得点 (第5主成分まで)</span></span>
+<span id="cb335-17"><a href="クラスター分析.html#cb335-17" tabindex="-1"></a><span class="fu">round</span>(posdat_pc<span class="sc">$</span>rotation[, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>], <span class="dv">2</span>)  <span class="co"># 主成分負荷量</span></span>
+<span id="cb335-18"><a href="クラスター分析.html#cb335-18" tabindex="-1"></a><span class="co">#&gt;                      PC1   PC2   PC3   PC4   PC5</span></span>
+<span id="cb335-19"><a href="クラスター分析.html#cb335-19" tabindex="-1"></a><span class="co">#&gt; 洋菓子土産          0.20 -0.42  0.08  0.20 -0.15</span></span>
+<span id="cb335-20"><a href="クラスター分析.html#cb335-20" tabindex="-1"></a><span class="co">#&gt; 和菓子土産          0.32 -0.17  0.29  0.02  0.07</span></span>
+<span id="cb335-21"><a href="クラスター分析.html#cb335-21" tabindex="-1"></a><span class="co">#&gt; 地域限定菓子        0.11 -0.21  0.09  0.12 -0.51</span></span>
+<span id="cb335-22"><a href="クラスター分析.html#cb335-22" tabindex="-1"></a><span class="co">#&gt; 水産加工品          0.38  0.47  0.12 -0.02  0.05</span></span>
+<span id="cb335-23"><a href="クラスター分析.html#cb335-23" tabindex="-1"></a><span class="co">#&gt; 地元名産品          0.28  0.26  0.08 -0.43 -0.22</span></span>
+<span id="cb335-24"><a href="クラスター分析.html#cb335-24" tabindex="-1"></a><span class="co">#&gt; 畜産加工品          0.32  0.36  0.05  0.40 -0.11</span></span>
+<span id="cb335-25"><a href="クラスター分析.html#cb335-25" tabindex="-1"></a><span class="co">#&gt; 農産加工品          0.15 -0.04  0.16 -0.14  0.30</span></span>
+<span id="cb335-26"><a href="クラスター分析.html#cb335-26" tabindex="-1"></a><span class="co">#&gt; ご当地グロッサリー  0.20  0.20  0.04  0.15  0.38</span></span>
+<span id="cb335-27"><a href="クラスター分析.html#cb335-27" tabindex="-1"></a><span class="co">#&gt; 玩具土産           -0.19  0.07  0.48  0.21 -0.07</span></span>
+<span id="cb335-28"><a href="クラスター分析.html#cb335-28" tabindex="-1"></a><span class="co">#&gt; 雑貨土産           -0.09  0.10  0.47  0.19  0.18</span></span>
+<span id="cb335-29"><a href="クラスター分析.html#cb335-29" tabindex="-1"></a><span class="co">#&gt; 雑貨類             -0.14  0.14 -0.39  0.17  0.17</span></span>
+<span id="cb335-30"><a href="クラスター分析.html#cb335-30" tabindex="-1"></a><span class="co">#&gt; 菓子類             -0.34  0.10  0.33  0.00 -0.22</span></span>
+<span id="cb335-31"><a href="クラスター分析.html#cb335-31" tabindex="-1"></a><span class="co">#&gt; 麺類                0.21  0.15 -0.10  0.11 -0.49</span></span>
+<span id="cb335-32"><a href="クラスター分析.html#cb335-32" tabindex="-1"></a><span class="co">#&gt; パン.弁当類        -0.15  0.29 -0.32  0.31 -0.14</span></span>
+<span id="cb335-33"><a href="クラスター分析.html#cb335-33" tabindex="-1"></a><span class="co">#&gt; 飲料               -0.46  0.33  0.16 -0.04 -0.11</span></span>
+<span id="cb335-34"><a href="クラスター分析.html#cb335-34" tabindex="-1"></a><span class="co">#&gt; デザート等         -0.02  0.16  0.01 -0.58 -0.12</span></span>
+<span id="cb335-35"><a href="クラスター分析.html#cb335-35" tabindex="-1"></a>posdat_hc5 <span class="ot">&lt;-</span> <span class="fu">hclust</span>(<span class="fu">dist</span>(posdat_score5), <span class="at">method =</span> <span class="st">&quot;ward.D2&quot;</span>)  <span class="co"># レコード間の距離</span></span>
+<span id="cb335-36"><a href="クラスター分析.html#cb335-36" tabindex="-1"></a><span class="fu">plot</span>(posdat_hc5, <span class="at">labels =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb335-37"><a href="クラスター分析.html#cb335-37" tabindex="-1"></a><span class="fu">rect.hclust</span>(posdat_hc5, <span class="at">k =</span> <span class="dv">8</span>, <span class="at">border =</span> <span class="st">&quot;blue&quot;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-162-1.png" alt="" width="75%" /></p>
+<p>ただし, 元のデータは 0 の多い疎なデータなので, 通常の主成分分析による次元縮約には改善の余地がある.
+また, レシートのように個体の数が多い場合, 階層型クラスタリングには注意が必要である.
+全ての個体間の距離を計算して段階的にクラスターを形成するため, 計算時間やメモリ消費が大きくなる.
+また, デンドログラムが密集してしまい, クラスターの構造を読み取りにくい.
+個体数が多い場合は, k-means 法などの非階層型の方法が使われることが多い.</p>
+</div>
+</div>
+<div id="参考-hartigan-ルール" class="section level2 hasAnchor" number="12.4">
+<h2><span class="header-section-number">12.4</span> (参考) Hartigan ルール<a href="クラスター分析.html#参考-hartigan-ルール" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Hartigan ルールでは, <span class="math inline">\(K\)</span> 個から <span class="math inline">\(K+1\)</span> 個にクラスターを増やすことを正当化できるかを, クラスター内平方和の減少幅で逐次判定する (Hartigan の数が 10 を超えれば増やす).
+パッケージ<strong>useful</strong>の関数<code>FitKMeans()</code>で計算できる.</p>
+<div class="sourceCode" id="cb336"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb336-1"><a href="クラスター分析.html#cb336-1" tabindex="-1"></a><span class="co"># install.packages(&#39;useful&#39;)</span></span>
+<span id="cb336-2"><a href="クラスター分析.html#cb336-2" tabindex="-1"></a><span class="fu">library</span>(useful)</span>
+<span id="cb336-3"><a href="クラスター分析.html#cb336-3" tabindex="-1"></a>pos_km_item <span class="ot">&lt;-</span> <span class="fu">FitKMeans</span>(<span class="fu">t</span>(posdat), <span class="at">max.clusters =</span> <span class="dv">10</span>, <span class="at">seed =</span> <span class="dv">1</span>)  <span class="co"># 商品カテゴリーのクラスタリング</span></span>
+<span id="cb336-4"><a href="クラスター分析.html#cb336-4" tabindex="-1"></a>pos_km_item  <span class="co"># クラスター数, Hartigan の値, クラスターを加えるべきか</span></span>
+<span id="cb336-5"><a href="クラスター分析.html#cb336-5" tabindex="-1"></a><span class="co">#&gt;   Clusters  Hartigan AddCluster</span></span>
+<span id="cb336-6"><a href="クラスター分析.html#cb336-6" tabindex="-1"></a><span class="co">#&gt; 1        2 14.359657       TRUE</span></span>
+<span id="cb336-7"><a href="クラスター分析.html#cb336-7" tabindex="-1"></a><span class="co">#&gt; 2        3  8.985054      FALSE</span></span>
+<span id="cb336-8"><a href="クラスター分析.html#cb336-8" tabindex="-1"></a><span class="co">#&gt; 3        4  7.062050      FALSE</span></span>
+<span id="cb336-9"><a href="クラスター分析.html#cb336-9" tabindex="-1"></a><span class="co">#&gt; 4        5  3.181427      FALSE</span></span>
+<span id="cb336-10"><a href="クラスター分析.html#cb336-10" tabindex="-1"></a><span class="co">#&gt; 5        6  2.307692      FALSE</span></span>
+<span id="cb336-11"><a href="クラスター分析.html#cb336-11" tabindex="-1"></a><span class="co">#&gt; 6        7  2.131698      FALSE</span></span>
+<span id="cb336-12"><a href="クラスター分析.html#cb336-12" tabindex="-1"></a><span class="co">#&gt; 7        8  1.964241      FALSE</span></span>
+<span id="cb336-13"><a href="クラスター分析.html#cb336-13" tabindex="-1"></a><span class="co">#&gt; 8        9  1.112276      FALSE</span></span>
+<span id="cb336-14"><a href="クラスター分析.html#cb336-14" tabindex="-1"></a><span class="co">#&gt; 9       10  1.706499      FALSE</span></span>
+<span id="cb336-15"><a href="クラスター分析.html#cb336-15" tabindex="-1"></a><span class="fu">PlotHartigan</span>(pos_km_item)  <span class="co"># 閾値 = 10 (デフォルト)</span></span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-163-1.png" alt="" width="75%" /></p>
+<p>この結果では, 2個から3個に増やすべき (Hartigan の値 &gt; 10) だが, 3個から4個には増やさなくてよい (値 &lt; 10) ので, クラスター数 3 が選ばれる.</p>
+<p>クラスター数を決める方法には, このほか, クラスター内平方和の減り方を見るエルボー法, シルエット分析, ギャップ統計量などがある (スライド「クラスター分析」を参照).</p>
+</div>
+<div id="参考-ワインの化学的特性のクラスタリング" class="section level2 hasAnchor" number="12.5">
+<h2><span class="header-section-number">12.5</span> (参考) ワインの化学的特性のクラスタリング<a href="クラスター分析.html#参考-ワインの化学的特性のクラスタリング" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="データ-白ワインの品質-実データ-uci-wine-quality-1" class="section level3 unnumbered hasAnchor">
+<h3>データ: 白ワインの品質 (実データ: UCI Wine Quality)<a href="クラスター分析.html#データ-白ワインの品質-実データ-uci-wine-quality-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>決定木分析の章で使ったデータである. ここでは品質 (<code>quality</code>) を除き, 11の化学的特性だけを使う.
+単位がそろっていないので, 標準化してから距離を計算する.</p>
+<div class="sourceCode" id="cb337"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb337-1"><a href="クラスター分析.html#cb337-1" tabindex="-1"></a>winedat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/winequality-white.csv&quot;</span>, <span class="at">sep =</span> <span class="st">&quot;;&quot;</span>, <span class="at">skip =</span> <span class="dv">1</span>, <span class="at">header =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb337-2"><a href="クラスター分析.html#cb337-2" tabindex="-1"></a>wine_s <span class="ot">&lt;-</span> <span class="fu">scale</span>(winedat[, <span class="sc">-</span><span class="dv">12</span>])  <span class="co"># quality を除き, 標準化</span></span></code></pre></div>
+<div class="sourceCode" id="cb338"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb338-1"><a href="クラスター分析.html#cb338-1" tabindex="-1"></a><span class="co"># 個別のワイン (行) のクラスタリング</span></span>
+<span id="cb338-2"><a href="クラスター分析.html#cb338-2" tabindex="-1"></a>wine_hc <span class="ot">&lt;-</span> <span class="fu">hclust</span>(<span class="fu">dist</span>(wine_s), <span class="at">method =</span> <span class="st">&quot;ward.D2&quot;</span>)</span>
+<span id="cb338-3"><a href="クラスター分析.html#cb338-3" tabindex="-1"></a><span class="fu">plot</span>(wine_hc, <span class="at">labels =</span> <span class="cn">FALSE</span>, <span class="at">main =</span> <span class="st">&quot;ワイン (標準化後) のクラスタリング: ユークリッド距離 + ウォード法&quot;</span>)</span>
+<span id="cb338-4"><a href="クラスター分析.html#cb338-4" tabindex="-1"></a><span class="fu">rect.hclust</span>(wine_hc, <span class="at">k =</span> <span class="dv">5</span>, <span class="at">border =</span> <span class="st">&quot;red&quot;</span>)</span>
+<span id="cb338-5"><a href="クラスター分析.html#cb338-5" tabindex="-1"></a><span class="fu">rect.hclust</span>(wine_hc, <span class="at">k =</span> <span class="dv">9</span>, <span class="at">border =</span> <span class="st">&quot;blue&quot;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-165-1.png" alt="" width="75%" /></p>
+<div class="sourceCode" id="cb339"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb339-1"><a href="クラスター分析.html#cb339-1" tabindex="-1"></a><span class="co"># 化学的特性 (変数) のクラスタリング: 結合方法による違い</span></span>
+<span id="cb339-2"><a href="クラスター分析.html#cb339-2" tabindex="-1"></a>wine_dist_v <span class="ot">&lt;-</span> <span class="fu">dist</span>(<span class="fu">t</span>(wine_s))</span>
+<span id="cb339-3"><a href="クラスター分析.html#cb339-3" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb339-4"><a href="クラスター分析.html#cb339-4" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">hclust</span>(wine_dist_v, <span class="at">method =</span> <span class="st">&quot;ward.D2&quot;</span>), <span class="at">main =</span> <span class="st">&quot;ward.D2&quot;</span>)</span>
+<span id="cb339-5"><a href="クラスター分析.html#cb339-5" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">hclust</span>(wine_dist_v, <span class="at">method =</span> <span class="st">&quot;centroid&quot;</span>), <span class="at">main =</span> <span class="st">&quot;centroid&quot;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-166-1.png" alt="" width="75%" /></p>
+<div class="sourceCode" id="cb340"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb340-1"><a href="クラスター分析.html#cb340-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div>
+</div>
+</div>
+<div id="参考-発展的なクラスター分析" class="section level2 hasAnchor" number="12.6">
+<h2><span class="header-section-number">12.6</span> (参考) 発展的なクラスター分析<a href="クラスター分析.html#参考-発展的なクラスター分析" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="関数agnes" class="section level3 unnumbered hasAnchor">
+<h3>関数<code>agnes()</code><a href="クラスター分析.html#関数agnes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>パッケージ<strong>cluster</strong>の関数<code>agnes()</code> (AGglomerative NESting) で, 階層型クラスタリングをより細かく制御しながら実行できる.
+出力の凝集係数 (agglomerative coefficient, 0〜1) は, クラスター構造の強さの目安となる.
+ここでは, 従業員スキル自己評価データ (課題のデータ) について, 相関係数にもとづく距離 (1 − 相関係数) を使う.</p>
+<div class="sourceCode" id="cb341"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb341-1"><a href="クラスター分析.html#cb341-1" tabindex="-1"></a><span class="fu">library</span>(cluster)</span>
+<span id="cb341-2"><a href="クラスター分析.html#cb341-2" tabindex="-1"></a>tokuten30 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/selfeval30_jp.csv&quot;</span>, <span class="at">header =</span> <span class="cn">TRUE</span>, <span class="at">row.names =</span> <span class="dv">1</span>)</span>
+<span id="cb341-3"><a href="クラスター分析.html#cb341-3" tabindex="-1"></a>res_agnes <span class="ot">&lt;-</span> <span class="fu">agnes</span>(<span class="fu">as.dist</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">cor</span>(tokuten30)), <span class="at">method =</span> <span class="st">&quot;average&quot;</span>)  <span class="co"># 変数のクラスタリング</span></span>
+<span id="cb341-4"><a href="クラスター分析.html#cb341-4" tabindex="-1"></a>res_agnes<span class="sc">$</span>ac  <span class="co"># 凝集係数</span></span>
+<span id="cb341-5"><a href="クラスター分析.html#cb341-5" tabindex="-1"></a><span class="co">#&gt; [1] 0.5916055</span></span>
+<span id="cb341-6"><a href="クラスター分析.html#cb341-6" tabindex="-1"></a><span class="fu">plot</span>(res_agnes, <span class="at">which.plots =</span> <span class="dv">2</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-167-1.png" alt="" width="75%" /></p>
+</div>
+<div id="関数pheatmap" class="section level3 unnumbered hasAnchor">
+<h3>関数<code>pheatmap()</code><a href="クラスター分析.html#関数pheatmap" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>パッケージ<strong>pheatmap</strong>は, 行と列の両方を階層型クラスタリングし, ヒートマップとして可視化する (遺伝子発現データの分析などで多用される).</p>
+<div class="sourceCode" id="cb342"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb342-1"><a href="クラスター分析.html#cb342-1" tabindex="-1"></a><span class="fu">library</span>(pheatmap)</span>
+<span id="cb342-2"><a href="クラスター分析.html#cb342-2" tabindex="-1"></a><span class="fu">pheatmap</span>(tokuten30, <span class="at">clustering_distance_rows =</span> <span class="fu">as.dist</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">cor</span>(<span class="fu">t</span>(tokuten30))), <span class="at">clustering_distance_cols =</span> <span class="fu">as.dist</span>(<span class="dv">1</span> <span class="sc">-</span></span>
+<span id="cb342-3"><a href="クラスター分析.html#cb342-3" tabindex="-1"></a>  <span class="fu">cor</span>(tokuten30)))</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-168-1.png" alt="" width="75%" /></p>
+</div>
+<div id="関数pam-k-medoids-法" class="section level3 unnumbered hasAnchor">
+<h3>関数<code>pam()</code> (K-medoids 法)<a href="クラスター分析.html#関数pam-k-medoids-法" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>メドイド (medoid) は, クラスター内の他の全ての点との距離の合計が最小となる, クラスター内のデータ点である.
+K-medoids 法は, メドイドを中心としてクラスタリングを行う手法で, PAM (Partitioning Around Medoids) はその代表的なアルゴリズムである.
+クラスターの中心が実在のデータ点であり, 任意の距離 (Gower 距離など) を使えるので, 外れ値に強く, 質的変数を含むデータにも適用できる.</p>
+<div class="sourceCode" id="cb343"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb343-1"><a href="クラスター分析.html#cb343-1" tabindex="-1"></a>res_pam <span class="ot">&lt;-</span> <span class="fu">pam</span>(tokuten30, <span class="at">k =</span> <span class="dv">3</span>)</span>
+<span id="cb343-2"><a href="クラスター分析.html#cb343-2" tabindex="-1"></a>res_pam<span class="sc">$</span>medoids  <span class="co"># 各クラスターのメドイド</span></span>
+<span id="cb343-3"><a href="クラスター分析.html#cb343-3" tabindex="-1"></a><span class="co">#&gt;        専門性 分析力 リーダーシップ プレゼン力 コミュ力</span></span>
+<span id="cb343-4"><a href="クラスター分析.html#cb343-4" tabindex="-1"></a><span class="co">#&gt; 黄          5      6              4          4        7</span></span>
+<span id="cb343-5"><a href="クラスター分析.html#cb343-5" tabindex="-1"></a><span class="co">#&gt; 馬          7      7              8          6        9</span></span>
+<span id="cb343-6"><a href="クラスター分析.html#cb343-6" tabindex="-1"></a><span class="co">#&gt; スミス      2      2              3          4        5</span></span>
+<span id="cb343-7"><a href="クラスター分析.html#cb343-7" tabindex="-1"></a><span class="fu">table</span>(res_pam<span class="sc">$</span>clustering)</span>
+<span id="cb343-8"><a href="クラスター分析.html#cb343-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb343-9"><a href="クラスター分析.html#cb343-9" tabindex="-1"></a><span class="co">#&gt;  1  2  3 </span></span>
+<span id="cb343-10"><a href="クラスター分析.html#cb343-10" tabindex="-1"></a><span class="co">#&gt; 14  9  7</span></span>
+<span id="cb343-11"><a href="クラスター分析.html#cb343-11" tabindex="-1"></a><span class="fu">plot</span>(res_pam, <span class="at">which.plots =</span> <span class="dv">1</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-169-1.png" alt="" width="75%" /></p>
+</div>
+<div id="モデルベーストクラスタリング" class="section level3 unnumbered hasAnchor">
+<h3>モデルベースト・クラスタリング<a href="クラスター分析.html#モデルベーストクラスタリング" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>各クラスターの背後に異なる確率分布 (例えば多変量正規分布) を想定し, 混合分布モデルを当てはめる方法もある (パッケージ<strong>mclust</strong>).
+各個体がどのクラスターに属するかを確率で表し (ソフト・クラスタリング), BIC などでクラスター数を選ぶことができる.</p>
+<div class="sourceCode" id="cb344"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb344-1"><a href="クラスター分析.html#cb344-1" tabindex="-1"></a><span class="fu">library</span>(mclust)</span>
+<span id="cb344-2"><a href="クラスター分析.html#cb344-2" tabindex="-1"></a>res_mc <span class="ot">&lt;-</span> <span class="fu">Mclust</span>(tokuten30)</span>
+<span id="cb344-3"><a href="クラスター分析.html#cb344-3" tabindex="-1"></a><span class="fu">summary</span>(res_mc)</span></code></pre></div>
+
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="探索的因子分析.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
