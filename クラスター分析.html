@@ -839,11 +839,77 @@ K-medoids 法は, メドイドを中心としてクラスタリングを行う�
 </div>
 <div id="モデルベーストクラスタリング" class="section level3 unnumbered hasAnchor">
 <h3>モデルベースト・クラスタリング<a href="クラスター分析.html#モデルベーストクラスタリング" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>各クラスターの背後に異なる確率分布 (例えば多変量正規分布) を想定し, 混合分布モデルを当てはめる方法もある (パッケージ<strong>mclust</strong>).
-各個体がどのクラスターに属するかを確率で表し (ソフト・クラスタリング), BIC などでクラスター数を選ぶことができる.</p>
+<p>各クラスターの背後に異なる確率分布 (例えば多変量正規分布) を想定し, データ全体を「いくつかの正規分布の混合」(混合正規分布モデル) として当てはめる方法もある (パッケージ<strong>mclust</strong>の関数<code>Mclust()</code>).
+これまでの方法との主な違いは次の2点である.</p>
+<ul>
+<li><strong>クラスター数とモデルを BIC で選べる</strong>: クラスター数 <span class="math inline">\(G\)</span> と, 各クラスターの分布の形 (広がりの大きさ・形・向きを, クラスター間で等しくするかどうか) の組合せを変えてモデルを当てはめ, BIC が最も良いものを選ぶ. なお, パッケージ<strong>mclust</strong>の BIC は「大きいほど良い」向きで定義されている (通常の BIC の符号を逆にしたもの)</li>
+<li><strong>ソフト・クラスタリング</strong>: 各個体がそれぞれのクラスターに属する確率 (所属確率) が得られる. 個体は所属確率が最も高いクラスターに分類されるが, 2つのクラスターの境目にある個体は, 所属確率が拮抗する (分類の不確実性が大きい)</li>
+</ul>
+<p>まず, 従業員スキル自己評価データ (30人) に当てはめる.</p>
 <div class="sourceCode" id="cb344"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb344-1"><a href="クラスター分析.html#cb344-1" tabindex="-1"></a><span class="fu">library</span>(mclust)</span>
-<span id="cb344-2"><a href="クラスター分析.html#cb344-2" tabindex="-1"></a>res_mc <span class="ot">&lt;-</span> <span class="fu">Mclust</span>(tokuten30)</span>
-<span id="cb344-3"><a href="クラスター分析.html#cb344-3" tabindex="-1"></a><span class="fu">summary</span>(res_mc)</span></code></pre></div>
+<span id="cb344-2"><a href="クラスター分析.html#cb344-2" tabindex="-1"></a>res_mc <span class="ot">&lt;-</span> <span class="fu">Mclust</span>(tokuten30, <span class="at">G =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)  <span class="co"># クラスター数 1〜5 の範囲で選ぶ</span></span>
+<span id="cb344-3"><a href="クラスター分析.html#cb344-3" tabindex="-1"></a><span class="fu">summary</span>(res_mc)</span>
+<span id="cb344-4"><a href="クラスター分析.html#cb344-4" tabindex="-1"></a><span class="co">#&gt; ---------------------------------------------------- </span></span>
+<span id="cb344-5"><a href="クラスター分析.html#cb344-5" tabindex="-1"></a><span class="co">#&gt; Gaussian finite mixture model fitted by EM algorithm </span></span>
+<span id="cb344-6"><a href="クラスター分析.html#cb344-6" tabindex="-1"></a><span class="co">#&gt; ---------------------------------------------------- </span></span>
+<span id="cb344-7"><a href="クラスター分析.html#cb344-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb344-8"><a href="クラスター分析.html#cb344-8" tabindex="-1"></a><span class="co">#&gt; Mclust XXX (ellipsoidal multivariate normal) model with 1 component: </span></span>
+<span id="cb344-9"><a href="クラスター分析.html#cb344-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb344-10"><a href="クラスター分析.html#cb344-10" tabindex="-1"></a><span class="co">#&gt;  log-likelihood  n df       BIC       ICL</span></span>
+<span id="cb344-11"><a href="クラスター分析.html#cb344-11" tabindex="-1"></a><span class="co">#&gt;       -284.4445 30 20 -636.9129 -636.9129</span></span>
+<span id="cb344-12"><a href="クラスター分析.html#cb344-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb344-13"><a href="クラスター分析.html#cb344-13" tabindex="-1"></a><span class="co">#&gt; Clustering table:</span></span>
+<span id="cb344-14"><a href="クラスター分析.html#cb344-14" tabindex="-1"></a><span class="co">#&gt;  1 </span></span>
+<span id="cb344-15"><a href="クラスター分析.html#cb344-15" tabindex="-1"></a><span class="co">#&gt; 30</span></span></code></pre></div>
+<p>BIC が最も良いのはクラスター数 1, つまり「1つの正規分布で十分」(はっきりしたクラスター構造はない) という結果になった.
+階層型クラスタリングや k-means 法は, 指定すれば必ずクラスターに分けるが, モデルベースト・クラスタリングでは「クラスターに分けない」という判断も含めてデータから選ぶことができる.
+ただし, 30人, 5変数は混合分布モデルを推定するには小さく, クラスター数を多くするとパラメータ (各クラスターの平均や分散共分散行列) が推定できなくなりやすい (<code>G</code> を指定しないと, 不自然に多いクラスター数が選ばれることがある).</p>
+<p>次に, クラスター構造がはっきりしている例として, R の組み込みデータ <code>faithful</code> (実データ: 米国イエローストーン国立公園の間欠泉 Old Faithful の272回の噴出の記録. <code>eruptions</code>: 噴出の継続時間 (分), <code>waiting</code>: 次の噴出までの待ち時間 (分)) に当てはめる.</p>
+<div class="sourceCode" id="cb345"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb345-1"><a href="クラスター分析.html#cb345-1" tabindex="-1"></a>res_mc2 <span class="ot">&lt;-</span> <span class="fu">Mclust</span>(faithful)</span>
+<span id="cb345-2"><a href="クラスター分析.html#cb345-2" tabindex="-1"></a><span class="fu">summary</span>(res_mc2)</span>
+<span id="cb345-3"><a href="クラスター分析.html#cb345-3" tabindex="-1"></a><span class="co">#&gt; ---------------------------------------------------- </span></span>
+<span id="cb345-4"><a href="クラスター分析.html#cb345-4" tabindex="-1"></a><span class="co">#&gt; Gaussian finite mixture model fitted by EM algorithm </span></span>
+<span id="cb345-5"><a href="クラスター分析.html#cb345-5" tabindex="-1"></a><span class="co">#&gt; ---------------------------------------------------- </span></span>
+<span id="cb345-6"><a href="クラスター分析.html#cb345-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb345-7"><a href="クラスター分析.html#cb345-7" tabindex="-1"></a><span class="co">#&gt; Mclust EEE (ellipsoidal, equal volume, shape and orientation) model with 3</span></span>
+<span id="cb345-8"><a href="クラスター分析.html#cb345-8" tabindex="-1"></a><span class="co">#&gt; components: </span></span>
+<span id="cb345-9"><a href="クラスター分析.html#cb345-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb345-10"><a href="クラスター分析.html#cb345-10" tabindex="-1"></a><span class="co">#&gt;  log-likelihood   n df       BIC       ICL</span></span>
+<span id="cb345-11"><a href="クラスター分析.html#cb345-11" tabindex="-1"></a><span class="co">#&gt;       -1126.326 272 11 -2314.316 -2357.824</span></span>
+<span id="cb345-12"><a href="クラスター分析.html#cb345-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb345-13"><a href="クラスター分析.html#cb345-13" tabindex="-1"></a><span class="co">#&gt; Clustering table:</span></span>
+<span id="cb345-14"><a href="クラスター分析.html#cb345-14" tabindex="-1"></a><span class="co">#&gt;   1   2   3 </span></span>
+<span id="cb345-15"><a href="クラスター分析.html#cb345-15" tabindex="-1"></a><span class="co">#&gt;  40  97 135</span></span>
+<span id="cb345-16"><a href="クラスター分析.html#cb345-16" tabindex="-1"></a><span class="fu">round</span>(res_mc2<span class="sc">$</span>parameters<span class="sc">$</span>mean, <span class="dv">1</span>)  <span class="co"># 各クラスターの平均</span></span>
+<span id="cb345-17"><a href="クラスター分析.html#cb345-17" tabindex="-1"></a><span class="co">#&gt;           [,1] [,2] [,3]</span></span>
+<span id="cb345-18"><a href="クラスター分析.html#cb345-18" tabindex="-1"></a><span class="co">#&gt; eruptions  3.8  2.0  4.5</span></span>
+<span id="cb345-19"><a href="クラスター分析.html#cb345-19" tabindex="-1"></a><span class="co">#&gt; waiting   77.5 54.5 80.8</span></span>
+<span id="cb345-20"><a href="クラスター分析.html#cb345-20" tabindex="-1"></a><span class="fu">plot</span>(res_mc2, <span class="at">what =</span> <span class="st">&quot;BIC&quot;</span>)  <span class="co"># クラスター数・モデルごとの BIC</span></span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-171-1.png" alt="" width="75%" /></p>
+<div class="sourceCode" id="cb346"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb346-1"><a href="クラスター分析.html#cb346-1" tabindex="-1"></a><span class="fu">plot</span>(res_mc2, <span class="at">what =</span> <span class="st">&quot;classification&quot;</span>)  <span class="co"># 分類結果 (楕円: 各正規分布の広がり)</span></span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-171-2.png" alt="" width="75%" /></p>
+<p>噴出時間が短く待ち時間も短いグループと, 噴出時間が長いグループに分かれ, 長いグループはさらに2つの正規分布で表されている (EEE モデル, クラスター数 3).
+BIC の図を見ると, クラスター数 2 と 3 の BIC の差は小さく, 「長いグループを2つに分けるか」はデータからはっきりとは決まらないことも分かる.</p>
+<p>所属確率は <code>$z</code> に格納されている. 分類が最も不確かな (所属確率が拮抗している) 噴出を見てみる.</p>
+<div class="sourceCode" id="cb347"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb347-1"><a href="クラスター分析.html#cb347-1" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">round</span>(res_mc2<span class="sc">$</span>z, <span class="dv">3</span>))  <span class="co"># 各噴出の所属確率 (各行の合計は 1)</span></span>
+<span id="cb347-2"><a href="クラスター分析.html#cb347-2" tabindex="-1"></a><span class="co">#&gt;    [,1]  [,2]  [,3]</span></span>
+<span id="cb347-3"><a href="クラスター分析.html#cb347-3" tabindex="-1"></a><span class="co">#&gt; 1 0.972 0.000 0.028</span></span>
+<span id="cb347-4"><a href="クラスター分析.html#cb347-4" tabindex="-1"></a><span class="co">#&gt; 2 0.000 1.000 0.000</span></span>
+<span id="cb347-5"><a href="クラスター分析.html#cb347-5" tabindex="-1"></a><span class="co">#&gt; 3 0.997 0.000 0.003</span></span>
+<span id="cb347-6"><a href="クラスター分析.html#cb347-6" tabindex="-1"></a><span class="co">#&gt; 4 0.000 1.000 0.000</span></span>
+<span id="cb347-7"><a href="クラスター分析.html#cb347-7" tabindex="-1"></a><span class="co">#&gt; 5 0.012 0.000 0.988</span></span>
+<span id="cb347-8"><a href="クラスター分析.html#cb347-8" tabindex="-1"></a><span class="co">#&gt; 6 0.003 0.997 0.000</span></span>
+<span id="cb347-9"><a href="クラスター分析.html#cb347-9" tabindex="-1"></a><span class="fu">round</span>(res_mc2<span class="sc">$</span>z[<span class="fu">order</span>(res_mc2<span class="sc">$</span>uncertainty, <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>], ], <span class="dv">3</span>)  <span class="co"># 不確実性の大きい5件</span></span>
+<span id="cb347-10"><a href="クラスター分析.html#cb347-10" tabindex="-1"></a><span class="co">#&gt;      [,1] [,2]  [,3]</span></span>
+<span id="cb347-11"><a href="クラスター分析.html#cb347-11" tabindex="-1"></a><span class="co">#&gt; 152 0.497    0 0.503</span></span>
+<span id="cb347-12"><a href="クラスター分析.html#cb347-12" tabindex="-1"></a><span class="co">#&gt; 225 0.504    0 0.496</span></span>
+<span id="cb347-13"><a href="クラスター分析.html#cb347-13" tabindex="-1"></a><span class="co">#&gt; 71  0.461    0 0.539</span></span>
+<span id="cb347-14"><a href="クラスター分析.html#cb347-14" tabindex="-1"></a><span class="co">#&gt; 74  0.455    0 0.545</span></span>
+<span id="cb347-15"><a href="クラスター分析.html#cb347-15" tabindex="-1"></a><span class="co">#&gt; 156 0.448    0 0.552</span></span>
+<span id="cb347-16"><a href="クラスター分析.html#cb347-16" tabindex="-1"></a><span class="fu">plot</span>(res_mc2, <span class="at">what =</span> <span class="st">&quot;uncertainty&quot;</span>)  <span class="co"># 点が大きいほど分類が不確か</span></span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-172-1.png" alt="" width="75%" /></p>
+<p>噴出時間の長いグループの中で, 2つのクラスターの境目にある噴出は, 所属確率がほぼ 0.5 ずつに分かれている.
+k-means 法などの「ハード」な分類では, このような個体もどちらか一方に割り当てられるだけだが, 所属確率を見れば, 分類の確からしさも評価できる.</p>
 
 </div>
 </div>
