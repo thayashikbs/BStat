@@ -465,6 +465,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="因果推論入門" class="section level1 hasAnchor" number="13">
 <h1><span class="header-section-number">13</span> 因果推論入門<a href="因果推論入門.html#因果推論入門" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <!-- 2026.11.21 Claude: BS2026 第9回用に新規作成 (案). FDS2026 の 160-causal.Rmd (draft, 2026-10-18) を土台に, BS の R演習スクリプト R_causal_dist.R (FDS 版と同一) とスライド「因果推論 (1)」「因果推論 (2)」に対応させた. FDS からの主な変更: 章独自の setup チャンクを削除 (index.Rmd の設定を使う. DAG 描画用の補助関数のチャンクは残す), 予測と因果の説明を BS の既習内容 (回帰分析・判別分析・決定木) に合わせた (XAI への言及を削除), A/B テストの箇所で仮説検定の章に言及, データの小見出しを 2026-11-14 の方針の書式に -->
+<!-- 2026.11.28 Claude: 数式がページ幅で切れる箇所 (単純比較の分解, 章末注 C の不偏性の導出, DiD の定義) を複数行に分けた (林の指摘) -->
 <!-- 2026.11.28 Claude: 第9回 (11/27) の実施状況 (講義は (1) が中心, R 演習は未実施) を受けて冒頭に自習の案内を追加し, 確定版として build_ready へ -->
 <!-- 2026.11.27 Claude: 林の確認質問 (学生が引っかかりそうな点) への回答を反映: 両側検定と片側検定, Welch の t 検定と lm() の関係, 外的妥当性・ノンコンプライアンスの言い換え, 「調整する」の意味, RCT と観察データで同じ回帰式を使うときの解釈の違い, IPW の重みの理論的根拠, マッチング (ATT) と IPW (ATE) の推定対象の違い. 本文は短い加筆にとどめ, 詳しい説明は脚注と章末注 A〜C に置いた -->
 <p>本章の内容は, 授業の R 演習スクリプト <code>R_causal_dist.R</code>, およびスライド「因果推論 (1)」「因果推論 (2)」に対応する.
@@ -522,10 +523,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>処置群と対照群<a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a>の平均の差 (単純比較) は, 次のように分解できる.
 <span class="math display">\[
 \begin{aligned}
-E[Y \mid D=1] - E[Y \mid D=0]
-&amp;= E[Y(1) \mid D=1] - E[Y(0) \mid D=0] \\
-&amp;= \underbrace{E[Y(1) \mid D=1] - E[Y(0) \mid D=1]}_{\text{ATT}}
-+ \underbrace{E[Y(0) \mid D=1] - E[Y(0) \mid D=0]}_{\text{セレクションバイアス}}
+&amp; E[Y \mid D=1] - E[Y \mid D=0] \\
+&amp;\quad = E[Y(1) \mid D=1] - E[Y(0) \mid D=0] \\
+&amp;\quad = \underbrace{E[Y(1) \mid D=1] - E[Y(0) \mid D=1]}_{\text{ATT}} \\
+&amp;\qquad + \underbrace{E[Y(0) \mid D=1] - E[Y(0) \mid D=0]}_{\text{セレクションバイアス}}
 \end{aligned}
 \]</span></p>
 <p>セレクションバイアスは, 「処置を受けなかったとしても, 処置群と対照群の結果がもともと違う」部分である.
@@ -904,7 +905,10 @@ e(X) = P(D = 1 \mid X)
 <p>制度の変更などで, ある時点から一部のグループだけが処置を受けた状況を考える.
 処置群・対照群それぞれについて, 処置の前後の変化を求め, その差をとる.
 <span class="math display">\[
-\text{DiD} = (\bar{Y}_{\text{処置群, 後}} - \bar{Y}_{\text{処置群, 前}}) - (\bar{Y}_{\text{対照群, 後}} - \bar{Y}_{\text{対照群, 前}})
+\begin{aligned}
+\text{DiD} = {} &amp; (\bar{Y}_{\text{処置群, 後}} - \bar{Y}_{\text{処置群, 前}}) \\
+&amp; - (\bar{Y}_{\text{対照群, 後}} - \bar{Y}_{\text{対照群, 前}})
+\end{aligned}
 \]</span></p>
 <p>対照群の前後の変化を「処置がなかった場合に処置群に起きたはずの変化」とみなす.
 これにより, 群の間のもともとの差 (時間によらず一定の差) と, 両群に共通する時間の変化を取り除くことができる.</p>
@@ -1084,10 +1088,12 @@ RCT では割り当ての仕組みを分析者が知っており, 自ら管理�
 <h3>C. IPW の重みの理論的根拠<a href="因果推論入門.html#note-ipw" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>不偏性の導出</strong>. 観測される結果について <span class="math inline">\(D Y = D\, Y(1)\)</span> が成り立つ (処置群では <span class="math inline">\(Y = Y(1)\)</span>). 繰り返し期待値の法則 (<span class="math inline">\(E[Z] = E\big[E[Z \mid X]\big]\)</span>) を使うと,
 <span class="math display">\[
-E\!\left[\frac{D\,Y}{e(X)}\right]
-= E\!\left[\frac{E[D\,Y(1) \mid X]}{e(X)}\right]
-= E\!\left[\frac{E[D \mid X]\; E[Y(1) \mid X]}{e(X)}\right]
-= E\big[E[Y(1) \mid X]\big] = E[Y(1)].
+\begin{aligned}
+&amp; E\!\left[\frac{D\,Y}{e(X)}\right]
+= E\!\left[\frac{E[D\,Y(1) \mid X]}{e(X)}\right] \\
+&amp;\quad = E\!\left[\frac{E[D \mid X]\; E[Y(1) \mid X]}{e(X)}\right] \\
+&amp;\quad = E\big[E[Y(1) \mid X]\big] = E[Y(1)].
+\end{aligned}
 \]</span>
 2つ目の等号で条件付き独立性 <span class="math inline">\(\{Y(1), Y(0)\} \perp D \mid X\)</span> を, 3つ目の等号で <span class="math inline">\(E[D \mid X] = e(X)\)</span> (傾向スコアの定義) を使い, 約分している.
 約分のために <span class="math inline">\(e(X) &gt; 0\)</span> (共通サポート) が必要である.
