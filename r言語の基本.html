@@ -471,6 +471,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
             <section class="normal" id="section-">
 <div id="r言語の基本" class="section level1 hasAnchor" number="2">
 <h1><span class="header-section-number">2</span> R言語の基本<a href="r言語の基本.html#r言語の基本" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<!-- 2026.11.29 Claude: rnorm() を使う例の前に set.seed(1) を追加 (ビルドのたびに出力が変わらないように) -->
 <div id="rの基本プログラミング" class="section level2 hasAnchor" number="2.1">
 <h2><span class="header-section-number">2.1</span> Rの基本プログラミング<a href="r言語の基本.html#rの基本プログラミング" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="生成ai利用に関する注意事項" class="section level3 unnumbered hasAnchor">
@@ -912,21 +913,22 @@ Rを用いた統計分析では, データフレームを用いるケースが�
 <span id="cb25-5"><a href="r言語の基本.html#cb25-5" tabindex="-1"></a>z<span class="sc">$</span>b <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
 <span id="cb25-6"><a href="r言語の基本.html#cb25-6" tabindex="-1"></a></span>
 <span id="cb25-7"><a href="r言語の基本.html#cb25-7" tabindex="-1"></a><span class="co">#</span></span>
-<span id="cb25-8"><a href="r言語の基本.html#cb25-8" tabindex="-1"></a>xxx <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
-<span id="cb25-9"><a href="r言語の基本.html#cb25-9" tabindex="-1"></a>yyy <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> xxx <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">10</span>)</span>
-<span id="cb25-10"><a href="r言語の基本.html#cb25-10" tabindex="-1"></a>lm_res <span class="ot">&lt;-</span> <span class="fu">lm</span>(yyy <span class="sc">~</span> xxx)</span>
-<span id="cb25-11"><a href="r言語の基本.html#cb25-11" tabindex="-1"></a><span class="fu">is.list</span>(lm_res)</span>
-<span id="cb25-12"><a href="r言語の基本.html#cb25-12" tabindex="-1"></a>lm_res[[<span class="dv">1</span>]]</span>
-<span id="cb25-13"><a href="r言語の基本.html#cb25-13" tabindex="-1"></a>lm_res<span class="sc">$</span>coef</span>
-<span id="cb25-14"><a href="r言語の基本.html#cb25-14" tabindex="-1"></a>lm_res[<span class="st">&quot;coefficients&quot;</span>]</span>
-<span id="cb25-15"><a href="r言語の基本.html#cb25-15" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
-<span id="cb25-16"><a href="r言語の基本.html#cb25-16" tabindex="-1"></a><span class="co">#&gt; (Intercept)         xxx </span></span>
-<span id="cb25-17"><a href="r言語の基本.html#cb25-17" tabindex="-1"></a><span class="co">#&gt;  -0.5115637   0.5655008 </span></span>
-<span id="cb25-18"><a href="r言語の基本.html#cb25-18" tabindex="-1"></a><span class="co">#&gt; (Intercept)         xxx </span></span>
-<span id="cb25-19"><a href="r言語の基本.html#cb25-19" tabindex="-1"></a><span class="co">#&gt;  -0.5115637   0.5655008 </span></span>
-<span id="cb25-20"><a href="r言語の基本.html#cb25-20" tabindex="-1"></a><span class="co">#&gt; $coefficients</span></span>
-<span id="cb25-21"><a href="r言語の基本.html#cb25-21" tabindex="-1"></a><span class="co">#&gt; (Intercept)         xxx </span></span>
-<span id="cb25-22"><a href="r言語の基本.html#cb25-22" tabindex="-1"></a><span class="co">#&gt;  -0.5115637   0.5655008</span></span></code></pre></div>
+<span id="cb25-8"><a href="r言語の基本.html#cb25-8" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)  <span class="co"># 乱数のシードを固定 (毎回同じ結果を再現するため)</span></span>
+<span id="cb25-9"><a href="r言語の基本.html#cb25-9" tabindex="-1"></a>xxx <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb25-10"><a href="r言語の基本.html#cb25-10" tabindex="-1"></a>yyy <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> xxx <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">10</span>)</span>
+<span id="cb25-11"><a href="r言語の基本.html#cb25-11" tabindex="-1"></a>lm_res <span class="ot">&lt;-</span> <span class="fu">lm</span>(yyy <span class="sc">~</span> xxx)</span>
+<span id="cb25-12"><a href="r言語の基本.html#cb25-12" tabindex="-1"></a><span class="fu">is.list</span>(lm_res)</span>
+<span id="cb25-13"><a href="r言語の基本.html#cb25-13" tabindex="-1"></a>lm_res[[<span class="dv">1</span>]]</span>
+<span id="cb25-14"><a href="r言語の基本.html#cb25-14" tabindex="-1"></a>lm_res<span class="sc">$</span>coef</span>
+<span id="cb25-15"><a href="r言語の基本.html#cb25-15" tabindex="-1"></a>lm_res[<span class="st">&quot;coefficients&quot;</span>]</span>
+<span id="cb25-16"><a href="r言語の基本.html#cb25-16" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
+<span id="cb25-17"><a href="r言語の基本.html#cb25-17" tabindex="-1"></a><span class="co">#&gt; (Intercept)         xxx </span></span>
+<span id="cb25-18"><a href="r言語の基本.html#cb25-18" tabindex="-1"></a><span class="co">#&gt;  -0.1688236   0.5547321 </span></span>
+<span id="cb25-19"><a href="r言語の基本.html#cb25-19" tabindex="-1"></a><span class="co">#&gt; (Intercept)         xxx </span></span>
+<span id="cb25-20"><a href="r言語の基本.html#cb25-20" tabindex="-1"></a><span class="co">#&gt;  -0.1688236   0.5547321 </span></span>
+<span id="cb25-21"><a href="r言語の基本.html#cb25-21" tabindex="-1"></a><span class="co">#&gt; $coefficients</span></span>
+<span id="cb25-22"><a href="r言語の基本.html#cb25-22" tabindex="-1"></a><span class="co">#&gt; (Intercept)         xxx </span></span>
+<span id="cb25-23"><a href="r言語の基本.html#cb25-23" tabindex="-1"></a><span class="co">#&gt;  -0.1688236   0.5547321</span></span></code></pre></div>
 </div>
 <div id="データフレーム" class="section level3 hasAnchor" number="2.2.6">
 <h3><span class="header-section-number">2.2.6</span> データフレーム<a href="r言語の基本.html#データフレーム" class="anchor-section" aria-label="Anchor link to header"></a></h3>

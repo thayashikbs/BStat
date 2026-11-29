@@ -471,6 +471,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
             <section class="normal" id="section-">
 <div id="探索的因子分析" class="section level1 hasAnchor" number="11">
 <h1><span class="header-section-number">11</span> 探索的因子分析<a href="探索的因子分析.html#探索的因子分析" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<!-- 2026.11.29 Claude: 平行分析 fa.parallel() の前に options(mc.cores = 1) と set.seed(1) を追加し, その理由を本文に一文追加 (ビルドのたびに図が変わらないように) -->
 <!-- 2026.11.14 Claude: 2026年度版として整備. 共通部分 (冒頭の説明, factanal() の出力の見方, 回転と因子得点, psych::fa() の引数, 平行分析の説明) は FDS2026版 120-fa.Rmd に合わせ, データ部分は BS の R演習 (R_fa_dist.R) の従業員スキル自己評価データ (selfeval30_jp.csv) とブランド調査データ (brand_survey.csv, 課題) とした. BS2025版からの主な変更: 章独自の setup チャンクを削除 (index.Rmd の設定を使う), 作図での Mac 専用フォント指定を削除, $loading → $loadings, 出力の見方・回転の比較・因子得点の注意 (斜交回転) の説明を追加, ブランド調査データの課題を追加, 確証的因子分析の空の節を削除 (lavaan の案内に置き換え) -->
 <p>本章の内容は, 授業の R 演習スクリプト <code>R_fa_dist.R</code> に対応する.</p>
 <p>因子分析は, 観測された変数どうしの相関関係を, 少数の観測されない<strong>共通因子</strong>によって説明しようとする手法である.
@@ -741,10 +742,12 @@ varimax 回転では多くの変数がもう一方の因子にも 0.2〜0.3 程�
 <div id="因子数の決定" class="section level3 unnumbered hasAnchor">
 <h3>因子数の決定<a href="探索的因子分析.html#因子数の決定" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>平行分析 (parallel analysis)</strong></p>
-<div class="sourceCode" id="cb306"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb306-1"><a href="探索的因子分析.html#cb306-1" tabindex="-1"></a><span class="fu">fa.parallel</span>(tokuten, <span class="at">fm =</span> <span class="st">&quot;ml&quot;</span>, <span class="at">fa =</span> <span class="st">&quot;fa&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb306"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb306-1"><a href="探索的因子分析.html#cb306-1" tabindex="-1"></a><span class="fu">options</span>(<span class="at">mc.cores =</span> <span class="dv">1</span>)  <span class="co"># 並列計算を使わない (下の説明を参照)</span></span>
+<span id="cb306-2"><a href="探索的因子分析.html#cb306-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)  <span class="co"># 平行分析は乱数データを使うので, 結果を再現できるようシードを固定する</span></span>
+<span id="cb306-3"><a href="探索的因子分析.html#cb306-3" tabindex="-1"></a><span class="fu">fa.parallel</span>(tokuten, <span class="at">fm =</span> <span class="st">&quot;ml&quot;</span>, <span class="at">fa =</span> <span class="st">&quot;fa&quot;</span>)</span></code></pre></div>
 <p><img src="_main_files/figure-html/unnamed-chunk-143-1.png" alt="" width="75%" /></p>
 <pre><code>#&gt; Parallel analysis suggests that the number of factors =  2  and the number of components =  NA</code></pre>
-<p>平行分析では, 実データの相関行列の固有値と, 同じサイズの乱数データの固有値を比べ, 実データの固有値が乱数データの固有値を上回る因子数を目安にする.</p>
+<p>平行分析では, 実データの相関行列の固有値と, 同じサイズの乱数データの固有値を比べ, 実データの固有値が乱数データの固有値を上回る因子数を目安にする. 乱数データを使うので, <code>set.seed()</code> でシードを固定しないと, 実行のたびに図 (乱数データの固有値の線) が少し変わる. なお, <code>fa.parallel()</code> は, Mac などでは乱数データの生成に並列計算 (複数の CPU コアを使う計算) を使うことがあり, その場合は <code>set.seed()</code> だけでは結果が固定されない. そこで, <code>options(mc.cores = 1)</code> で並列計算を使わないようにしている (Windows ではもともと並列計算を使わないので, 同じ結果になる).</p>
 <p><strong>VSS (Very Simple Structure) 規準</strong></p>
 <div class="sourceCode" id="cb308"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb308-1"><a href="探索的因子分析.html#cb308-1" tabindex="-1"></a>res_vss <span class="ot">&lt;-</span> <span class="fu">vss</span>(tokuten, <span class="at">n =</span> <span class="dv">4</span>, <span class="at">fm =</span> <span class="st">&quot;ml&quot;</span>)</span></code></pre></div>
 <p><img src="_main_files/figure-html/unnamed-chunk-144-1.png" alt="" width="75%" /></p>
