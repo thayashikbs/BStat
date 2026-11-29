@@ -483,9 +483,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li>回帰による調整は, 回帰式の形 (線形性など) の仮定に依存する. 処置群と対照群で <span class="math inline">\(X\)</span> の分布が大きく違うと, 外挿に頼ることになる</li>
 </ul>
 <p>本章では, 観察データで交絡を調整するもう一つの方法である<strong>傾向スコア</strong> (マッチング, 逆確率重み付け) と, 処置の前後のデータを使う<strong>差の差分析</strong> (DiD) を扱う.</p>
-<div class="sourceCode" id="cb357"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb357-1"><a href="因果推論-2.html#cb357-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb357-2"><a href="因果推論-2.html#cb357-2" tabindex="-1"></a><span class="fu">library</span>(MatchIt)  <span class="co"># 傾向スコア・マッチング</span></span>
-<span id="cb357-3"><a href="因果推論-2.html#cb357-3" tabindex="-1"></a><span class="co"># install.packages(&#39;MatchIt&#39;)</span></span></code></pre></div>
+<div class="sourceCode" id="cb358"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb358-1"><a href="因果推論-2.html#cb358-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb358-2"><a href="因果推論-2.html#cb358-2" tabindex="-1"></a><span class="fu">library</span>(MatchIt)  <span class="co"># 傾向スコア・マッチング</span></span>
+<span id="cb358-3"><a href="因果推論-2.html#cb358-3" tabindex="-1"></a><span class="co"># install.packages(&#39;MatchIt&#39;)</span></span></code></pre></div>
 <p>参考文献:</p>
 <ul>
 <li>安井翔太 (2020)『効果検証入門』技術評論社</li>
@@ -500,12 +500,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>前章の「観察データと交絡」で用いた投資セミナーのデータ (<code>seminar_obs.csv</code>, 3,000人) を引き続き用いる.
 参加 (<code>seminar</code>) は本人が選ぶ (自己選択) ので, 年収・金融リテラシーなどが交絡因子となっている. 仮想データの「真の効果」(参加による翌年の新規投資額の増加) は +10万円である.
 後で各方法の推定値を比べるため, 前章の単純比較と回帰による調整の推定値も求めておく.</p>
-<div class="sourceCode" id="cb358"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb358-1"><a href="因果推論-2.html#cb358-1" tabindex="-1"></a>obs <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/seminar_obs.csv&quot;</span>)</span>
-<span id="cb358-2"><a href="因果推論-2.html#cb358-2" tabindex="-1"></a>naive <span class="ot">&lt;-</span> <span class="fu">with</span>(obs, <span class="fu">mean</span>(invest[seminar <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(invest[seminar <span class="sc">==</span> <span class="dv">0</span>]))  <span class="co"># 単純比較</span></span>
-<span id="cb358-3"><a href="因果推論-2.html#cb358-3" tabindex="-1"></a>res_reg <span class="ot">&lt;-</span> <span class="fu">lm</span>(invest <span class="sc">~</span> seminar <span class="sc">+</span> age <span class="sc">+</span> income <span class="sc">+</span> fin_lit <span class="sc">+</span> nisa, <span class="at">data =</span> obs)  <span class="co"># 回帰による調整</span></span>
-<span id="cb358-4"><a href="因果推論-2.html#cb358-4" tabindex="-1"></a><span class="fu">c</span>(単純比較 <span class="ot">=</span> naive, 回帰調整 <span class="ot">=</span> <span class="fu">unname</span>(<span class="fu">coef</span>(res_reg)[<span class="st">&quot;seminar&quot;</span>]))</span>
-<span id="cb358-5"><a href="因果推論-2.html#cb358-5" tabindex="-1"></a><span class="co">#&gt; 単純比較 回帰調整 </span></span>
-<span id="cb358-6"><a href="因果推論-2.html#cb358-6" tabindex="-1"></a><span class="co">#&gt; 34.22961 10.49276</span></span></code></pre></div>
+<div class="sourceCode" id="cb359"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb359-1"><a href="因果推論-2.html#cb359-1" tabindex="-1"></a>obs <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/seminar_obs.csv&quot;</span>)</span>
+<span id="cb359-2"><a href="因果推論-2.html#cb359-2" tabindex="-1"></a>naive <span class="ot">&lt;-</span> <span class="fu">with</span>(obs, <span class="fu">mean</span>(invest[seminar <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(invest[seminar <span class="sc">==</span> <span class="dv">0</span>]))  <span class="co"># 単純比較</span></span>
+<span id="cb359-3"><a href="因果推論-2.html#cb359-3" tabindex="-1"></a>res_reg <span class="ot">&lt;-</span> <span class="fu">lm</span>(invest <span class="sc">~</span> seminar <span class="sc">+</span> age <span class="sc">+</span> income <span class="sc">+</span> fin_lit <span class="sc">+</span> nisa, <span class="at">data =</span> obs)  <span class="co"># 回帰による調整</span></span>
+<span id="cb359-4"><a href="因果推論-2.html#cb359-4" tabindex="-1"></a><span class="fu">c</span>(単純比較 <span class="ot">=</span> naive, 回帰調整 <span class="ot">=</span> <span class="fu">unname</span>(<span class="fu">coef</span>(res_reg)[<span class="st">&quot;seminar&quot;</span>]))</span>
+<span id="cb359-5"><a href="因果推論-2.html#cb359-5" tabindex="-1"></a><span class="co">#&gt; 単純比較 回帰調整 </span></span>
+<span id="cb359-6"><a href="因果推論-2.html#cb359-6" tabindex="-1"></a><span class="co">#&gt; 34.22961 10.49276</span></span></code></pre></div>
 </div>
 <div id="傾向スコアとは" class="section level3 unnumbered hasAnchor">
 <h3>傾向スコアとは<a href="因果推論-2.html#傾向スコアとは" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -517,13 +517,13 @@ e(X) = P(D = 1 \mid X)
 条件付き独立性 (前章) が成り立つとき, 多次元の <span class="math inline">\(X\)</span> の代わりに, 1次元の <span class="math inline">\(e(X)\)</span> だけで調整すればよいことが知られている.
 すなわち, 傾向スコアが同じ人どうしを比べれば, 処置の有無は (観測された <span class="math inline">\(X\)</span> について) 無作為に割り付けたのと同じとみなせる.</p>
 <p>実際には <span class="math inline">\(e(X)\)</span> は未知なので, ロジット回帰などで推定する.</p>
-<div class="sourceCode" id="cb359"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb359-1"><a href="因果推論-2.html#cb359-1" tabindex="-1"></a>ps_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(seminar <span class="sc">~</span> age <span class="sc">+</span> income <span class="sc">+</span> fin_lit <span class="sc">+</span> nisa, <span class="at">family =</span> binomial, <span class="at">data =</span> obs)</span>
-<span id="cb359-2"><a href="因果推論-2.html#cb359-2" tabindex="-1"></a>obs<span class="sc">$</span>ps <span class="ot">&lt;-</span> <span class="fu">predict</span>(ps_model, <span class="at">type =</span> <span class="st">&quot;response&quot;</span>)</span>
-<span id="cb359-3"><a href="因果推論-2.html#cb359-3" tabindex="-1"></a></span>
-<span id="cb359-4"><a href="因果推論-2.html#cb359-4" tabindex="-1"></a><span class="co"># 共通サポート (傾向スコアの分布の重なり) の確認</span></span>
-<span id="cb359-5"><a href="因果推論-2.html#cb359-5" tabindex="-1"></a><span class="fu">ggplot</span>(obs, <span class="fu">aes</span>(ps, <span class="at">fill =</span> <span class="fu">factor</span>(seminar))) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">position =</span> <span class="st">&quot;identity&quot;</span>,</span>
-<span id="cb359-6"><a href="因果推論-2.html#cb359-6" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.5</span>, <span class="at">bins =</span> <span class="dv">40</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;傾向スコア&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;セミナー参加&quot;</span>)</span></code></pre></div>
-<p><img src="_main_files/figure-html/unnamed-chunk-187-1.png" alt="" width="75%" /></p>
+<div class="sourceCode" id="cb360"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb360-1"><a href="因果推論-2.html#cb360-1" tabindex="-1"></a>ps_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(seminar <span class="sc">~</span> age <span class="sc">+</span> income <span class="sc">+</span> fin_lit <span class="sc">+</span> nisa, <span class="at">family =</span> binomial, <span class="at">data =</span> obs)</span>
+<span id="cb360-2"><a href="因果推論-2.html#cb360-2" tabindex="-1"></a>obs<span class="sc">$</span>ps <span class="ot">&lt;-</span> <span class="fu">predict</span>(ps_model, <span class="at">type =</span> <span class="st">&quot;response&quot;</span>)</span>
+<span id="cb360-3"><a href="因果推論-2.html#cb360-3" tabindex="-1"></a></span>
+<span id="cb360-4"><a href="因果推論-2.html#cb360-4" tabindex="-1"></a><span class="co"># 共通サポート (傾向スコアの分布の重なり) の確認</span></span>
+<span id="cb360-5"><a href="因果推論-2.html#cb360-5" tabindex="-1"></a><span class="fu">ggplot</span>(obs, <span class="fu">aes</span>(ps, <span class="at">fill =</span> <span class="fu">factor</span>(seminar))) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">position =</span> <span class="st">&quot;identity&quot;</span>,</span>
+<span id="cb360-6"><a href="因果推論-2.html#cb360-6" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.5</span>, <span class="at">bins =</span> <span class="dv">40</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;傾向スコア&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;セミナー参加&quot;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-188-1.png" alt="" width="75%" /></p>
 <p>参加者 (1) は傾向スコアが高い方に, 非参加者 (0) は低い方に偏っている.
 傾向スコアがごく小さい領域には参加者がほとんどおらず, 両群の重なりが小さい領域があることに注意する.</p>
 </div>
@@ -532,55 +532,55 @@ e(X) = P(D = 1 \mid X)
 <p>処置群の各個人に, 傾向スコアが近い対照群の個人を組み合わせ (マッチング), 組の間で結果を比較する.
 ここでは, 最近傍マッチング (1対1) を行い, 傾向スコアの差が大きすぎる組は除く (<code>caliper</code>)<a href="#fn12" class="footnote-ref" id="fnref12"><sup>12</sup></a>.
 処置群に対照群を割り当てるので, 推定されるのは ATT である.</p>
-<div class="sourceCode" id="cb360"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb360-1"><a href="因果推論-2.html#cb360-1" tabindex="-1"></a>m_out <span class="ot">&lt;-</span> <span class="fu">matchit</span>(seminar <span class="sc">~</span> age <span class="sc">+</span> income <span class="sc">+</span> fin_lit <span class="sc">+</span> nisa, <span class="at">data =</span> obs, <span class="at">method =</span> <span class="st">&quot;nearest&quot;</span>,</span>
-<span id="cb360-2"><a href="因果推論-2.html#cb360-2" tabindex="-1"></a>  <span class="at">distance =</span> <span class="st">&quot;glm&quot;</span>, <span class="at">caliper =</span> <span class="fl">0.1</span>)</span>
-<span id="cb360-3"><a href="因果推論-2.html#cb360-3" tabindex="-1"></a><span class="fu">summary</span>(m_out)  <span class="co"># マッチング前後のバランス (Std. Mean Diff.)</span></span>
-<span id="cb360-4"><a href="因果推論-2.html#cb360-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb360-5"><a href="因果推論-2.html#cb360-5" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
-<span id="cb360-6"><a href="因果推論-2.html#cb360-6" tabindex="-1"></a><span class="co">#&gt; matchit(formula = seminar ~ age + income + fin_lit + nisa, data = obs, </span></span>
-<span id="cb360-7"><a href="因果推論-2.html#cb360-7" tabindex="-1"></a><span class="co">#&gt;     method = &quot;nearest&quot;, distance = &quot;glm&quot;, caliper = 0.1)</span></span>
-<span id="cb360-8"><a href="因果推論-2.html#cb360-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb360-9"><a href="因果推論-2.html#cb360-9" tabindex="-1"></a><span class="co">#&gt; Summary of Balance for All Data:</span></span>
-<span id="cb360-10"><a href="因果推論-2.html#cb360-10" tabindex="-1"></a><span class="co">#&gt;          Means Treated Means Control Std. Mean Diff. Var. Ratio eCDF Mean</span></span>
-<span id="cb360-11"><a href="因果推論-2.html#cb360-11" tabindex="-1"></a><span class="co">#&gt; distance        0.4736        0.1993          1.0618     2.3299    0.3129</span></span>
-<span id="cb360-12"><a href="因果推論-2.html#cb360-12" tabindex="-1"></a><span class="co">#&gt; age            49.9527       46.7560          0.2801     0.9723    0.0592</span></span>
-<span id="cb360-13"><a href="因果推論-2.html#cb360-13" tabindex="-1"></a><span class="co">#&gt; income        756.3252      535.4246          0.7679     2.1413    0.2084</span></span>
-<span id="cb360-14"><a href="因果推論-2.html#cb360-14" tabindex="-1"></a><span class="co">#&gt; fin_lit         5.8313        4.6360          0.5928     1.1263    0.1087</span></span>
-<span id="cb360-15"><a href="因果推論-2.html#cb360-15" tabindex="-1"></a><span class="co">#&gt; nisa            0.6117        0.3327          0.5723          .    0.2789</span></span>
-<span id="cb360-16"><a href="因果推論-2.html#cb360-16" tabindex="-1"></a><span class="co">#&gt;          eCDF Max</span></span>
-<span id="cb360-17"><a href="因果推論-2.html#cb360-17" tabindex="-1"></a><span class="co">#&gt; distance   0.4884</span></span>
-<span id="cb360-18"><a href="因果推論-2.html#cb360-18" tabindex="-1"></a><span class="co">#&gt; age        0.1257</span></span>
-<span id="cb360-19"><a href="因果推論-2.html#cb360-19" tabindex="-1"></a><span class="co">#&gt; income     0.3670</span></span>
-<span id="cb360-20"><a href="因果推論-2.html#cb360-20" tabindex="-1"></a><span class="co">#&gt; fin_lit    0.2605</span></span>
-<span id="cb360-21"><a href="因果推論-2.html#cb360-21" tabindex="-1"></a><span class="co">#&gt; nisa       0.2789</span></span>
-<span id="cb360-22"><a href="因果推論-2.html#cb360-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb360-23"><a href="因果推論-2.html#cb360-23" tabindex="-1"></a><span class="co">#&gt; Summary of Balance for Matched Data:</span></span>
-<span id="cb360-24"><a href="因果推論-2.html#cb360-24" tabindex="-1"></a><span class="co">#&gt;          Means Treated Means Control Std. Mean Diff. Var. Ratio eCDF Mean</span></span>
-<span id="cb360-25"><a href="因果推論-2.html#cb360-25" tabindex="-1"></a><span class="co">#&gt; distance        0.3747        0.3676          0.0278     1.0779    0.0040</span></span>
-<span id="cb360-26"><a href="因果推論-2.html#cb360-26" tabindex="-1"></a><span class="co">#&gt; age            49.2283       48.8441          0.0337     1.0152    0.0085</span></span>
-<span id="cb360-27"><a href="因果推論-2.html#cb360-27" tabindex="-1"></a><span class="co">#&gt; income        670.0289      668.9341          0.0038     1.1750    0.0112</span></span>
-<span id="cb360-28"><a href="因果推論-2.html#cb360-28" tabindex="-1"></a><span class="co">#&gt; fin_lit         5.6109        5.5418          0.0343     1.1409    0.0110</span></span>
-<span id="cb360-29"><a href="因果推論-2.html#cb360-29" tabindex="-1"></a><span class="co">#&gt; nisa            0.5257        0.5305         -0.0099          .    0.0048</span></span>
-<span id="cb360-30"><a href="因果推論-2.html#cb360-30" tabindex="-1"></a><span class="co">#&gt;          eCDF Max Std. Pair Dist.</span></span>
-<span id="cb360-31"><a href="因果推論-2.html#cb360-31" tabindex="-1"></a><span class="co">#&gt; distance   0.0305          0.0280</span></span>
-<span id="cb360-32"><a href="因果推論-2.html#cb360-32" tabindex="-1"></a><span class="co">#&gt; age        0.0209          1.1481</span></span>
-<span id="cb360-33"><a href="因果推論-2.html#cb360-33" tabindex="-1"></a><span class="co">#&gt; income     0.0370          0.6469</span></span>
-<span id="cb360-34"><a href="因果推論-2.html#cb360-34" tabindex="-1"></a><span class="co">#&gt; fin_lit    0.0370          0.9353</span></span>
-<span id="cb360-35"><a href="因果推論-2.html#cb360-35" tabindex="-1"></a><span class="co">#&gt; nisa       0.0048          0.8610</span></span>
-<span id="cb360-36"><a href="因果推論-2.html#cb360-36" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb360-37"><a href="因果推論-2.html#cb360-37" tabindex="-1"></a><span class="co">#&gt; Sample Sizes:</span></span>
-<span id="cb360-38"><a href="因果推論-2.html#cb360-38" tabindex="-1"></a><span class="co">#&gt;           Control Treated</span></span>
-<span id="cb360-39"><a href="因果推論-2.html#cb360-39" tabindex="-1"></a><span class="co">#&gt; All          2176     824</span></span>
-<span id="cb360-40"><a href="因果推論-2.html#cb360-40" tabindex="-1"></a><span class="co">#&gt; Matched       622     622</span></span>
-<span id="cb360-41"><a href="因果推論-2.html#cb360-41" tabindex="-1"></a><span class="co">#&gt; Unmatched    1554     202</span></span>
-<span id="cb360-42"><a href="因果推論-2.html#cb360-42" tabindex="-1"></a><span class="co">#&gt; Discarded       0       0</span></span>
-<span id="cb360-43"><a href="因果推論-2.html#cb360-43" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">summary</span>(m_out), <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.1</span>))  <span class="co"># 標準化平均差のプロット (love plot)</span></span></code></pre></div>
-<p><img src="_main_files/figure-html/unnamed-chunk-188-1.png" alt="" width="75%" /></p>
-<div class="sourceCode" id="cb361"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb361-1"><a href="因果推論-2.html#cb361-1" tabindex="-1"></a>m_data <span class="ot">&lt;-</span> <span class="fu">match.data</span>(m_out)</span>
-<span id="cb361-2"><a href="因果推論-2.html#cb361-2" tabindex="-1"></a>res_match <span class="ot">&lt;-</span> <span class="fu">lm</span>(invest <span class="sc">~</span> seminar, <span class="at">data =</span> m_data, <span class="at">weights =</span> weights)</span>
-<span id="cb361-3"><a href="因果推論-2.html#cb361-3" tabindex="-1"></a><span class="fu">coef</span>(res_match)[<span class="st">&quot;seminar&quot;</span>]  <span class="co"># マッチング後の効果 (ATT)</span></span>
-<span id="cb361-4"><a href="因果推論-2.html#cb361-4" tabindex="-1"></a><span class="co">#&gt;  seminar </span></span>
-<span id="cb361-5"><a href="因果推論-2.html#cb361-5" tabindex="-1"></a><span class="co">#&gt; 10.65932</span></span></code></pre></div>
+<div class="sourceCode" id="cb361"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb361-1"><a href="因果推論-2.html#cb361-1" tabindex="-1"></a>m_out <span class="ot">&lt;-</span> <span class="fu">matchit</span>(seminar <span class="sc">~</span> age <span class="sc">+</span> income <span class="sc">+</span> fin_lit <span class="sc">+</span> nisa, <span class="at">data =</span> obs, <span class="at">method =</span> <span class="st">&quot;nearest&quot;</span>,</span>
+<span id="cb361-2"><a href="因果推論-2.html#cb361-2" tabindex="-1"></a>  <span class="at">distance =</span> <span class="st">&quot;glm&quot;</span>, <span class="at">caliper =</span> <span class="fl">0.1</span>)</span>
+<span id="cb361-3"><a href="因果推論-2.html#cb361-3" tabindex="-1"></a><span class="fu">summary</span>(m_out)  <span class="co"># マッチング前後のバランス (Std. Mean Diff.)</span></span>
+<span id="cb361-4"><a href="因果推論-2.html#cb361-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb361-5"><a href="因果推論-2.html#cb361-5" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
+<span id="cb361-6"><a href="因果推論-2.html#cb361-6" tabindex="-1"></a><span class="co">#&gt; matchit(formula = seminar ~ age + income + fin_lit + nisa, data = obs, </span></span>
+<span id="cb361-7"><a href="因果推論-2.html#cb361-7" tabindex="-1"></a><span class="co">#&gt;     method = &quot;nearest&quot;, distance = &quot;glm&quot;, caliper = 0.1)</span></span>
+<span id="cb361-8"><a href="因果推論-2.html#cb361-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb361-9"><a href="因果推論-2.html#cb361-9" tabindex="-1"></a><span class="co">#&gt; Summary of Balance for All Data:</span></span>
+<span id="cb361-10"><a href="因果推論-2.html#cb361-10" tabindex="-1"></a><span class="co">#&gt;          Means Treated Means Control Std. Mean Diff. Var. Ratio eCDF Mean</span></span>
+<span id="cb361-11"><a href="因果推論-2.html#cb361-11" tabindex="-1"></a><span class="co">#&gt; distance        0.4736        0.1993          1.0618     2.3299    0.3129</span></span>
+<span id="cb361-12"><a href="因果推論-2.html#cb361-12" tabindex="-1"></a><span class="co">#&gt; age            49.9527       46.7560          0.2801     0.9723    0.0592</span></span>
+<span id="cb361-13"><a href="因果推論-2.html#cb361-13" tabindex="-1"></a><span class="co">#&gt; income        756.3252      535.4246          0.7679     2.1413    0.2084</span></span>
+<span id="cb361-14"><a href="因果推論-2.html#cb361-14" tabindex="-1"></a><span class="co">#&gt; fin_lit         5.8313        4.6360          0.5928     1.1263    0.1087</span></span>
+<span id="cb361-15"><a href="因果推論-2.html#cb361-15" tabindex="-1"></a><span class="co">#&gt; nisa            0.6117        0.3327          0.5723          .    0.2789</span></span>
+<span id="cb361-16"><a href="因果推論-2.html#cb361-16" tabindex="-1"></a><span class="co">#&gt;          eCDF Max</span></span>
+<span id="cb361-17"><a href="因果推論-2.html#cb361-17" tabindex="-1"></a><span class="co">#&gt; distance   0.4884</span></span>
+<span id="cb361-18"><a href="因果推論-2.html#cb361-18" tabindex="-1"></a><span class="co">#&gt; age        0.1257</span></span>
+<span id="cb361-19"><a href="因果推論-2.html#cb361-19" tabindex="-1"></a><span class="co">#&gt; income     0.3670</span></span>
+<span id="cb361-20"><a href="因果推論-2.html#cb361-20" tabindex="-1"></a><span class="co">#&gt; fin_lit    0.2605</span></span>
+<span id="cb361-21"><a href="因果推論-2.html#cb361-21" tabindex="-1"></a><span class="co">#&gt; nisa       0.2789</span></span>
+<span id="cb361-22"><a href="因果推論-2.html#cb361-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb361-23"><a href="因果推論-2.html#cb361-23" tabindex="-1"></a><span class="co">#&gt; Summary of Balance for Matched Data:</span></span>
+<span id="cb361-24"><a href="因果推論-2.html#cb361-24" tabindex="-1"></a><span class="co">#&gt;          Means Treated Means Control Std. Mean Diff. Var. Ratio eCDF Mean</span></span>
+<span id="cb361-25"><a href="因果推論-2.html#cb361-25" tabindex="-1"></a><span class="co">#&gt; distance        0.3747        0.3676          0.0278     1.0779    0.0040</span></span>
+<span id="cb361-26"><a href="因果推論-2.html#cb361-26" tabindex="-1"></a><span class="co">#&gt; age            49.2283       48.8441          0.0337     1.0152    0.0085</span></span>
+<span id="cb361-27"><a href="因果推論-2.html#cb361-27" tabindex="-1"></a><span class="co">#&gt; income        670.0289      668.9341          0.0038     1.1750    0.0112</span></span>
+<span id="cb361-28"><a href="因果推論-2.html#cb361-28" tabindex="-1"></a><span class="co">#&gt; fin_lit         5.6109        5.5418          0.0343     1.1409    0.0110</span></span>
+<span id="cb361-29"><a href="因果推論-2.html#cb361-29" tabindex="-1"></a><span class="co">#&gt; nisa            0.5257        0.5305         -0.0099          .    0.0048</span></span>
+<span id="cb361-30"><a href="因果推論-2.html#cb361-30" tabindex="-1"></a><span class="co">#&gt;          eCDF Max Std. Pair Dist.</span></span>
+<span id="cb361-31"><a href="因果推論-2.html#cb361-31" tabindex="-1"></a><span class="co">#&gt; distance   0.0305          0.0280</span></span>
+<span id="cb361-32"><a href="因果推論-2.html#cb361-32" tabindex="-1"></a><span class="co">#&gt; age        0.0209          1.1481</span></span>
+<span id="cb361-33"><a href="因果推論-2.html#cb361-33" tabindex="-1"></a><span class="co">#&gt; income     0.0370          0.6469</span></span>
+<span id="cb361-34"><a href="因果推論-2.html#cb361-34" tabindex="-1"></a><span class="co">#&gt; fin_lit    0.0370          0.9353</span></span>
+<span id="cb361-35"><a href="因果推論-2.html#cb361-35" tabindex="-1"></a><span class="co">#&gt; nisa       0.0048          0.8610</span></span>
+<span id="cb361-36"><a href="因果推論-2.html#cb361-36" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb361-37"><a href="因果推論-2.html#cb361-37" tabindex="-1"></a><span class="co">#&gt; Sample Sizes:</span></span>
+<span id="cb361-38"><a href="因果推論-2.html#cb361-38" tabindex="-1"></a><span class="co">#&gt;           Control Treated</span></span>
+<span id="cb361-39"><a href="因果推論-2.html#cb361-39" tabindex="-1"></a><span class="co">#&gt; All          2176     824</span></span>
+<span id="cb361-40"><a href="因果推論-2.html#cb361-40" tabindex="-1"></a><span class="co">#&gt; Matched       622     622</span></span>
+<span id="cb361-41"><a href="因果推論-2.html#cb361-41" tabindex="-1"></a><span class="co">#&gt; Unmatched    1554     202</span></span>
+<span id="cb361-42"><a href="因果推論-2.html#cb361-42" tabindex="-1"></a><span class="co">#&gt; Discarded       0       0</span></span>
+<span id="cb361-43"><a href="因果推論-2.html#cb361-43" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">summary</span>(m_out), <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.1</span>))  <span class="co"># 標準化平均差のプロット (love plot)</span></span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-189-1.png" alt="" width="75%" /></p>
+<div class="sourceCode" id="cb362"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb362-1"><a href="因果推論-2.html#cb362-1" tabindex="-1"></a>m_data <span class="ot">&lt;-</span> <span class="fu">match.data</span>(m_out)</span>
+<span id="cb362-2"><a href="因果推論-2.html#cb362-2" tabindex="-1"></a>res_match <span class="ot">&lt;-</span> <span class="fu">lm</span>(invest <span class="sc">~</span> seminar, <span class="at">data =</span> m_data, <span class="at">weights =</span> weights)</span>
+<span id="cb362-3"><a href="因果推論-2.html#cb362-3" tabindex="-1"></a><span class="fu">coef</span>(res_match)[<span class="st">&quot;seminar&quot;</span>]  <span class="co"># マッチング後の効果 (ATT)</span></span>
+<span id="cb362-4"><a href="因果推論-2.html#cb362-4" tabindex="-1"></a><span class="co">#&gt;  seminar </span></span>
+<span id="cb362-5"><a href="因果推論-2.html#cb362-5" tabindex="-1"></a><span class="co">#&gt; 10.65932</span></span></code></pre></div>
 <p>マッチング後は, 各共変量の標準化平均差 (2群の平均の差を標準偏差で割ったもの) がゼロに近づき, 2群の属性がそろった.
 目安として, 標準化平均差の絶対値が 0.1 未満であれば, バランスがとれているとみなすことが多い.
 推定値は約10.7万円である.</p>
@@ -592,24 +592,24 @@ e(X) = P(D = 1 \mid X)
 確率の逆数を重みにするのは, その場しのぎの工夫ではない. 条件付き独立性と共通サポートの仮定の下で, この重みで付けた平均が潜在結果の平均 <span class="math inline">\(E[Y(1)]\)</span>, <span class="math inline">\(E[Y(0)]\)</span> に一致することが示せる (本章末の<a href="因果推論-2.html#note-ipw">技術的補足 A</a>).
 例えば, 参加しにくい属性 (傾向スコアが小さい) なのに参加した人は, 「参加しなかった多くの同じ属性の人」を代表するので, 大きな重みを持つ.
 推定されるのは ATE である.</p>
-<div class="sourceCode" id="cb362"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb362-1"><a href="因果推論-2.html#cb362-1" tabindex="-1"></a>obs<span class="sc">$</span>w_ipw <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(obs<span class="sc">$</span>seminar <span class="sc">==</span> <span class="dv">1</span>, <span class="dv">1</span><span class="sc">/</span>obs<span class="sc">$</span>ps, <span class="dv">1</span><span class="sc">/</span>(<span class="dv">1</span> <span class="sc">-</span> obs<span class="sc">$</span>ps))</span>
-<span id="cb362-2"><a href="因果推論-2.html#cb362-2" tabindex="-1"></a><span class="fu">summary</span>(obs<span class="sc">$</span>w_ipw)  <span class="co"># 極端に大きな重みがないか確認</span></span>
-<span id="cb362-3"><a href="因果推論-2.html#cb362-3" tabindex="-1"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
-<span id="cb362-4"><a href="因果推論-2.html#cb362-4" tabindex="-1"></a><span class="co">#&gt;   1.003   1.102   1.256   2.043   1.754  60.854</span></span>
-<span id="cb362-5"><a href="因果推論-2.html#cb362-5" tabindex="-1"></a>res_ipw <span class="ot">&lt;-</span> <span class="fu">lm</span>(invest <span class="sc">~</span> seminar, <span class="at">data =</span> obs, <span class="at">weights =</span> w_ipw)</span>
-<span id="cb362-6"><a href="因果推論-2.html#cb362-6" tabindex="-1"></a><span class="fu">coef</span>(res_ipw)[<span class="st">&quot;seminar&quot;</span>]</span>
-<span id="cb362-7"><a href="因果推論-2.html#cb362-7" tabindex="-1"></a><span class="co">#&gt;  seminar </span></span>
-<span id="cb362-8"><a href="因果推論-2.html#cb362-8" tabindex="-1"></a><span class="co">#&gt; 7.376019</span></span></code></pre></div>
+<div class="sourceCode" id="cb363"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb363-1"><a href="因果推論-2.html#cb363-1" tabindex="-1"></a>obs<span class="sc">$</span>w_ipw <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(obs<span class="sc">$</span>seminar <span class="sc">==</span> <span class="dv">1</span>, <span class="dv">1</span><span class="sc">/</span>obs<span class="sc">$</span>ps, <span class="dv">1</span><span class="sc">/</span>(<span class="dv">1</span> <span class="sc">-</span> obs<span class="sc">$</span>ps))</span>
+<span id="cb363-2"><a href="因果推論-2.html#cb363-2" tabindex="-1"></a><span class="fu">summary</span>(obs<span class="sc">$</span>w_ipw)  <span class="co"># 極端に大きな重みがないか確認</span></span>
+<span id="cb363-3"><a href="因果推論-2.html#cb363-3" tabindex="-1"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
+<span id="cb363-4"><a href="因果推論-2.html#cb363-4" tabindex="-1"></a><span class="co">#&gt;   1.003   1.102   1.256   2.043   1.754  60.854</span></span>
+<span id="cb363-5"><a href="因果推論-2.html#cb363-5" tabindex="-1"></a>res_ipw <span class="ot">&lt;-</span> <span class="fu">lm</span>(invest <span class="sc">~</span> seminar, <span class="at">data =</span> obs, <span class="at">weights =</span> w_ipw)</span>
+<span id="cb363-6"><a href="因果推論-2.html#cb363-6" tabindex="-1"></a><span class="fu">coef</span>(res_ipw)[<span class="st">&quot;seminar&quot;</span>]</span>
+<span id="cb363-7"><a href="因果推論-2.html#cb363-7" tabindex="-1"></a><span class="co">#&gt;  seminar </span></span>
+<span id="cb363-8"><a href="因果推論-2.html#cb363-8" tabindex="-1"></a><span class="co">#&gt; 7.376019</span></span></code></pre></div>
 <p>最大の重みは約61と非常に大きい. 傾向スコアが0に近い参加者に大きな重みがかかり, 推定が不安定になっている.
 そこで, 傾向スコアが極端な人 (0.05未満, 0.95超) を除いてから IPW を行う (トリミング).</p>
-<div class="sourceCode" id="cb363"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb363-1"><a href="因果推論-2.html#cb363-1" tabindex="-1"></a>obs_trim <span class="ot">&lt;-</span> obs <span class="sc">%&gt;%</span></span>
-<span id="cb363-2"><a href="因果推論-2.html#cb363-2" tabindex="-1"></a>  <span class="fu">filter</span>(ps <span class="sc">&gt;</span> <span class="fl">0.05</span>, ps <span class="sc">&lt;</span> <span class="fl">0.95</span>)</span>
-<span id="cb363-3"><a href="因果推論-2.html#cb363-3" tabindex="-1"></a><span class="fu">nrow</span>(obs) <span class="sc">-</span> <span class="fu">nrow</span>(obs_trim)  <span class="co"># 除いた人数</span></span>
-<span id="cb363-4"><a href="因果推論-2.html#cb363-4" tabindex="-1"></a><span class="co">#&gt; [1] 318</span></span>
-<span id="cb363-5"><a href="因果推論-2.html#cb363-5" tabindex="-1"></a>res_ipw2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(invest <span class="sc">~</span> seminar, <span class="at">data =</span> obs_trim, <span class="at">weights =</span> w_ipw)</span>
-<span id="cb363-6"><a href="因果推論-2.html#cb363-6" tabindex="-1"></a><span class="fu">coef</span>(res_ipw2)[<span class="st">&quot;seminar&quot;</span>]</span>
-<span id="cb363-7"><a href="因果推論-2.html#cb363-7" tabindex="-1"></a><span class="co">#&gt;  seminar </span></span>
-<span id="cb363-8"><a href="因果推論-2.html#cb363-8" tabindex="-1"></a><span class="co">#&gt; 11.02437</span></span></code></pre></div>
+<div class="sourceCode" id="cb364"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb364-1"><a href="因果推論-2.html#cb364-1" tabindex="-1"></a>obs_trim <span class="ot">&lt;-</span> obs <span class="sc">%&gt;%</span></span>
+<span id="cb364-2"><a href="因果推論-2.html#cb364-2" tabindex="-1"></a>  <span class="fu">filter</span>(ps <span class="sc">&gt;</span> <span class="fl">0.05</span>, ps <span class="sc">&lt;</span> <span class="fl">0.95</span>)</span>
+<span id="cb364-3"><a href="因果推論-2.html#cb364-3" tabindex="-1"></a><span class="fu">nrow</span>(obs) <span class="sc">-</span> <span class="fu">nrow</span>(obs_trim)  <span class="co"># 除いた人数</span></span>
+<span id="cb364-4"><a href="因果推論-2.html#cb364-4" tabindex="-1"></a><span class="co">#&gt; [1] 318</span></span>
+<span id="cb364-5"><a href="因果推論-2.html#cb364-5" tabindex="-1"></a>res_ipw2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(invest <span class="sc">~</span> seminar, <span class="at">data =</span> obs_trim, <span class="at">weights =</span> w_ipw)</span>
+<span id="cb364-6"><a href="因果推論-2.html#cb364-6" tabindex="-1"></a><span class="fu">coef</span>(res_ipw2)[<span class="st">&quot;seminar&quot;</span>]</span>
+<span id="cb364-7"><a href="因果推論-2.html#cb364-7" tabindex="-1"></a><span class="co">#&gt;  seminar </span></span>
+<span id="cb364-8"><a href="因果推論-2.html#cb364-8" tabindex="-1"></a><span class="co">#&gt; 11.02437</span></span></code></pre></div>
 <p>注意点:</p>
 <ul>
 <li>トリミングすると, 推定の対象 (どの集団の平均効果か) が変わる.</li>
@@ -618,14 +618,14 @@ e(X) = P(D = 1 \mid X)
 </div>
 <div id="推定値の比較" class="section level3 unnumbered hasAnchor">
 <h3>推定値の比較<a href="因果推論-2.html#推定値の比較" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb364"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb364-1"><a href="因果推論-2.html#cb364-1" tabindex="-1"></a>est <span class="ot">&lt;-</span> <span class="fu">c</span>(真の効果 <span class="ot">=</span> <span class="dv">10</span>, 単純比較 <span class="ot">=</span> naive, 回帰調整 <span class="ot">=</span> <span class="fu">unname</span>(<span class="fu">coef</span>(res_reg)[<span class="st">&quot;seminar&quot;</span>]),</span>
-<span id="cb364-2"><a href="因果推論-2.html#cb364-2" tabindex="-1"></a>  マッチング <span class="ot">=</span> <span class="fu">unname</span>(<span class="fu">coef</span>(res_match)[<span class="st">&quot;seminar&quot;</span>]), <span class="at">IPW =</span> <span class="fu">unname</span>(<span class="fu">coef</span>(res_ipw)[<span class="st">&quot;seminar&quot;</span>]),</span>
-<span id="cb364-3"><a href="因果推論-2.html#cb364-3" tabindex="-1"></a>  IPW_トリミング <span class="ot">=</span> <span class="fu">unname</span>(<span class="fu">coef</span>(res_ipw2)[<span class="st">&quot;seminar&quot;</span>]))</span>
-<span id="cb364-4"><a href="因果推論-2.html#cb364-4" tabindex="-1"></a><span class="fu">round</span>(est, <span class="dv">1</span>)</span>
-<span id="cb364-5"><a href="因果推論-2.html#cb364-5" tabindex="-1"></a><span class="co">#&gt;       真の効果       単純比較       回帰調整     マッチング            IPW </span></span>
-<span id="cb364-6"><a href="因果推論-2.html#cb364-6" tabindex="-1"></a><span class="co">#&gt;           10.0           34.2           10.5           10.7            7.4 </span></span>
-<span id="cb364-7"><a href="因果推論-2.html#cb364-7" tabindex="-1"></a><span class="co">#&gt; IPW_トリミング </span></span>
-<span id="cb364-8"><a href="因果推論-2.html#cb364-8" tabindex="-1"></a><span class="co">#&gt;           11.0</span></span></code></pre></div>
+<div class="sourceCode" id="cb365"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb365-1"><a href="因果推論-2.html#cb365-1" tabindex="-1"></a>est <span class="ot">&lt;-</span> <span class="fu">c</span>(真の効果 <span class="ot">=</span> <span class="dv">10</span>, 単純比較 <span class="ot">=</span> naive, 回帰調整 <span class="ot">=</span> <span class="fu">unname</span>(<span class="fu">coef</span>(res_reg)[<span class="st">&quot;seminar&quot;</span>]),</span>
+<span id="cb365-2"><a href="因果推論-2.html#cb365-2" tabindex="-1"></a>  マッチング <span class="ot">=</span> <span class="fu">unname</span>(<span class="fu">coef</span>(res_match)[<span class="st">&quot;seminar&quot;</span>]), <span class="at">IPW =</span> <span class="fu">unname</span>(<span class="fu">coef</span>(res_ipw)[<span class="st">&quot;seminar&quot;</span>]),</span>
+<span id="cb365-3"><a href="因果推論-2.html#cb365-3" tabindex="-1"></a>  IPW_トリミング <span class="ot">=</span> <span class="fu">unname</span>(<span class="fu">coef</span>(res_ipw2)[<span class="st">&quot;seminar&quot;</span>]))</span>
+<span id="cb365-4"><a href="因果推論-2.html#cb365-4" tabindex="-1"></a><span class="fu">round</span>(est, <span class="dv">1</span>)</span>
+<span id="cb365-5"><a href="因果推論-2.html#cb365-5" tabindex="-1"></a><span class="co">#&gt;       真の効果       単純比較       回帰調整     マッチング            IPW </span></span>
+<span id="cb365-6"><a href="因果推論-2.html#cb365-6" tabindex="-1"></a><span class="co">#&gt;           10.0           34.2           10.5           10.7            7.4 </span></span>
+<span id="cb365-7"><a href="因果推論-2.html#cb365-7" tabindex="-1"></a><span class="co">#&gt; IPW_トリミング </span></span>
+<span id="cb365-8"><a href="因果推論-2.html#cb365-8" tabindex="-1"></a><span class="co">#&gt;           11.0</span></span></code></pre></div>
 <p>単純比較は真の効果を大きく上回るが, 回帰調整, マッチング, トリミング後の IPW は, いずれも真の値 (+10万円) に近い. トリミングなしの IPW は, 極端な重みの影響で真の値からずれている.
 ただし, これは「必要な交絡因子がすべて観測されている」ように作った仮想データだからである.</p>
 <p>なお, マッチングで推定しているのは ATT (処置群の平均処置効果), IPW で推定しているのは ATE (平均処置効果) であり, 推定の対象は異なる.
@@ -663,70 +663,70 @@ e(X) = P(D = 1 \mid X)
   - payout: 総還元性向 (%) = (配当 + 自社株買い) / 純利益
   - pbr2022: 2022年度末の PBR, size: 企業規模 (標準化)</code></pre>
 <p>同じ300社を8年度にわたって観測したデータで, このような形式のデータをパネルデータ<a href="#fn15" class="footnote-ref" id="fnref15"><sup>15</sup></a>と呼ぶ.</p>
-<div class="sourceCode" id="cb366"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb366-1"><a href="因果推論-2.html#cb366-1" tabindex="-1"></a>pan <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/payout_panel.csv&quot;</span>)</span>
-<span id="cb366-2"><a href="因果推論-2.html#cb366-2" tabindex="-1"></a>pan <span class="sc">%&gt;%</span></span>
-<span id="cb366-3"><a href="因果推論-2.html#cb366-3" tabindex="-1"></a>  <span class="fu">count</span>(treat) <span class="sc">%&gt;%</span></span>
-<span id="cb366-4"><a href="因果推論-2.html#cb366-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">n =</span> n<span class="sc">/</span><span class="fu">n_distinct</span>(pan<span class="sc">$</span>year))  <span class="co"># 各群の企業数</span></span>
-<span id="cb366-5"><a href="因果推論-2.html#cb366-5" tabindex="-1"></a><span class="co">#&gt;   treat   n</span></span>
-<span id="cb366-6"><a href="因果推論-2.html#cb366-6" tabindex="-1"></a><span class="co">#&gt; 1     0 162</span></span>
-<span id="cb366-7"><a href="因果推論-2.html#cb366-7" tabindex="-1"></a><span class="co">#&gt; 2     1 138</span></span>
-<span id="cb366-8"><a href="因果推論-2.html#cb366-8" tabindex="-1"></a></span>
-<span id="cb366-9"><a href="因果推論-2.html#cb366-9" tabindex="-1"></a><span class="co"># 群別・年度別の平均の推移</span></span>
-<span id="cb366-10"><a href="因果推論-2.html#cb366-10" tabindex="-1"></a>trend <span class="ot">&lt;-</span> pan <span class="sc">%&gt;%</span></span>
-<span id="cb366-11"><a href="因果推論-2.html#cb366-11" tabindex="-1"></a>  <span class="fu">group_by</span>(treat, year) <span class="sc">%&gt;%</span></span>
-<span id="cb366-12"><a href="因果推論-2.html#cb366-12" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">payout =</span> <span class="fu">mean</span>(payout), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span>
-<span id="cb366-13"><a href="因果推論-2.html#cb366-13" tabindex="-1"></a><span class="fu">ggplot</span>(trend, <span class="fu">aes</span>(year, payout, <span class="at">color =</span> <span class="fu">factor</span>(treat))) <span class="sc">+</span> <span class="fu">geom_line</span>() <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb366-14"><a href="因果推論-2.html#cb366-14" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">2022.5</span>, <span class="at">linetype =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;年度&quot;</span>, <span class="at">y =</span> <span class="st">&quot;総還元性向 (%)&quot;</span>,</span>
-<span id="cb366-15"><a href="因果推論-2.html#cb366-15" tabindex="-1"></a>  <span class="at">color =</span> <span class="st">&quot;PBR1倍割れ&quot;</span>)</span></code></pre></div>
-<p><img src="_main_files/figure-html/unnamed-chunk-192-1.png" alt="" width="75%" /></p>
+<div class="sourceCode" id="cb367"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb367-1"><a href="因果推論-2.html#cb367-1" tabindex="-1"></a>pan <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/payout_panel.csv&quot;</span>)</span>
+<span id="cb367-2"><a href="因果推論-2.html#cb367-2" tabindex="-1"></a>pan <span class="sc">%&gt;%</span></span>
+<span id="cb367-3"><a href="因果推論-2.html#cb367-3" tabindex="-1"></a>  <span class="fu">count</span>(treat) <span class="sc">%&gt;%</span></span>
+<span id="cb367-4"><a href="因果推論-2.html#cb367-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">n =</span> n<span class="sc">/</span><span class="fu">n_distinct</span>(pan<span class="sc">$</span>year))  <span class="co"># 各群の企業数</span></span>
+<span id="cb367-5"><a href="因果推論-2.html#cb367-5" tabindex="-1"></a><span class="co">#&gt;   treat   n</span></span>
+<span id="cb367-6"><a href="因果推論-2.html#cb367-6" tabindex="-1"></a><span class="co">#&gt; 1     0 162</span></span>
+<span id="cb367-7"><a href="因果推論-2.html#cb367-7" tabindex="-1"></a><span class="co">#&gt; 2     1 138</span></span>
+<span id="cb367-8"><a href="因果推論-2.html#cb367-8" tabindex="-1"></a></span>
+<span id="cb367-9"><a href="因果推論-2.html#cb367-9" tabindex="-1"></a><span class="co"># 群別・年度別の平均の推移</span></span>
+<span id="cb367-10"><a href="因果推論-2.html#cb367-10" tabindex="-1"></a>trend <span class="ot">&lt;-</span> pan <span class="sc">%&gt;%</span></span>
+<span id="cb367-11"><a href="因果推論-2.html#cb367-11" tabindex="-1"></a>  <span class="fu">group_by</span>(treat, year) <span class="sc">%&gt;%</span></span>
+<span id="cb367-12"><a href="因果推論-2.html#cb367-12" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">payout =</span> <span class="fu">mean</span>(payout), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span>
+<span id="cb367-13"><a href="因果推論-2.html#cb367-13" tabindex="-1"></a><span class="fu">ggplot</span>(trend, <span class="fu">aes</span>(year, payout, <span class="at">color =</span> <span class="fu">factor</span>(treat))) <span class="sc">+</span> <span class="fu">geom_line</span>() <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb367-14"><a href="因果推論-2.html#cb367-14" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">2022.5</span>, <span class="at">linetype =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;年度&quot;</span>, <span class="at">y =</span> <span class="st">&quot;総還元性向 (%)&quot;</span>,</span>
+<span id="cb367-15"><a href="因果推論-2.html#cb367-15" tabindex="-1"></a>  <span class="at">color =</span> <span class="st">&quot;PBR1倍割れ&quot;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-193-1.png" alt="" width="75%" /></p>
 <p>要請前 (2022年度まで) は, 2群がほぼ平行に推移している (平行トレンドと整合的). 要請後, PBR 1倍割れ企業の総還元性向が上昇している.</p>
 </div>
 <div id="did-の推定" class="section level3 unnumbered hasAnchor">
 <h3>DiD の推定<a href="因果推論-2.html#did-の推定" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb367"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb367-1"><a href="因果推論-2.html#cb367-1" tabindex="-1"></a><span class="co"># 2x2 の DiD (要請前後 x 処置群・対照群の平均)</span></span>
-<span id="cb367-2"><a href="因果推論-2.html#cb367-2" tabindex="-1"></a>tab <span class="ot">&lt;-</span> pan <span class="sc">%&gt;%</span></span>
-<span id="cb367-3"><a href="因果推論-2.html#cb367-3" tabindex="-1"></a>  <span class="fu">group_by</span>(treat, post) <span class="sc">%&gt;%</span></span>
-<span id="cb367-4"><a href="因果推論-2.html#cb367-4" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">payout =</span> <span class="fu">mean</span>(payout), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span>
-<span id="cb367-5"><a href="因果推論-2.html#cb367-5" tabindex="-1"></a>tab</span>
-<span id="cb367-6"><a href="因果推論-2.html#cb367-6" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 × 3</span></span>
-<span id="cb367-7"><a href="因果推論-2.html#cb367-7" tabindex="-1"></a><span class="co">#&gt;   treat  post payout</span></span>
-<span id="cb367-8"><a href="因果推論-2.html#cb367-8" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;</span></span>
-<span id="cb367-9"><a href="因果推論-2.html#cb367-9" tabindex="-1"></a><span class="co">#&gt; 1     0     0   39.7</span></span>
-<span id="cb367-10"><a href="因果推論-2.html#cb367-10" tabindex="-1"></a><span class="co">#&gt; 2     0     1   45.2</span></span>
-<span id="cb367-11"><a href="因果推論-2.html#cb367-11" tabindex="-1"></a><span class="co">#&gt; 3     1     0   35.9</span></span>
-<span id="cb367-12"><a href="因果推論-2.html#cb367-12" tabindex="-1"></a><span class="co">#&gt; 4     1     1   51.4</span></span>
-<span id="cb367-13"><a href="因果推論-2.html#cb367-13" tabindex="-1"></a><span class="fu">with</span>(tab, (payout[treat <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> post <span class="sc">==</span> <span class="dv">1</span>] <span class="sc">-</span> payout[treat <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> post <span class="sc">==</span> <span class="dv">0</span>]) <span class="sc">-</span> (payout[treat <span class="sc">==</span></span>
-<span id="cb367-14"><a href="因果推論-2.html#cb367-14" tabindex="-1"></a>  <span class="dv">0</span> <span class="sc">&amp;</span> post <span class="sc">==</span> <span class="dv">1</span>] <span class="sc">-</span> payout[treat <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;</span> post <span class="sc">==</span> <span class="dv">0</span>]))</span>
-<span id="cb367-15"><a href="因果推論-2.html#cb367-15" tabindex="-1"></a><span class="co">#&gt; [1] 10.05671</span></span>
-<span id="cb367-16"><a href="因果推論-2.html#cb367-16" tabindex="-1"></a></span>
-<span id="cb367-17"><a href="因果推論-2.html#cb367-17" tabindex="-1"></a><span class="co"># 回帰による DiD: treat:post の係数が DiD 推定量</span></span>
-<span id="cb367-18"><a href="因果推論-2.html#cb367-18" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(payout <span class="sc">~</span> treat <span class="sc">+</span> post <span class="sc">+</span> treat<span class="sc">:</span>post, <span class="at">data =</span> pan))</span>
-<span id="cb367-19"><a href="因果推論-2.html#cb367-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb367-20"><a href="因果推論-2.html#cb367-20" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
-<span id="cb367-21"><a href="因果推論-2.html#cb367-21" tabindex="-1"></a><span class="co">#&gt; lm(formula = payout ~ treat + post + treat:post, data = pan)</span></span>
-<span id="cb367-22"><a href="因果推論-2.html#cb367-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb367-23"><a href="因果推論-2.html#cb367-23" tabindex="-1"></a><span class="co">#&gt; Residuals:</span></span>
-<span id="cb367-24"><a href="因果推論-2.html#cb367-24" tabindex="-1"></a><span class="co">#&gt;     Min      1Q  Median      3Q     Max </span></span>
-<span id="cb367-25"><a href="因果推論-2.html#cb367-25" tabindex="-1"></a><span class="co">#&gt; -38.579  -7.832  -0.119   7.590  35.628 </span></span>
-<span id="cb367-26"><a href="因果推論-2.html#cb367-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb367-27"><a href="因果推論-2.html#cb367-27" tabindex="-1"></a><span class="co">#&gt; Coefficients:</span></span>
-<span id="cb367-28"><a href="因果推論-2.html#cb367-28" tabindex="-1"></a><span class="co">#&gt;             Estimate Std. Error t value Pr(&gt;|t|)    </span></span>
-<span id="cb367-29"><a href="因果推論-2.html#cb367-29" tabindex="-1"></a><span class="co">#&gt; (Intercept)  39.7226     0.4106  96.748  &lt; 2e-16 ***</span></span>
-<span id="cb367-30"><a href="因果推論-2.html#cb367-30" tabindex="-1"></a><span class="co">#&gt; treat        -3.8635     0.6054  -6.382 2.09e-10 ***</span></span>
-<span id="cb367-31"><a href="因果推論-2.html#cb367-31" tabindex="-1"></a><span class="co">#&gt; post          5.4566     0.6705   8.139 6.36e-16 ***</span></span>
-<span id="cb367-32"><a href="因果推論-2.html#cb367-32" tabindex="-1"></a><span class="co">#&gt; treat:post   10.0567     0.9886  10.173  &lt; 2e-16 ***</span></span>
-<span id="cb367-33"><a href="因果推論-2.html#cb367-33" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
-<span id="cb367-34"><a href="因果推論-2.html#cb367-34" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span>
-<span id="cb367-35"><a href="因果推論-2.html#cb367-35" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb367-36"><a href="因果推論-2.html#cb367-36" tabindex="-1"></a><span class="co">#&gt; Residual standard error: 11.69 on 2396 degrees of freedom</span></span>
-<span id="cb367-37"><a href="因果推論-2.html#cb367-37" tabindex="-1"></a><span class="co">#&gt; Multiple R-squared:  0.179,  Adjusted R-squared:  0.178 </span></span>
-<span id="cb367-38"><a href="因果推論-2.html#cb367-38" tabindex="-1"></a><span class="co">#&gt; F-statistic: 174.1 on 3 and 2396 DF,  p-value: &lt; 2.2e-16</span></span></code></pre></div>
+<div class="sourceCode" id="cb368"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb368-1"><a href="因果推論-2.html#cb368-1" tabindex="-1"></a><span class="co"># 2x2 の DiD (要請前後 x 処置群・対照群の平均)</span></span>
+<span id="cb368-2"><a href="因果推論-2.html#cb368-2" tabindex="-1"></a>tab <span class="ot">&lt;-</span> pan <span class="sc">%&gt;%</span></span>
+<span id="cb368-3"><a href="因果推論-2.html#cb368-3" tabindex="-1"></a>  <span class="fu">group_by</span>(treat, post) <span class="sc">%&gt;%</span></span>
+<span id="cb368-4"><a href="因果推論-2.html#cb368-4" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">payout =</span> <span class="fu">mean</span>(payout), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span>
+<span id="cb368-5"><a href="因果推論-2.html#cb368-5" tabindex="-1"></a>tab</span>
+<span id="cb368-6"><a href="因果推論-2.html#cb368-6" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 × 3</span></span>
+<span id="cb368-7"><a href="因果推論-2.html#cb368-7" tabindex="-1"></a><span class="co">#&gt;   treat  post payout</span></span>
+<span id="cb368-8"><a href="因果推論-2.html#cb368-8" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;</span></span>
+<span id="cb368-9"><a href="因果推論-2.html#cb368-9" tabindex="-1"></a><span class="co">#&gt; 1     0     0   39.7</span></span>
+<span id="cb368-10"><a href="因果推論-2.html#cb368-10" tabindex="-1"></a><span class="co">#&gt; 2     0     1   45.2</span></span>
+<span id="cb368-11"><a href="因果推論-2.html#cb368-11" tabindex="-1"></a><span class="co">#&gt; 3     1     0   35.9</span></span>
+<span id="cb368-12"><a href="因果推論-2.html#cb368-12" tabindex="-1"></a><span class="co">#&gt; 4     1     1   51.4</span></span>
+<span id="cb368-13"><a href="因果推論-2.html#cb368-13" tabindex="-1"></a><span class="fu">with</span>(tab, (payout[treat <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> post <span class="sc">==</span> <span class="dv">1</span>] <span class="sc">-</span> payout[treat <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> post <span class="sc">==</span> <span class="dv">0</span>]) <span class="sc">-</span> (payout[treat <span class="sc">==</span></span>
+<span id="cb368-14"><a href="因果推論-2.html#cb368-14" tabindex="-1"></a>  <span class="dv">0</span> <span class="sc">&amp;</span> post <span class="sc">==</span> <span class="dv">1</span>] <span class="sc">-</span> payout[treat <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;</span> post <span class="sc">==</span> <span class="dv">0</span>]))</span>
+<span id="cb368-15"><a href="因果推論-2.html#cb368-15" tabindex="-1"></a><span class="co">#&gt; [1] 10.05671</span></span>
+<span id="cb368-16"><a href="因果推論-2.html#cb368-16" tabindex="-1"></a></span>
+<span id="cb368-17"><a href="因果推論-2.html#cb368-17" tabindex="-1"></a><span class="co"># 回帰による DiD: treat:post の係数が DiD 推定量</span></span>
+<span id="cb368-18"><a href="因果推論-2.html#cb368-18" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(payout <span class="sc">~</span> treat <span class="sc">+</span> post <span class="sc">+</span> treat<span class="sc">:</span>post, <span class="at">data =</span> pan))</span>
+<span id="cb368-19"><a href="因果推論-2.html#cb368-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb368-20"><a href="因果推論-2.html#cb368-20" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
+<span id="cb368-21"><a href="因果推論-2.html#cb368-21" tabindex="-1"></a><span class="co">#&gt; lm(formula = payout ~ treat + post + treat:post, data = pan)</span></span>
+<span id="cb368-22"><a href="因果推論-2.html#cb368-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb368-23"><a href="因果推論-2.html#cb368-23" tabindex="-1"></a><span class="co">#&gt; Residuals:</span></span>
+<span id="cb368-24"><a href="因果推論-2.html#cb368-24" tabindex="-1"></a><span class="co">#&gt;     Min      1Q  Median      3Q     Max </span></span>
+<span id="cb368-25"><a href="因果推論-2.html#cb368-25" tabindex="-1"></a><span class="co">#&gt; -38.579  -7.832  -0.119   7.590  35.628 </span></span>
+<span id="cb368-26"><a href="因果推論-2.html#cb368-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb368-27"><a href="因果推論-2.html#cb368-27" tabindex="-1"></a><span class="co">#&gt; Coefficients:</span></span>
+<span id="cb368-28"><a href="因果推論-2.html#cb368-28" tabindex="-1"></a><span class="co">#&gt;             Estimate Std. Error t value Pr(&gt;|t|)    </span></span>
+<span id="cb368-29"><a href="因果推論-2.html#cb368-29" tabindex="-1"></a><span class="co">#&gt; (Intercept)  39.7226     0.4106  96.748  &lt; 2e-16 ***</span></span>
+<span id="cb368-30"><a href="因果推論-2.html#cb368-30" tabindex="-1"></a><span class="co">#&gt; treat        -3.8635     0.6054  -6.382 2.09e-10 ***</span></span>
+<span id="cb368-31"><a href="因果推論-2.html#cb368-31" tabindex="-1"></a><span class="co">#&gt; post          5.4566     0.6705   8.139 6.36e-16 ***</span></span>
+<span id="cb368-32"><a href="因果推論-2.html#cb368-32" tabindex="-1"></a><span class="co">#&gt; treat:post   10.0567     0.9886  10.173  &lt; 2e-16 ***</span></span>
+<span id="cb368-33"><a href="因果推論-2.html#cb368-33" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb368-34"><a href="因果推論-2.html#cb368-34" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span>
+<span id="cb368-35"><a href="因果推論-2.html#cb368-35" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb368-36"><a href="因果推論-2.html#cb368-36" tabindex="-1"></a><span class="co">#&gt; Residual standard error: 11.69 on 2396 degrees of freedom</span></span>
+<span id="cb368-37"><a href="因果推論-2.html#cb368-37" tabindex="-1"></a><span class="co">#&gt; Multiple R-squared:  0.179,  Adjusted R-squared:  0.178 </span></span>
+<span id="cb368-38"><a href="因果推論-2.html#cb368-38" tabindex="-1"></a><span class="co">#&gt; F-statistic: 174.1 on 3 and 2396 DF,  p-value: &lt; 2.2e-16</span></span></code></pre></div>
 <p>回帰モデル <span class="math inline">\(Y = \beta_0 + \beta_1 \text{treat} + \beta_2 \text{post} + \delta (\text{treat} \times \text{post}) + \varepsilon\)</span> の交互作用項の係数 <span class="math inline">\(\delta\)</span> が, DiD 推定量<a href="#fn16" class="footnote-ref" id="fnref16"><sup>16</sup></a>に一致する.</p>
 <p>さらに, 企業ごとの固定的な違い (企業固定効果) と, 年度ごとの共通の変化 (年度固定効果) をダミー変数で取り除く<strong>二元固定効果モデル</strong><a href="#fn17" class="footnote-ref" id="fnref17"><sup>17</sup></a>でも推定できる.</p>
-<div class="sourceCode" id="cb368"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb368-1"><a href="因果推論-2.html#cb368-1" tabindex="-1"></a>res_twfe <span class="ot">&lt;-</span> <span class="fu">lm</span>(payout <span class="sc">~</span> treat<span class="sc">:</span>post <span class="sc">+</span> <span class="fu">factor</span>(firm_id) <span class="sc">+</span> <span class="fu">factor</span>(year), <span class="at">data =</span> pan)</span>
-<span id="cb368-2"><a href="因果推論-2.html#cb368-2" tabindex="-1"></a><span class="fu">coef</span>(res_twfe)[<span class="st">&quot;treat:post&quot;</span>]</span>
-<span id="cb368-3"><a href="因果推論-2.html#cb368-3" tabindex="-1"></a><span class="co">#&gt; treat:post </span></span>
-<span id="cb368-4"><a href="因果推論-2.html#cb368-4" tabindex="-1"></a><span class="co">#&gt;   10.05671</span></span></code></pre></div>
+<div class="sourceCode" id="cb369"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb369-1"><a href="因果推論-2.html#cb369-1" tabindex="-1"></a>res_twfe <span class="ot">&lt;-</span> <span class="fu">lm</span>(payout <span class="sc">~</span> treat<span class="sc">:</span>post <span class="sc">+</span> <span class="fu">factor</span>(firm_id) <span class="sc">+</span> <span class="fu">factor</span>(year), <span class="at">data =</span> pan)</span>
+<span id="cb369-2"><a href="因果推論-2.html#cb369-2" tabindex="-1"></a><span class="fu">coef</span>(res_twfe)[<span class="st">&quot;treat:post&quot;</span>]</span>
+<span id="cb369-3"><a href="因果推論-2.html#cb369-3" tabindex="-1"></a><span class="co">#&gt; treat:post </span></span>
+<span id="cb369-4"><a href="因果推論-2.html#cb369-4" tabindex="-1"></a><span class="co">#&gt;   10.05671</span></span></code></pre></div>
 <p>注) パネルデータでは, 同じ企業の誤差が相関するので, 企業単位のクラスター頑健標準誤差<a href="#fn18" class="footnote-ref" id="fnref18"><sup>18</sup></a>を使うのが一般的である
 (パッケージ <strong>fixest</strong> の <code>feols(payout ~ treat:post | firm_id + year, cluster = ~firm_id, data = pan)</code> など).</p>
 </div>
@@ -734,31 +734,31 @@ e(X) = P(D = 1 \mid X)
 <h3>イベントスタディ<a href="因果推論-2.html#イベントスタディ" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>処置の効果を年度ごとに推定する. 処置群ダミー × 年度ダミー (基準年度 2022 を除く) を作り, 二元固定効果モデルに入れる.
 要請前の年度の推定値がゼロ付近であれば, 平行トレンドの仮定と整合的である (事前トレンドの確認).</p>
-<div class="sourceCode" id="cb369"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb369-1"><a href="因果推論-2.html#cb369-1" tabindex="-1"></a><span class="cf">for</span> (yy <span class="cf">in</span> <span class="fu">setdiff</span>(<span class="dv">2018</span><span class="sc">:</span><span class="dv">2025</span>, <span class="dv">2022</span>)) pan[[<span class="fu">paste0</span>(<span class="st">&quot;d&quot;</span>, yy)]] <span class="ot">&lt;-</span> pan<span class="sc">$</span>treat <span class="sc">*</span> (pan<span class="sc">$</span>year <span class="sc">==</span></span>
-<span id="cb369-2"><a href="因果推論-2.html#cb369-2" tabindex="-1"></a>  yy)</span>
-<span id="cb369-3"><a href="因果推論-2.html#cb369-3" tabindex="-1"></a>res_es <span class="ot">&lt;-</span> <span class="fu">lm</span>(payout <span class="sc">~</span> d2018 <span class="sc">+</span> d2019 <span class="sc">+</span> d2020 <span class="sc">+</span> d2021 <span class="sc">+</span> d2023 <span class="sc">+</span> d2024 <span class="sc">+</span> d2025 <span class="sc">+</span> <span class="fu">factor</span>(firm_id) <span class="sc">+</span></span>
-<span id="cb369-4"><a href="因果推論-2.html#cb369-4" tabindex="-1"></a>  <span class="fu">factor</span>(year), <span class="at">data =</span> pan)</span>
-<span id="cb369-5"><a href="因果推論-2.html#cb369-5" tabindex="-1"></a>es <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">term =</span> <span class="fu">names</span>(<span class="fu">coef</span>(res_es)), <span class="at">est =</span> <span class="fu">coef</span>(res_es), <span class="at">se =</span> <span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">vcov</span>(res_es)))) <span class="sc">%&gt;%</span></span>
-<span id="cb369-6"><a href="因果推論-2.html#cb369-6" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(term, <span class="st">&quot;^d</span><span class="sc">\\</span><span class="st">d{4}$&quot;</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb369-7"><a href="因果推論-2.html#cb369-7" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">as.numeric</span>(<span class="fu">str_sub</span>(term, <span class="dv">2</span>)))</span>
-<span id="cb369-8"><a href="因果推論-2.html#cb369-8" tabindex="-1"></a>es <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(es, <span class="fu">tibble</span>(<span class="at">term =</span> <span class="st">&quot;base&quot;</span>, <span class="at">est =</span> <span class="dv">0</span>, <span class="at">se =</span> <span class="dv">0</span>, <span class="at">year =</span> <span class="dv">2022</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb369-9"><a href="因果推論-2.html#cb369-9" tabindex="-1"></a>  <span class="fu">arrange</span>(year)</span>
-<span id="cb369-10"><a href="因果推論-2.html#cb369-10" tabindex="-1"></a>es</span>
-<span id="cb369-11"><a href="因果推論-2.html#cb369-11" tabindex="-1"></a><span class="co">#&gt; # A tibble: 8 × 4</span></span>
-<span id="cb369-12"><a href="因果推論-2.html#cb369-12" tabindex="-1"></a><span class="co">#&gt;   term     est    se  year</span></span>
-<span id="cb369-13"><a href="因果推論-2.html#cb369-13" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span id="cb369-14"><a href="因果推論-2.html#cb369-14" tabindex="-1"></a><span class="co">#&gt; 1 d2018 -1.59   1.16  2018</span></span>
-<span id="cb369-15"><a href="因果推論-2.html#cb369-15" tabindex="-1"></a><span class="co">#&gt; 2 d2019  0.954  1.16  2019</span></span>
-<span id="cb369-16"><a href="因果推論-2.html#cb369-16" tabindex="-1"></a><span class="co">#&gt; 3 d2020  0.114  1.16  2020</span></span>
-<span id="cb369-17"><a href="因果推論-2.html#cb369-17" tabindex="-1"></a><span class="co">#&gt; 4 d2021 -0.265  1.16  2021</span></span>
-<span id="cb369-18"><a href="因果推論-2.html#cb369-18" tabindex="-1"></a><span class="co">#&gt; 5 base   0      0     2022</span></span>
-<span id="cb369-19"><a href="因果推論-2.html#cb369-19" tabindex="-1"></a><span class="co">#&gt; 6 d2023  6.25   1.16  2023</span></span>
-<span id="cb369-20"><a href="因果推論-2.html#cb369-20" tabindex="-1"></a><span class="co">#&gt; 7 d2024 10.4    1.16  2024</span></span>
-<span id="cb369-21"><a href="因果推論-2.html#cb369-21" tabindex="-1"></a><span class="co">#&gt; 8 d2025 13.0    1.16  2025</span></span>
-<span id="cb369-22"><a href="因果推論-2.html#cb369-22" tabindex="-1"></a><span class="fu">ggplot</span>(es, <span class="fu">aes</span>(year, est)) <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">2022.5</span>,</span>
-<span id="cb369-23"><a href="因果推論-2.html#cb369-23" tabindex="-1"></a>  <span class="at">linetype =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">geom_pointrange</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> est <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se, <span class="at">ymax =</span> est <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span></span>
-<span id="cb369-24"><a href="因果推論-2.html#cb369-24" tabindex="-1"></a>  se)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;年度&quot;</span>, <span class="at">y =</span> <span class="st">&quot;処置効果の推定値 (%pt)&quot;</span>)</span></code></pre></div>
-<p><img src="_main_files/figure-html/unnamed-chunk-195-1.png" alt="" width="75%" /></p>
+<div class="sourceCode" id="cb370"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb370-1"><a href="因果推論-2.html#cb370-1" tabindex="-1"></a><span class="cf">for</span> (yy <span class="cf">in</span> <span class="fu">setdiff</span>(<span class="dv">2018</span><span class="sc">:</span><span class="dv">2025</span>, <span class="dv">2022</span>)) pan[[<span class="fu">paste0</span>(<span class="st">&quot;d&quot;</span>, yy)]] <span class="ot">&lt;-</span> pan<span class="sc">$</span>treat <span class="sc">*</span> (pan<span class="sc">$</span>year <span class="sc">==</span></span>
+<span id="cb370-2"><a href="因果推論-2.html#cb370-2" tabindex="-1"></a>  yy)</span>
+<span id="cb370-3"><a href="因果推論-2.html#cb370-3" tabindex="-1"></a>res_es <span class="ot">&lt;-</span> <span class="fu">lm</span>(payout <span class="sc">~</span> d2018 <span class="sc">+</span> d2019 <span class="sc">+</span> d2020 <span class="sc">+</span> d2021 <span class="sc">+</span> d2023 <span class="sc">+</span> d2024 <span class="sc">+</span> d2025 <span class="sc">+</span> <span class="fu">factor</span>(firm_id) <span class="sc">+</span></span>
+<span id="cb370-4"><a href="因果推論-2.html#cb370-4" tabindex="-1"></a>  <span class="fu">factor</span>(year), <span class="at">data =</span> pan)</span>
+<span id="cb370-5"><a href="因果推論-2.html#cb370-5" tabindex="-1"></a>es <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">term =</span> <span class="fu">names</span>(<span class="fu">coef</span>(res_es)), <span class="at">est =</span> <span class="fu">coef</span>(res_es), <span class="at">se =</span> <span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">vcov</span>(res_es)))) <span class="sc">%&gt;%</span></span>
+<span id="cb370-6"><a href="因果推論-2.html#cb370-6" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(term, <span class="st">&quot;^d</span><span class="sc">\\</span><span class="st">d{4}$&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb370-7"><a href="因果推論-2.html#cb370-7" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">as.numeric</span>(<span class="fu">str_sub</span>(term, <span class="dv">2</span>)))</span>
+<span id="cb370-8"><a href="因果推論-2.html#cb370-8" tabindex="-1"></a>es <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(es, <span class="fu">tibble</span>(<span class="at">term =</span> <span class="st">&quot;base&quot;</span>, <span class="at">est =</span> <span class="dv">0</span>, <span class="at">se =</span> <span class="dv">0</span>, <span class="at">year =</span> <span class="dv">2022</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb370-9"><a href="因果推論-2.html#cb370-9" tabindex="-1"></a>  <span class="fu">arrange</span>(year)</span>
+<span id="cb370-10"><a href="因果推論-2.html#cb370-10" tabindex="-1"></a>es</span>
+<span id="cb370-11"><a href="因果推論-2.html#cb370-11" tabindex="-1"></a><span class="co">#&gt; # A tibble: 8 × 4</span></span>
+<span id="cb370-12"><a href="因果推論-2.html#cb370-12" tabindex="-1"></a><span class="co">#&gt;   term     est    se  year</span></span>
+<span id="cb370-13"><a href="因果推論-2.html#cb370-13" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb370-14"><a href="因果推論-2.html#cb370-14" tabindex="-1"></a><span class="co">#&gt; 1 d2018 -1.59   1.16  2018</span></span>
+<span id="cb370-15"><a href="因果推論-2.html#cb370-15" tabindex="-1"></a><span class="co">#&gt; 2 d2019  0.954  1.16  2019</span></span>
+<span id="cb370-16"><a href="因果推論-2.html#cb370-16" tabindex="-1"></a><span class="co">#&gt; 3 d2020  0.114  1.16  2020</span></span>
+<span id="cb370-17"><a href="因果推論-2.html#cb370-17" tabindex="-1"></a><span class="co">#&gt; 4 d2021 -0.265  1.16  2021</span></span>
+<span id="cb370-18"><a href="因果推論-2.html#cb370-18" tabindex="-1"></a><span class="co">#&gt; 5 base   0      0     2022</span></span>
+<span id="cb370-19"><a href="因果推論-2.html#cb370-19" tabindex="-1"></a><span class="co">#&gt; 6 d2023  6.25   1.16  2023</span></span>
+<span id="cb370-20"><a href="因果推論-2.html#cb370-20" tabindex="-1"></a><span class="co">#&gt; 7 d2024 10.4    1.16  2024</span></span>
+<span id="cb370-21"><a href="因果推論-2.html#cb370-21" tabindex="-1"></a><span class="co">#&gt; 8 d2025 13.0    1.16  2025</span></span>
+<span id="cb370-22"><a href="因果推論-2.html#cb370-22" tabindex="-1"></a><span class="fu">ggplot</span>(es, <span class="fu">aes</span>(year, est)) <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">2022.5</span>,</span>
+<span id="cb370-23"><a href="因果推論-2.html#cb370-23" tabindex="-1"></a>  <span class="at">linetype =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">geom_pointrange</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> est <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se, <span class="at">ymax =</span> est <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span></span>
+<span id="cb370-24"><a href="因果推論-2.html#cb370-24" tabindex="-1"></a>  se)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;年度&quot;</span>, <span class="at">y =</span> <span class="st">&quot;処置効果の推定値 (%pt)&quot;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-196-1.png" alt="" width="75%" /></p>
 <p>要請前 (2018〜2021年度) の推定値はゼロ付近であり, 要請後は効果が年々大きくなっている.</p>
 <p>DiD を使うときの注意点:</p>
 <ul>
