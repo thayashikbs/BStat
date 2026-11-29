@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>13 因果推論 (1) | ビジネス統計</title>
+  <meta name="description" content="13 因果推論 (1) | ビジネス統計" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="13 因果推論 (1) | ビジネス統計" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="13 因果推論 (1) | ビジネス統計" />
+  
+  
+  
+
+<meta name="author" content="林 高樹" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="クラスター分析.html"/>
+<link rel="next" href="因果推論-2.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> はじめに</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#コースの目的"><i class="fa fa-check"></i><b>1.1</b> コースの目的</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#統計学統計的手法の学習について"><i class="fa fa-check"></i><b>1.2</b> 統計学/統計的手法の学習について</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#学習の目標"><i class="fa fa-check"></i>学習の目標</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#統計学統計的手法の学習方法"><i class="fa fa-check"></i>統計学/統計的手法の学習方法</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#統計学統計的手法の学習ステップ"><i class="fa fa-check"></i>統計学/統計的手法の学習ステップ</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#ビジネス応用における統計学の最近の趨勢"><i class="fa fa-check"></i><b>1.3</b> ビジネス応用における統計学の最近の趨勢</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#本書内の記載の注意点"><i class="fa fa-check"></i><b>1.4</b> 本書内の記載の注意点</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="r言語の基本.html"><a href="r言語の基本.html"><i class="fa fa-check"></i><b>2</b> R言語の基本</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="r言語の基本.html"><a href="r言語の基本.html#rの基本プログラミング"><i class="fa fa-check"></i><b>2.1</b> Rの基本プログラミング</a>
+<ul>
+<li class="chapter" data-level="" data-path="r言語の基本.html"><a href="r言語の基本.html#生成ai利用に関する注意事項"><i class="fa fa-check"></i>生成AI利用に関する注意事項</a></li>
+<li class="chapter" data-level="2.1.1" data-path="r言語の基本.html"><a href="r言語の基本.html#基本操作"><i class="fa fa-check"></i><b>2.1.1</b> 基本操作</a></li>
+<li class="chapter" data-level="2.1.2" data-path="r言語の基本.html"><a href="r言語の基本.html#基本構文"><i class="fa fa-check"></i><b>2.1.2</b> 基本構文</a></li>
+<li class="chapter" data-level="2.1.3" data-path="r言語の基本.html"><a href="r言語の基本.html#自作関数"><i class="fa fa-check"></i><b>2.1.3</b> 自作関数</a></li>
+<li class="chapter" data-level="2.1.4" data-path="r言語の基本.html"><a href="r言語の基本.html#パッケージのインストール-読み込み"><i class="fa fa-check"></i><b>2.1.4</b> パッケージのインストール &amp; 読み込み</a></li>
+<li class="chapter" data-level="2.1.5" data-path="r言語の基本.html"><a href="r言語の基本.html#ヘルプ"><i class="fa fa-check"></i><b>2.1.5</b> ヘルプ</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="r言語の基本.html"><a href="r言語の基本.html#データの型や構造"><i class="fa fa-check"></i><b>2.2</b> データの型や構造</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="r言語の基本.html"><a href="r言語の基本.html#データの値の種類-データ型"><i class="fa fa-check"></i><b>2.2.1</b> データの値の種類 (“データ型”)</a></li>
+<li class="chapter" data-level="2.2.2" data-path="r言語の基本.html"><a href="r言語の基本.html#データの配列の仕方-データ構造"><i class="fa fa-check"></i><b>2.2.2</b> データの配列の仕方 (“データ構造”)</a></li>
+<li class="chapter" data-level="2.2.3" data-path="r言語の基本.html"><a href="r言語の基本.html#ベクトル"><i class="fa fa-check"></i><b>2.2.3</b> ベクトル</a></li>
+<li class="chapter" data-level="2.2.4" data-path="r言語の基本.html"><a href="r言語の基本.html#行列"><i class="fa fa-check"></i><b>2.2.4</b> 行列</a></li>
+<li class="chapter" data-level="2.2.5" data-path="r言語の基本.html"><a href="r言語の基本.html#リスト"><i class="fa fa-check"></i><b>2.2.5</b> リスト</a></li>
+<li class="chapter" data-level="2.2.6" data-path="r言語の基本.html"><a href="r言語の基本.html#データフレーム"><i class="fa fa-check"></i><b>2.2.6</b> データフレーム</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="r言語の基本.html"><a href="r言語の基本.html#データの操作演算"><i class="fa fa-check"></i><b>2.3</b> データの操作・演算</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="r言語の基本.html"><a href="r言語の基本.html#ベクトルの結合-ソート"><i class="fa fa-check"></i><b>2.3.1</b> ベクトルの結合, ソート</a></li>
+<li class="chapter" data-level="2.3.2" data-path="r言語の基本.html"><a href="r言語の基本.html#二項演算"><i class="fa fa-check"></i><b>2.3.2</b> 二項演算</a></li>
+<li class="chapter" data-level="2.3.3" data-path="r言語の基本.html"><a href="r言語の基本.html#論理演算"><i class="fa fa-check"></i><b>2.3.3</b> 論理演算</a></li>
+<li class="chapter" data-level="2.3.4" data-path="r言語の基本.html"><a href="r言語の基本.html#条件式"><i class="fa fa-check"></i><b>2.3.4</b> 条件式</a></li>
+<li class="chapter" data-level="2.3.5" data-path="r言語の基本.html"><a href="r言語の基本.html#行列演算"><i class="fa fa-check"></i><b>2.3.5</b> 行列演算</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="r言語の基本.html"><a href="r言語の基本.html#r関数"><i class="fa fa-check"></i><b>2.4</b> R関数</a>
+<ul>
+<li class="chapter" data-level="2.4.1" data-path="r言語の基本.html"><a href="r言語の基本.html#数学基本関数"><i class="fa fa-check"></i><b>2.4.1</b> 数学基本関数</a></li>
+<li class="chapter" data-level="2.4.2" data-path="r言語の基本.html"><a href="r言語の基本.html#基本統計量の計算"><i class="fa fa-check"></i><b>2.4.2</b> 基本統計量の計算</a></li>
+<li class="chapter" data-level="2.4.3" data-path="r言語の基本.html"><a href="r言語の基本.html#確率分布"><i class="fa fa-check"></i><b>2.4.3</b> 確率分布</a></li>
+<li class="chapter" data-level="2.4.4" data-path="r言語の基本.html"><a href="r言語の基本.html#その他便利な関数"><i class="fa fa-check"></i><b>2.4.4</b> その他便利な関数</a></li>
+</ul></li>
+<li class="chapter" data-level="2.5" data-path="r言語の基本.html"><a href="r言語の基本.html#データの可視化"><i class="fa fa-check"></i><b>2.5</b> データの可視化</a></li>
+<li class="chapter" data-level="2.6" data-path="r言語の基本.html"><a href="r言語の基本.html#ファイル入出力"><i class="fa fa-check"></i><b>2.6</b> ファイル入出力</a>
+<ul>
+<li class="chapter" data-level="2.6.1" data-path="r言語の基本.html"><a href="r言語の基本.html#テキストファイル読み込み"><i class="fa fa-check"></i><b>2.6.1</b> テキストファイル読み込み</a></li>
+<li class="chapter" data-level="2.6.2" data-path="r言語の基本.html"><a href="r言語の基本.html#テキストファイル書き出し"><i class="fa fa-check"></i><b>2.6.2</b> テキストファイル書き出し</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="仮説検定.html"><a href="仮説検定.html"><i class="fa fa-check"></i><b>3</b> 仮説検定</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="仮説検定.html"><a href="仮説検定.html#平均値の差の検定"><i class="fa fa-check"></i><b>3.1</b> 平均値の差の検定</a>
+<ul>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#平均値の差の検定-ペア検定"><i class="fa fa-check"></i>平均値の差の検定 (ペア検定)</a></li>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#平均値の差の検定-対応のない2標本"><i class="fa fa-check"></i>平均値の差の検定 (対応のない2標本)</a></li>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#平均値の差の検定-ノンパラメトリック検定"><i class="fa fa-check"></i>平均値の差の検定 (ノンパラメトリック検定)</a></li>
+</ul></li>
+<li class="chapter" data-level="3.2" data-path="仮説検定.html"><a href="仮説検定.html#カイ二乗検定"><i class="fa fa-check"></i><b>3.2</b> カイ二乗検定</a>
+<ul>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#独立性検定"><i class="fa fa-check"></i>独立性検定</a></li>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#適合度検定"><i class="fa fa-check"></i>適合度検定</a></li>
+<li class="chapter" data-level="" data-path="仮説検定.html"><a href="仮説検定.html#分析例"><i class="fa fa-check"></i>分析例</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="分散分析-anova.html"><a href="分散分析-anova.html"><i class="fa fa-check"></i><b>4</b> 分散分析 (ANOVA)</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="分散分析-anova.html"><a href="分散分析-anova.html#元配置anova"><i class="fa fa-check"></i><b>4.1</b> 1元配置ANOVA</a>
+<ul>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#anovaの計算ロジックの確認"><i class="fa fa-check"></i>ANOVAの計算ロジックの確認*</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="分散分析-anova.html"><a href="分散分析-anova.html#元配置anova-1"><i class="fa fa-check"></i><b>4.2</b> 2元配置ANOVA</a></li>
+<li class="chapter" data-level="4.3" data-path="分散分析-anova.html"><a href="分散分析-anova.html#分析例-1"><i class="fa fa-check"></i><b>4.3</b> 分析例</a>
+<ul>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#データ-口コミサイトの企業評価-仮想データ"><i class="fa fa-check"></i>データ: 口コミサイトの企業評価 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#データ-社内dx研修の理解度テスト-仮想データ-1"><i class="fa fa-check"></i>データ: 社内DX研修の理解度テスト (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#データ-授業経営科学へのフィードバック-実データ-授業アンケート"><i class="fa fa-check"></i>データ: 授業「経営科学」へのフィードバック (実データ: 授業アンケート)</a></li>
+</ul></li>
+<li class="chapter" data-level="4.4" data-path="分散分析-anova.html"><a href="分散分析-anova.html#分散分析と平均値の多重比較"><i class="fa fa-check"></i><b>4.4</b> 分散分析と平均値の多重比較*</a>
+<ul>
+<li class="chapter" data-level="" data-path="分散分析-anova.html"><a href="分散分析-anova.html#rによる事後分析の実行例"><i class="fa fa-check"></i>Rによる事後分析の実行例</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="線形回帰-1.html"><a href="線形回帰-1.html"><i class="fa fa-check"></i><b>5</b> 線形回帰 (1)</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="線形回帰-1.html"><a href="線形回帰-1.html#基本操作-1"><i class="fa fa-check"></i><b>5.1</b> 基本操作</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#データ-賃貸マンションの家賃-仮想データ"><i class="fa fa-check"></i>データ: 賃貸マンションの家賃 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#推定結果の取り出し方"><i class="fa fa-check"></i>推定結果の取り出し方</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#モデル診断"><i class="fa fa-check"></i>モデル診断</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#予測"><i class="fa fa-check"></i>予測</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#標準化回帰係数"><i class="fa fa-check"></i>標準(化)回帰係数</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="線形回帰-1.html"><a href="線形回帰-1.html#結果の見方分散分析表変数選択"><i class="fa fa-check"></i><b>5.2</b> 結果の見方・分散分析表・変数選択</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#データ-小売チェーンの店舗パフォーマンス-仮想データ"><i class="fa fa-check"></i>データ: 小売チェーンの店舗パフォーマンス (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#分析結果の見方"><i class="fa fa-check"></i>分析結果の見方</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#分散分析表の利用"><i class="fa fa-check"></i>分散分析表の利用</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#モデルの比較-変数組を追加するしないの判断"><i class="fa fa-check"></i>モデルの比較: 変数(組)を追加する・しないの判断</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#変数選択"><i class="fa fa-check"></i>変数選択</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#変数の変換によるモデルの改良"><i class="fa fa-check"></i>変数の変換によるモデルの改良</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#aicbicによるモデル比較"><i class="fa fa-check"></i>AIC/BICによるモデル比較</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#ステップワイズ法による変数選択"><i class="fa fa-check"></i>ステップワイズ法による変数選択</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-1.html"><a href="線形回帰-1.html#vif-多重共線性のチェック"><i class="fa fa-check"></i>VIF (多重共線性のチェック)</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="線形回帰-1.html"><a href="線形回帰-1.html#質的変数を含む回帰診断"><i class="fa fa-check"></i><b>5.3</b> 質的変数を含む回帰診断</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="線形回帰-2.html"><a href="線形回帰-2.html"><i class="fa fa-check"></i><b>6</b> 線形回帰 (2)</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="線形回帰-2.html"><a href="線形回帰-2.html#説明変数に質的変数を含む回帰"><i class="fa fa-check"></i><b>6.1</b> 説明変数に質的変数を含む回帰</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#データ-キャリア年数と月収-仮想データ"><i class="fa fa-check"></i>データ: キャリア年数と月収 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#業種を考慮しない回帰"><i class="fa fa-check"></i>業種を考慮しない回帰</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#業種を加えた回帰"><i class="fa fa-check"></i>業種を加えた回帰</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#交互作用項を加えたモデル"><i class="fa fa-check"></i>交互作用項を加えたモデル</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#能力試験を加えたモデル"><i class="fa fa-check"></i>能力試験を加えたモデル</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#モデル比較"><i class="fa fa-check"></i>モデル比較</a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="線形回帰-2.html"><a href="線形回帰-2.html#分散分析と回帰分析の関係"><i class="fa fa-check"></i><b>6.2</b> 分散分析と回帰分析の関係</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#データ-統計学の試験の得点-仮想データ"><i class="fa fa-check"></i>データ: 統計学の試験の得点 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#lmscore-math-vs-lmscore-factormath"><i class="fa fa-check"></i><code>lm(score ~ math)</code> vs <code>lm(score ~ factor(math))</code></a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="線形回帰-2.html"><a href="線形回帰-2.html#多項式回帰"><i class="fa fa-check"></i><b>6.3</b> 多項式回帰</a>
+<ul>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#データ-男性労働者の賃金-実データ-islr-の-wage"><i class="fa fa-check"></i>データ: 男性労働者の賃金 (実データ: ISLR の <code>Wage</code>)</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#関数polyによる多項式回帰"><i class="fa fa-check"></i>関数<code>poly()</code>による多項式回帰</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#直交多項式と通常の多項式"><i class="fa fa-check"></i>直交多項式と通常の多項式</a></li>
+<li class="chapter" data-level="" data-path="線形回帰-2.html"><a href="線形回帰-2.html#何次まで多項式を使うべきか"><i class="fa fa-check"></i>何次まで多項式を使うべきか</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html"><i class="fa fa-check"></i><b>7</b> ロジット/プロビット回帰分析</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#基本操作-2"><i class="fa fa-check"></i><b>7.1</b> 基本操作</a>
+<ul>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#シミュレーションデータによる確認"><i class="fa fa-check"></i>シミュレーションデータによる確認</a></li>
+</ul></li>
+<li class="chapter" data-level="7.2" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#データ分析例"><i class="fa fa-check"></i><b>7.2</b> データ分析例</a>
+<ul>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#データ-企業パフォーマンス-集計データ-仮想データ"><i class="fa fa-check"></i>データ: 企業パフォーマンス (集計データ, 仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#データ-個人ローンのデフォルト-仮想データ"><i class="fa fa-check"></i>データ: 個人ローンのデフォルト (仮想データ)</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#オッズ比と相対リスク"><i class="fa fa-check"></i><b>7.3</b> オッズ比と相対リスク</a></li>
+<li class="chapter" data-level="7.4" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#疑似r2の計算"><i class="fa fa-check"></i><b>7.4</b> 疑似R2の計算</a>
+<ul>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#パッケージdesctools"><i class="fa fa-check"></i>パッケージ<strong>DescTools</strong></a></li>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#パッケージpscl"><i class="fa fa-check"></i>パッケージ<strong>pscl</strong></a></li>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#パッケージperformance"><i class="fa fa-check"></i>パッケージ<strong>performance</strong></a></li>
+<li class="chapter" data-level="" data-path="ロジットプロビット回帰分析.html"><a href="ロジットプロビット回帰分析.html#参考-疑似r2の使い分け"><i class="fa fa-check"></i>(参考) 疑似R2の使い分け</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="判別分析.html"><a href="判別分析.html"><i class="fa fa-check"></i><b>8</b> 判別分析</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="判別分析.html"><a href="判別分析.html#線形判別2次判別"><i class="fa fa-check"></i><b>8.1</b> 線形判別・2次判別</a>
+<ul>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#データ-ビジネススクールの入学許可-実データ-j.-ledolter-の教材より"><i class="fa fa-check"></i>データ: ビジネススクールの入学許可 (実データ: J. Ledolter の教材より)</a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#線形判別-lda"><i class="fa fa-check"></i>線形判別 (LDA)</a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#次判別-qda"><i class="fa fa-check"></i>2次判別 (QDA)</a></li>
+</ul></li>
+<li class="chapter" data-level="8.2" data-path="判別分析.html"><a href="判別分析.html#knn法"><i class="fa fa-check"></i><b>8.2</b> kNN法</a></li>
+<li class="chapter" data-level="8.3" data-path="判別分析.html"><a href="判別分析.html#学習データとテストデータによる評価"><i class="fa fa-check"></i><b>8.3</b> 学習データとテストデータによる評価</a>
+<ul>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#データ-個人ローンのデフォルト-仮想データ-1"><i class="fa fa-check"></i>データ: 個人ローンのデフォルト (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#線形判別"><i class="fa fa-check"></i>線形判別</a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#knn法-1"><i class="fa fa-check"></i>kNN法</a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="判別分析.html"><a href="判別分析.html#判別境界の可視化"><i class="fa fa-check"></i><b>8.4</b> 判別境界の可視化</a>
+<ul>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#パッケージklarの関数partimat"><i class="fa fa-check"></i>パッケージ<strong>klaR</strong>の関数<code>partimat()</code></a></li>
+<li class="chapter" data-level="" data-path="判別分析.html"><a href="判別分析.html#ナイーブベイズ法"><i class="fa fa-check"></i>ナイーブ・ベイズ法</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="決定木分析.html"><a href="決定木分析.html"><i class="fa fa-check"></i><b>9</b> 決定木分析</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="決定木分析.html"><a href="決定木分析.html#導入-回帰木-vs-線形回帰"><i class="fa fa-check"></i><b>9.1</b> 導入: 回帰木 vs 線形回帰</a>
+<ul>
+<li class="chapter" data-level="" data-path="決定木分析.html"><a href="決定木分析.html#データ-自動車の速度と制動距離-実データ-r-の組み込みデータ-cars"><i class="fa fa-check"></i>データ: 自動車の速度と制動距離 (実データ: R の組み込みデータ <code>cars</code>)</a></li>
+<li class="chapter" data-level="" data-path="決定木分析.html"><a href="決定木分析.html#回帰木の基本操作"><i class="fa fa-check"></i>回帰木の基本操作</a></li>
+</ul></li>
+<li class="chapter" data-level="9.2" data-path="決定木分析.html"><a href="決定木分析.html#回帰木"><i class="fa fa-check"></i><b>9.2</b> 回帰木</a>
+<ul>
+<li class="chapter" data-level="" data-path="決定木分析.html"><a href="決定木分析.html#データ-白ワインの品質-実データ-uci-wine-quality"><i class="fa fa-check"></i>データ: 白ワインの品質 (実データ: UCI Wine Quality)</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="決定木分析.html"><a href="決定木分析.html#分類木"><i class="fa fa-check"></i><b>9.3</b> 分類木</a>
+<ul>
+<li class="chapter" data-level="" data-path="決定木分析.html"><a href="決定木分析.html#データ-自動車の評価-実データ-uci-car-evaluation"><i class="fa fa-check"></i>データ: 自動車の評価 (実データ: UCI Car Evaluation)</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="主成分分析.html"><a href="主成分分析.html"><i class="fa fa-check"></i><b>10</b> 主成分分析</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="主成分分析.html"><a href="主成分分析.html#導入"><i class="fa fa-check"></i><b>10.1</b> 導入</a>
+<ul>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#データ-米国50州の凶悪犯罪-実データ-r-の組み込みデータ-usarrests"><i class="fa fa-check"></i>データ: 米国50州の凶悪犯罪 (実データ: R の組み込みデータ <code>USArrests</code>)</a></li>
+</ul></li>
+<li class="chapter" data-level="10.2" data-path="主成分分析.html"><a href="主成分分析.html#基本操作-3"><i class="fa fa-check"></i><b>10.2</b> 基本操作</a>
+<ul>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#データ-従業員評価-仮想データ"><i class="fa fa-check"></i>データ: 従業員評価 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#pca-の実行"><i class="fa fa-check"></i>PCA の実行</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#主成分負荷量"><i class="fa fa-check"></i>主成分負荷量</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#主成分得点"><i class="fa fa-check"></i>主成分得点</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#バイプロット"><i class="fa fa-check"></i>バイプロット</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#計算結果の確認"><i class="fa fa-check"></i>計算結果の確認</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#元の変数の散布図との比較"><i class="fa fa-check"></i>元の変数の散布図との比較</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#関数prcomp"><i class="fa fa-check"></i>関数<code>prcomp()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="10.3" data-path="主成分分析.html"><a href="主成分分析.html#分散共分散行列-vs-相関行列"><i class="fa fa-check"></i><b>10.3</b> 分散共分散行列 vs 相関行列</a>
+<ul>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#データ-従業員評価2-仮想データ"><i class="fa fa-check"></i>データ: 従業員評価2 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#分散共分散行列に対する-pca-標準化しない"><i class="fa fa-check"></i>分散共分散行列に対する PCA (標準化しない)</a></li>
+<li class="chapter" data-level="" data-path="主成分分析.html"><a href="主成分分析.html#相関行列に対する-pca-各項目を標準化"><i class="fa fa-check"></i>相関行列に対する PCA (各項目を標準化)</a></li>
+</ul></li>
+<li class="chapter" data-level="10.4" data-path="主成分分析.html"><a href="主成分分析.html#課題"><i class="fa fa-check"></i><b>10.4</b> 課題</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="探索的因子分析.html"><a href="探索的因子分析.html"><i class="fa fa-check"></i><b>11</b> 探索的因子分析</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="探索的因子分析.html"><a href="探索的因子分析.html#基本操作-4"><i class="fa fa-check"></i><b>11.1</b> 基本操作</a>
+<ul>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#データ-従業員スキル自己評価-仮想データ"><i class="fa fa-check"></i>データ: 従業員スキル自己評価 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#因子分析の実行"><i class="fa fa-check"></i>因子分析の実行</a></li>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#因子軸の回転と因子得点"><i class="fa fa-check"></i>因子軸の回転と因子得点</a></li>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#パッケージpsychの関数fa"><i class="fa fa-check"></i>パッケージ<strong>psych</strong>の関数<code>fa()</code></a></li>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#因子数の決定"><i class="fa fa-check"></i>因子数の決定</a></li>
+</ul></li>
+<li class="chapter" data-level="11.2" data-path="探索的因子分析.html"><a href="探索的因子分析.html#課題-1"><i class="fa fa-check"></i><b>11.2</b> 課題</a>
+<ul>
+<li class="chapter" data-level="" data-path="探索的因子分析.html"><a href="探索的因子分析.html#データ-ブランド調査-仮想データ"><i class="fa fa-check"></i>データ: ブランド調査 (仮想データ)</a></li>
+</ul></li>
+<li class="chapter" data-level="11.3" data-path="探索的因子分析.html"><a href="探索的因子分析.html#参考-相関構造の可視化"><i class="fa fa-check"></i><b>11.3</b> (参考) 相関構造の可視化</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="クラスター分析.html"><a href="クラスター分析.html"><i class="fa fa-check"></i><b>12</b> クラスター分析</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="クラスター分析.html"><a href="クラスター分析.html#基本操作-5"><i class="fa fa-check"></i><b>12.1</b> 基本操作</a>
+<ul>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#データ-従業員評価-仮想データ-1"><i class="fa fa-check"></i>データ: 従業員評価 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#距離行列"><i class="fa fa-check"></i>距離行列</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#階層型クラスタリング"><i class="fa fa-check"></i>階層型クラスタリング</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#結合方法の比較"><i class="fa fa-check"></i>結合方法の比較</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#k-means-法"><i class="fa fa-check"></i>k-means 法</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#変数のクラスタリング"><i class="fa fa-check"></i>変数のクラスタリング</a></li>
+</ul></li>
+<li class="chapter" data-level="12.2" data-path="クラスター分析.html"><a href="クラスター分析.html#課題-2"><i class="fa fa-check"></i><b>12.2</b> 課題</a>
+<ul>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#データ-従業員スキル自己評価-仮想データ-1"><i class="fa fa-check"></i>データ: 従業員スキル自己評価 (仮想データ)</a></li>
+</ul></li>
+<li class="chapter" data-level="12.3" data-path="クラスター分析.html"><a href="クラスター分析.html#疎なデータと距離の選び方"><i class="fa fa-check"></i><b>12.3</b> 疎なデータと距離の選び方</a>
+<ul>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#データ-pos-データ-実データを加工したもの"><i class="fa fa-check"></i>データ: POS データ (実データを加工したもの)</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#購入個数にもとづく距離"><i class="fa fa-check"></i>購入個数にもとづく距離</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#購入の有無-01-にもとづく距離"><i class="fa fa-check"></i>購入の有無 (0/1) にもとづく距離</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#コサイン距離"><i class="fa fa-check"></i>コサイン距離</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#参考-次元縮約-顧客-レシート-のクラスタリング"><i class="fa fa-check"></i>(参考) 次元縮約 → 顧客 (レシート) のクラスタリング</a></li>
+</ul></li>
+<li class="chapter" data-level="12.4" data-path="クラスター分析.html"><a href="クラスター分析.html#参考-hartigan-ルール"><i class="fa fa-check"></i><b>12.4</b> (参考) Hartigan ルール</a></li>
+<li class="chapter" data-level="12.5" data-path="クラスター分析.html"><a href="クラスター分析.html#参考-ワインの化学的特性のクラスタリング"><i class="fa fa-check"></i><b>12.5</b> (参考) ワインの化学的特性のクラスタリング</a>
+<ul>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#データ-白ワインの品質-実データ-uci-wine-quality-1"><i class="fa fa-check"></i>データ: 白ワインの品質 (実データ: UCI Wine Quality)</a></li>
+</ul></li>
+<li class="chapter" data-level="12.6" data-path="クラスター分析.html"><a href="クラスター分析.html#参考-発展的なクラスター分析"><i class="fa fa-check"></i><b>12.6</b> (参考) 発展的なクラスター分析</a>
+<ul>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#関数agnes"><i class="fa fa-check"></i>関数<code>agnes()</code></a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#関数pheatmap"><i class="fa fa-check"></i>関数<code>pheatmap()</code></a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#関数pam-k-medoids-法"><i class="fa fa-check"></i>関数<code>pam()</code> (K-medoids 法)</a></li>
+<li class="chapter" data-level="" data-path="クラスター分析.html"><a href="クラスター分析.html#モデルベーストクラスタリング"><i class="fa fa-check"></i>モデルベースト・クラスタリング</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="13" data-path="因果推論-1.html"><a href="因果推論-1.html"><i class="fa fa-check"></i><b>13</b> 因果推論 (1)</a>
+<ul>
+<li class="chapter" data-level="13.1" data-path="因果推論-1.html"><a href="因果推論-1.html#因果推論の考え方"><i class="fa fa-check"></i><b>13.1</b> 因果推論の考え方</a>
+<ul>
+<li class="chapter" data-level="" data-path="因果推論-1.html"><a href="因果推論-1.html#相関と因果"><i class="fa fa-check"></i>相関と因果</a></li>
+<li class="chapter" data-level="" data-path="因果推論-1.html"><a href="因果推論-1.html#潜在結果の枠組み"><i class="fa fa-check"></i>潜在結果の枠組み</a></li>
+<li class="chapter" data-level="" data-path="因果推論-1.html"><a href="因果推論-1.html#単純比較とセレクションバイアス"><i class="fa fa-check"></i>単純比較とセレクションバイアス</a></li>
+</ul></li>
+<li class="chapter" data-level="13.2" data-path="因果推論-1.html"><a href="因果推論-1.html#ランダム化比較試験-rct"><i class="fa fa-check"></i><b>13.2</b> ランダム化比較試験 (RCT)</a>
+<ul>
+<li class="chapter" data-level="" data-path="因果推論-1.html"><a href="因果推論-1.html#データ-ロボアドバイザー案内メールの効果-仮想データ"><i class="fa fa-check"></i>データ: ロボアドバイザー案内メールの効果 (仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="因果推論-1.html"><a href="因果推論-1.html#rct-の限界"><i class="fa fa-check"></i>RCT の限界</a></li>
+</ul></li>
+<li class="chapter" data-level="13.3" data-path="因果推論-1.html"><a href="因果推論-1.html#観察データと交絡"><i class="fa fa-check"></i><b>13.3</b> 観察データと交絡</a>
+<ul>
+<li class="chapter" data-level="" data-path="因果推論-1.html"><a href="因果推論-1.html#交絡と-dag"><i class="fa fa-check"></i>交絡と DAG</a></li>
+<li class="chapter" data-level="" data-path="因果推論-1.html"><a href="因果推論-1.html#因果効果を推定するための仮定"><i class="fa fa-check"></i>因果効果を推定するための仮定</a></li>
+<li class="chapter" data-level="" data-path="因果推論-1.html"><a href="因果推論-1.html#データ-投資セミナーの効果-観察データ-仮想データ"><i class="fa fa-check"></i>データ: 投資セミナーの効果 (観察データ, 仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="因果推論-1.html"><a href="因果推論-1.html#回帰による調整"><i class="fa fa-check"></i>回帰による調整</a></li>
+</ul></li>
+<li class="chapter" data-level="13.4" data-path="因果推論-1.html"><a href="因果推論-1.html#技術的補足"><i class="fa fa-check"></i><b>13.4</b> 技術的補足</a>
+<ul>
+<li class="chapter" data-level="" data-path="因果推論-1.html"><a href="因果推論-1.html#note-onesided"><i class="fa fa-check"></i>A. 片側検定と両側検定</a></li>
+<li class="chapter" data-level="" data-path="因果推論-1.html"><a href="因果推論-1.html#note-design"><i class="fa fa-check"></i>B. RCT と観察データ: 同じ回帰式, 異なる根拠</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="14" data-path="因果推論-2.html"><a href="因果推論-2.html"><i class="fa fa-check"></i><b>14</b> 因果推論 (2)</a>
+<ul>
+<li class="chapter" data-level="14.1" data-path="因果推論-2.html"><a href="因果推論-2.html#傾向スコア"><i class="fa fa-check"></i><b>14.1</b> 傾向スコア</a>
+<ul>
+<li class="chapter" data-level="" data-path="因果推論-2.html"><a href="因果推論-2.html#データ-投資セミナーの効果-観察データ-仮想データ-1"><i class="fa fa-check"></i>データ: 投資セミナーの効果 (観察データ, 仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="因果推論-2.html"><a href="因果推論-2.html#傾向スコアとは"><i class="fa fa-check"></i>傾向スコアとは</a></li>
+<li class="chapter" data-level="" data-path="因果推論-2.html"><a href="因果推論-2.html#傾向スコアマッチング"><i class="fa fa-check"></i>傾向スコア・マッチング</a></li>
+<li class="chapter" data-level="" data-path="因果推論-2.html"><a href="因果推論-2.html#逆確率重み付け-ipw"><i class="fa fa-check"></i>逆確率重み付け (IPW)</a></li>
+<li class="chapter" data-level="" data-path="因果推論-2.html"><a href="因果推論-2.html#推定値の比較"><i class="fa fa-check"></i>推定値の比較</a></li>
+</ul></li>
+<li class="chapter" data-level="14.2" data-path="因果推論-2.html"><a href="因果推論-2.html#差の差分析-did"><i class="fa fa-check"></i><b>14.2</b> 差の差分析 (DiD)</a>
+<ul>
+<li class="chapter" data-level="" data-path="因果推論-2.html"><a href="因果推論-2.html#考え方"><i class="fa fa-check"></i>考え方</a></li>
+<li class="chapter" data-level="" data-path="因果推論-2.html"><a href="因果推論-2.html#データ-東証の要請と株主還元-パネルデータ-仮想データ"><i class="fa fa-check"></i>データ: 東証の要請と株主還元 (パネルデータ, 仮想データ)</a></li>
+<li class="chapter" data-level="" data-path="因果推論-2.html"><a href="因果推論-2.html#did-の推定"><i class="fa fa-check"></i>DiD の推定</a></li>
+<li class="chapter" data-level="" data-path="因果推論-2.html"><a href="因果推論-2.html#イベントスタディ"><i class="fa fa-check"></i>イベントスタディ</a></li>
+</ul></li>
+<li class="chapter" data-level="14.3" data-path="因果推論-2.html"><a href="因果推論-2.html#技術的補足-1"><i class="fa fa-check"></i><b>14.3</b> 技術的補足</a>
+<ul>
+<li class="chapter" data-level="" data-path="因果推論-2.html"><a href="因果推論-2.html#note-ipw"><i class="fa fa-check"></i>A. IPW の重みの理論的根拠</a></li>
+</ul></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">ビジネス統計</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="因果推論-1" class="section level1 hasAnchor" number="13">
+<h1><span class="header-section-number">13</span> 因果推論 (1)<a href="因果推論-1.html#因果推論-1" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<!-- 2026.11.21 Claude: BS2026 第9回用に新規作成 (案). FDS2026 の 160-causal.Rmd (draft, 2026-10-18) を土台に, BS の R演習スクリプト R_causal_dist.R (FDS 版と同一) とスライド「因果推論 (1)」「因果推論 (2)」に対応させた. FDS からの主な変更: 章独自の setup チャンクを削除 (index.Rmd の設定を使う. DAG 描画用の補助関数のチャンクは残す), 予測と因果の説明を BS の既習内容 (回帰分析・判別分析・決定木) に合わせた (XAI への言及を削除), A/B テストの箇所で仮説検定の章に言及, データの小見出しを 2026-11-14 の方針の書式に -->
+<!-- 2026.11.29 Claude: 分量が多いため, スライドに合わせて2章に分割 (林の提案). 本章 = 考え方と基本 (旧 13.1〜13.3), 傾向スコアと DiD は 142-causal-2.Rmd へ. 旧「章末注」(A〜C) は番号付きの節「技術的補足」とし, A・B を本章, C を次章 (A に改称) へ. 参考文献・脚注も各章に振り分けた -->
+<!-- 2026.11.28 Claude: 章末注 B に「検定で有意になったとき, 結論をどう述べるか」を追加 (林の質問への回答: 結論を弱めず前提を添える) -->
+<!-- 2026.11.28 Claude: 数式がページ幅で切れる箇所 (単純比較の分解, 章末注 C の不偏性の導出, DiD の定義) を複数行に分けた (林の指摘) -->
+<!-- 2026.11.28 Claude: 第9回 (11/27) の実施状況 (講義は (1) が中心, R 演習は未実施) を受けて冒頭に自習の案内を追加し, 確定版として build_ready へ -->
+<!-- 2026.11.27 Claude: 林の確認質問 (学生が引っかかりそうな点) への回答を反映: 両側検定と片側検定, Welch の t 検定と lm() の関係, 外的妥当性・ノンコンプライアンスの言い換え, 「調整する」の意味, RCT と観察データで同じ回帰式を使うときの解釈の違い, IPW の重みの理論的根拠, マッチング (ATT) と IPW (ATE) の推定対象の違い. 本文は短い加筆にとどめ, 詳しい説明は脚注と章末注 A〜C に置いた -->
+<p>本章と次章「因果推論 (2)」の内容は, 授業の R 演習スクリプト <code>R_causal_dist.R</code> に対応する. 本章はスライド「因果推論 (1)」, 次章はスライド「因果推論 (2)」の内容である.
+2026年度の授業 (第9回) では, 時間の都合で, 講義はスライド「因果推論 (1)」の内容 (本章) が中心となり, R 演習は行えなかった. 本章と次章を参照しながら, 配布した <code>R_causal_dist.R</code> を各自で実行してほしい. スライド「因果推論 (2)」の傾向スコアと差の差分析 (DiD), イベントスタディは, 次章で R の実行例とともに説明している. さらに学びたい人は, 下に挙げた参考文献を読むと良い.
+使用するデータは, いずれも授業用に作成した<strong>仮想データ</strong>である. 「真の効果」が分かるように作ってあるので, 各推定方法がどれだけ真の値に近づくかを確かめることができる.</p>
+<div class="sourceCode" id="cb348"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb348-1"><a href="因果推論-1.html#cb348-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div>
+<p>参考文献:</p>
+<ul>
+<li>中室牧子・津川友介 (2017)『「原因と結果」の経済学』ダイヤモンド社</li>
+<li>安井翔太 (2020)『効果検証入門』技術評論社</li>
+<li>星野崇宏 (2009)『調査観察データの統計科学』岩波書店</li>
+<li>N. Huntington-Klein (2022) <em>The Effect: An Introduction to Research Design and Causality</em>, CRC Press (<a href="https://theeffectbook.net/" class="uri">https://theeffectbook.net/</a>)</li>
+<li>J. D. Angrist and J.-S. Pischke (2009) <em>Mostly Harmless Econometrics</em>, Princeton University Press</li>
+</ul>
+<div id="因果推論の考え方" class="section level2 hasAnchor" number="13.1">
+<h2><span class="header-section-number">13.1</span> 因果推論の考え方<a href="因果推論-1.html#因果推論の考え方" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="相関と因果" class="section level3 unnumbered hasAnchor">
+<h3>相関と因果<a href="因果推論-1.html#相関と因果" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>ある証券会社のデータで, 投資セミナーの参加者は, 非参加者より翌年の投資額が平均で30万円以上多かったとする.
+このことから「セミナーには投資額を30万円以上増やす効果がある」と言えるだろうか.</p>
+<p>参加者は, もともと年収や金融リテラシーが高い人が多いかもしれない.
+そうであれば, セミナーに参加しなくても, もともと投資額が多かった可能性がある.
+「Aが多いとBも多い」(相関) と, 「Aを増やすとBが増える」(因果) は別のことである.
+施策の効果を知り, 意思決定に使いたいときに必要なのは, 因果の方である.</p>
+<p>これまでの章で扱ってきた回帰分析, ロジット回帰, 判別分析, 決定木などは, <span class="math inline">\(X\)</span> から <span class="math inline">\(Y\)</span> をできるだけ正確に当てる<strong>予測</strong>の目的にも使われる.
+予測では, <span class="math inline">\(X\)</span> と <span class="math inline">\(Y\)</span> の関係が因果である必要はない.
+一方, 因果推論では, 「もし処置 <span class="math inline">\(D\)</span> を変えたら, <span class="math inline">\(Y\)</span> はどう変わるか」という<strong>介入の効果</strong>を知りたい.
+予測が当たるモデルでも, 介入の効果を正しく表すとは限らない.
+また, 回帰分析の係数も, そのままでは「他の変数を一定としたときの関連の強さ」であり, 因果効果を表すとは限らない.</p>
+</div>
+<div id="潜在結果の枠組み" class="section level3 unnumbered hasAnchor">
+<h3>潜在結果の枠組み<a href="因果推論-1.html#潜在結果の枠組み" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li>処置 (treatment) <span class="math inline">\(D_i\)</span>: 個人 <span class="math inline">\(i\)</span> が処置を受けたら1, 受けなかったら0 (例: セミナー参加)</li>
+<li>潜在結果 (potential outcomes): 各個人について, 2つの結果を考える
+<ul>
+<li><span class="math inline">\(Y_i(1)\)</span>: 処置を受けた場合の結果</li>
+<li><span class="math inline">\(Y_i(0)\)</span>: 処置を受けなかった場合の結果</li>
+</ul></li>
+<li>個人 <span class="math inline">\(i\)</span> の因果効果: <span class="math inline">\(\tau_i = Y_i(1) - Y_i(0)\)</span></li>
+<li>観測される結果: <span class="math inline">\(Y_i = D_i Y_i(1) + (1 - D_i) Y_i(0)\)</span></li>
+</ul>
+<p>各個人について観測できるのは, <span class="math inline">\(Y_i(1)\)</span> と <span class="math inline">\(Y_i(0)\)</span> のどちらか一方だけである (もう一方は「反実仮想」).
+したがって, 個人の因果効果 <span class="math inline">\(\tau_i\)</span> は直接は計算できない (<strong>因果推論の根本問題</strong>).
+そこで, 集団の平均を考える.</p>
+<ul>
+<li>平均処置効果 (ATE): <span class="math inline">\(E[Y(1) - Y(0)]\)</span>. 全員に処置したら, 平均でどれだけ変わるか<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a></li>
+<li>処置群の平均処置効果 (ATT): <span class="math inline">\(E[Y(1) - Y(0) \mid D = 1]\)</span>. 実際に処置を受けた人たちにとっての効果</li>
+</ul>
+</div>
+<div id="単純比較とセレクションバイアス" class="section level3 unnumbered hasAnchor">
+<h3>単純比較とセレクションバイアス<a href="因果推論-1.html#単純比較とセレクションバイアス" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>処置群と対照群<a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a>の平均の差 (単純比較) は, 次のように分解できる.
+<span class="math display">\[
+\begin{aligned}
+&amp; E[Y \mid D=1] - E[Y \mid D=0] \\
+&amp;\quad = E[Y(1) \mid D=1] - E[Y(0) \mid D=0] \\
+&amp;\quad = \underbrace{E[Y(1) \mid D=1] - E[Y(0) \mid D=1]}_{\text{ATT}} \\
+&amp;\qquad + \underbrace{E[Y(0) \mid D=1] - E[Y(0) \mid D=0]}_{\text{セレクションバイアス}}
+\end{aligned}
+\]</span></p>
+<p>セレクションバイアスは, 「処置を受けなかったとしても, 処置群と対照群の結果がもともと違う」部分である.
+セミナーの例では, 参加者は参加しなくても投資額が多い (年収やリテラシーが高い) ので, 単純比較は効果を過大評価する.</p>
+</div>
+</div>
+<div id="ランダム化比較試験-rct" class="section level2 hasAnchor" number="13.2">
+<h2><span class="header-section-number">13.2</span> ランダム化比較試験 (RCT)<a href="因果推論-1.html#ランダム化比較試験-rct" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>処置を<strong>無作為 (ランダム) に</strong>割り当てると, 処置の有無は, 個人の属性 (観測できない性格なども含む) と無関係になる.
+その結果, 処置群と対照群は平均的に「同じような人たち」になり, 潜在結果と処置が独立になる<a href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a> (<span class="math inline">\(\{Y(1), Y(0)\} \perp D\)</span>).
+このとき, <span class="math inline">\(E[Y(0) \mid D=1] = E[Y(0) \mid D=0]\)</span> となってセレクションバイアスが消え, 単純比較 (平均の差) で ATE を推定できる.
+Web 上の施策では, A/B テストとも呼ばれる (仮説検定の章で扱った A/B テストのデータも, 無作為に割り付けた実験であれば, 平均の差を施策の効果と解釈できる).</p>
+<p><img src="_main_files/figure-html/unnamed-chunk-175-1.png" alt="" width="75%" /></p>
+<div id="データ-ロボアドバイザー案内メールの効果-仮想データ" class="section level3 unnumbered hasAnchor">
+<h3>データ: ロボアドバイザー案内メールの効果 (仮想データ)<a href="因果推論-1.html#データ-ロボアドバイザー案内メールの効果-仮想データ" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>ある証券会社が, 顧客4,000人のうち無作為に選んだ半数に「ロボアドバイザーの案内メール」を送付した.</p>
+<pre><code>- robo_rct.csv, 4,000人
+  - treat: 案内メールの送付 (1: 送付, 0: 送付せず) ← 無作為に割り当て
+  - start: 3か月以内に積立投資を開始したか (1/0)
+  - monthly: 月額積立額 (万円)
+  - age: 年齢, income: 年収 (万円), fin_lit: 金融リテラシー (0〜10点)</code></pre>
+<div class="sourceCode" id="cb350"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb350-1"><a href="因果推論-1.html#cb350-1" tabindex="-1"></a>rct <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/robo_rct.csv&quot;</span>)</span>
+<span id="cb350-2"><a href="因果推論-1.html#cb350-2" tabindex="-1"></a><span class="fu">head</span>(rct)</span>
+<span id="cb350-3"><a href="因果推論-1.html#cb350-3" tabindex="-1"></a><span class="co">#&gt;   id treat start monthly age income fin_lit</span></span>
+<span id="cb350-4"><a href="因果推論-1.html#cb350-4" tabindex="-1"></a><span class="co">#&gt; 1  1     0     1       2  49    400       7</span></span>
+<span id="cb350-5"><a href="因果推論-1.html#cb350-5" tabindex="-1"></a><span class="co">#&gt; 2  2     0     0       0  47    749       4</span></span>
+<span id="cb350-6"><a href="因果推論-1.html#cb350-6" tabindex="-1"></a><span class="co">#&gt; 3  3     0     0       0  54    413       6</span></span>
+<span id="cb350-7"><a href="因果推論-1.html#cb350-7" tabindex="-1"></a><span class="co">#&gt; 4  4     1     0       0  45    589       5</span></span>
+<span id="cb350-8"><a href="因果推論-1.html#cb350-8" tabindex="-1"></a><span class="co">#&gt; 5  5     1     0       0  52    344       6</span></span>
+<span id="cb350-9"><a href="因果推論-1.html#cb350-9" tabindex="-1"></a><span class="co">#&gt; 6  6     1     0       0  65   1507       7</span></span>
+<span id="cb350-10"><a href="因果推論-1.html#cb350-10" tabindex="-1"></a></span>
+<span id="cb350-11"><a href="因果推論-1.html#cb350-11" tabindex="-1"></a><span class="co"># 無作為化の確認: 2群で事前の属性 (共変量) がそろっているか</span></span>
+<span id="cb350-12"><a href="因果推論-1.html#cb350-12" tabindex="-1"></a>rct <span class="sc">%&gt;%</span></span>
+<span id="cb350-13"><a href="因果推論-1.html#cb350-13" tabindex="-1"></a>  <span class="fu">group_by</span>(treat) <span class="sc">%&gt;%</span></span>
+<span id="cb350-14"><a href="因果推論-1.html#cb350-14" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">age =</span> <span class="fu">mean</span>(age), <span class="at">income =</span> <span class="fu">mean</span>(income), <span class="at">fin_lit =</span> <span class="fu">mean</span>(fin_lit))</span>
+<span id="cb350-15"><a href="因果推論-1.html#cb350-15" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 5</span></span>
+<span id="cb350-16"><a href="因果推論-1.html#cb350-16" tabindex="-1"></a><span class="co">#&gt;   treat     n   age income fin_lit</span></span>
+<span id="cb350-17"><a href="因果推論-1.html#cb350-17" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;int&gt; &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span id="cb350-18"><a href="因果推論-1.html#cb350-18" tabindex="-1"></a><span class="co">#&gt; 1     0  1988  45.0   556.    4.95</span></span>
+<span id="cb350-19"><a href="因果推論-1.html#cb350-19" tabindex="-1"></a><span class="co">#&gt; 2     1  2012  44.9   558.    5.01</span></span></code></pre></div>
+<p>2群で年齢・年収・金融リテラシーの平均はほぼ同じであり, 無作為化がうまくいっていることが確認できる.</p>
+<div class="sourceCode" id="cb351"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb351-1"><a href="因果推論-1.html#cb351-1" tabindex="-1"></a><span class="co"># 処置効果の推定 = 2群の平均の差</span></span>
+<span id="cb351-2"><a href="因果推論-1.html#cb351-2" tabindex="-1"></a>rct <span class="sc">%&gt;%</span></span>
+<span id="cb351-3"><a href="因果推論-1.html#cb351-3" tabindex="-1"></a>  <span class="fu">group_by</span>(treat) <span class="sc">%&gt;%</span></span>
+<span id="cb351-4"><a href="因果推論-1.html#cb351-4" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">start_rate =</span> <span class="fu">mean</span>(start))</span>
+<span id="cb351-5"><a href="因果推論-1.html#cb351-5" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 2</span></span>
+<span id="cb351-6"><a href="因果推論-1.html#cb351-6" tabindex="-1"></a><span class="co">#&gt;   treat start_rate</span></span>
+<span id="cb351-7"><a href="因果推論-1.html#cb351-7" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt;      &lt;dbl&gt;</span></span>
+<span id="cb351-8"><a href="因果推論-1.html#cb351-8" tabindex="-1"></a><span class="co">#&gt; 1     0     0.0699</span></span>
+<span id="cb351-9"><a href="因果推論-1.html#cb351-9" tabindex="-1"></a><span class="co">#&gt; 2     1     0.112</span></span>
+<span id="cb351-10"><a href="因果推論-1.html#cb351-10" tabindex="-1"></a><span class="fu">t.test</span>(start <span class="sc">~</span> treat, <span class="at">data =</span> rct)  <span class="co"># 差の検定</span></span>
+<span id="cb351-11"><a href="因果推論-1.html#cb351-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb351-12"><a href="因果推論-1.html#cb351-12" tabindex="-1"></a><span class="co">#&gt;  Welch Two Sample t-test</span></span>
+<span id="cb351-13"><a href="因果推論-1.html#cb351-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb351-14"><a href="因果推論-1.html#cb351-14" tabindex="-1"></a><span class="co">#&gt; data:  start by treat</span></span>
+<span id="cb351-15"><a href="因果推論-1.html#cb351-15" tabindex="-1"></a><span class="co">#&gt; t = -4.6248, df = 3848.8, p-value = 3.873e-06</span></span>
+<span id="cb351-16"><a href="因果推論-1.html#cb351-16" tabindex="-1"></a><span class="co">#&gt; alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0</span></span>
+<span id="cb351-17"><a href="因果推論-1.html#cb351-17" tabindex="-1"></a><span class="co">#&gt; 95 percent confidence interval:</span></span>
+<span id="cb351-18"><a href="因果推論-1.html#cb351-18" tabindex="-1"></a><span class="co">#&gt;  -0.05967610 -0.02414291</span></span>
+<span id="cb351-19"><a href="因果推論-1.html#cb351-19" tabindex="-1"></a><span class="co">#&gt; sample estimates:</span></span>
+<span id="cb351-20"><a href="因果推論-1.html#cb351-20" tabindex="-1"></a><span class="co">#&gt; mean in group 0 mean in group 1 </span></span>
+<span id="cb351-21"><a href="因果推論-1.html#cb351-21" tabindex="-1"></a><span class="co">#&gt;      0.06991952      0.11182903</span></span>
+<span id="cb351-22"><a href="因果推論-1.html#cb351-22" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(start <span class="sc">~</span> treat, <span class="at">data =</span> rct))  <span class="co"># 回帰でも同じ (treat の係数 = 平均の差)</span></span>
+<span id="cb351-23"><a href="因果推論-1.html#cb351-23" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb351-24"><a href="因果推論-1.html#cb351-24" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
+<span id="cb351-25"><a href="因果推論-1.html#cb351-25" tabindex="-1"></a><span class="co">#&gt; lm(formula = start ~ treat, data = rct)</span></span>
+<span id="cb351-26"><a href="因果推論-1.html#cb351-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb351-27"><a href="因果推論-1.html#cb351-27" tabindex="-1"></a><span class="co">#&gt; Residuals:</span></span>
+<span id="cb351-28"><a href="因果推論-1.html#cb351-28" tabindex="-1"></a><span class="co">#&gt;      Min       1Q   Median       3Q      Max </span></span>
+<span id="cb351-29"><a href="因果推論-1.html#cb351-29" tabindex="-1"></a><span class="co">#&gt; -0.11183 -0.11183 -0.06992 -0.06992  0.93008 </span></span>
+<span id="cb351-30"><a href="因果推論-1.html#cb351-30" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb351-31"><a href="因果推論-1.html#cb351-31" tabindex="-1"></a><span class="co">#&gt; Coefficients:</span></span>
+<span id="cb351-32"><a href="因果推論-1.html#cb351-32" tabindex="-1"></a><span class="co">#&gt;             Estimate Std. Error t value Pr(&gt;|t|)    </span></span>
+<span id="cb351-33"><a href="因果推論-1.html#cb351-33" tabindex="-1"></a><span class="co">#&gt; (Intercept) 0.069920   0.006435  10.866  &lt; 2e-16 ***</span></span>
+<span id="cb351-34"><a href="因果推論-1.html#cb351-34" tabindex="-1"></a><span class="co">#&gt; treat       0.041910   0.009073   4.619 3.98e-06 ***</span></span>
+<span id="cb351-35"><a href="因果推論-1.html#cb351-35" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb351-36"><a href="因果推論-1.html#cb351-36" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span>
+<span id="cb351-37"><a href="因果推論-1.html#cb351-37" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb351-38"><a href="因果推論-1.html#cb351-38" tabindex="-1"></a><span class="co">#&gt; Residual standard error: 0.2869 on 3998 degrees of freedom</span></span>
+<span id="cb351-39"><a href="因果推論-1.html#cb351-39" tabindex="-1"></a><span class="co">#&gt; Multiple R-squared:  0.005308,   Adjusted R-squared:  0.005059 </span></span>
+<span id="cb351-40"><a href="因果推論-1.html#cb351-40" tabindex="-1"></a><span class="co">#&gt; F-statistic: 21.34 on 1 and 3998 DF,  p-value: 3.977e-06</span></span></code></pre></div>
+<p>案内メールにより, 積立開始率は約4.2%ポイント上がった.
+<code>lm(start ~ treat)</code> の <code>treat</code> の係数は, 2群の平均の差に一致する<a href="#fn4" class="footnote-ref" id="fnref4"><sup>4</sup></a>.</p>
+<p><code>t.test()</code> も <code>summary(lm())</code> も, 帰無仮説「差 = 0」に対して, 対立仮説「差 <span class="math inline">\(\neq\)</span> 0」の<strong>両側検定</strong>を行っている.
+施策の効果は逆方向にも出うる (例: 案内メールで配信停止や解約が増える) ので, 因果推論では両側検定と両側の信頼区間を用いるのが標準的である.
+片側検定 (対立仮説「効果 &gt; 0」) を使う場合の考え方と注意点は, 本章末の<a href="因果推論-1.html#note-onesided">技術的補足 A</a>を参照.</p>
+<p>共変量<a href="#fn5" class="footnote-ref" id="fnref5"><sup>5</sup></a>を説明変数に加えても, 推定値はほとんど変わらず, 標準誤差<a href="#fn6" class="footnote-ref" id="fnref6"><sup>6</sup></a>が少し小さくなる (推定の精度が上がる).
+RCT では, 共変量の調整 (ここでは, 共変量を回帰の説明変数に加えること) は「バイアスの除去」ではなく「精度の向上」のために行う.</p>
+<div class="sourceCode" id="cb352"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb352-1"><a href="因果推論-1.html#cb352-1" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(start <span class="sc">~</span> treat <span class="sc">+</span> age <span class="sc">+</span> income <span class="sc">+</span> fin_lit, <span class="at">data =</span> rct))</span>
+<span id="cb352-2"><a href="因果推論-1.html#cb352-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb352-3"><a href="因果推論-1.html#cb352-3" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
+<span id="cb352-4"><a href="因果推論-1.html#cb352-4" tabindex="-1"></a><span class="co">#&gt; lm(formula = start ~ treat + age + income + fin_lit, data = rct)</span></span>
+<span id="cb352-5"><a href="因果推論-1.html#cb352-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb352-6"><a href="因果推論-1.html#cb352-6" tabindex="-1"></a><span class="co">#&gt; Residuals:</span></span>
+<span id="cb352-7"><a href="因果推論-1.html#cb352-7" tabindex="-1"></a><span class="co">#&gt;      Min       1Q   Median       3Q      Max </span></span>
+<span id="cb352-8"><a href="因果推論-1.html#cb352-8" tabindex="-1"></a><span class="co">#&gt; -0.29164 -0.11567 -0.07886 -0.04134  1.02312 </span></span>
+<span id="cb352-9"><a href="因果推論-1.html#cb352-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb352-10"><a href="因果推論-1.html#cb352-10" tabindex="-1"></a><span class="co">#&gt; Coefficients:</span></span>
+<span id="cb352-11"><a href="因果推論-1.html#cb352-11" tabindex="-1"></a><span class="co">#&gt;               Estimate Std. Error t value Pr(&gt;|t|)    </span></span>
+<span id="cb352-12"><a href="因果推論-1.html#cb352-12" tabindex="-1"></a><span class="co">#&gt; (Intercept) -4.916e-02  2.245e-02  -2.190   0.0286 *  </span></span>
+<span id="cb352-13"><a href="因果推論-1.html#cb352-13" tabindex="-1"></a><span class="co">#&gt; treat        4.062e-02  8.954e-03   4.537 5.88e-06 ***</span></span>
+<span id="cb352-14"><a href="因果推論-1.html#cb352-14" tabindex="-1"></a><span class="co">#&gt; age         -6.443e-04  3.572e-04  -1.804   0.0713 .  </span></span>
+<span id="cb352-15"><a href="因果推論-1.html#cb352-15" tabindex="-1"></a><span class="co">#&gt; income       1.247e-04  1.653e-05   7.541 5.74e-14 ***</span></span>
+<span id="cb352-16"><a href="因果推論-1.html#cb352-16" tabindex="-1"></a><span class="co">#&gt; fin_lit      1.591e-02  2.236e-03   7.116 1.31e-12 ***</span></span>
+<span id="cb352-17"><a href="因果推論-1.html#cb352-17" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb352-18"><a href="因果推論-1.html#cb352-18" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span>
+<span id="cb352-19"><a href="因果推論-1.html#cb352-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb352-20"><a href="因果推論-1.html#cb352-20" tabindex="-1"></a><span class="co">#&gt; Residual standard error: 0.2831 on 3995 degrees of freedom</span></span>
+<span id="cb352-21"><a href="因果推論-1.html#cb352-21" tabindex="-1"></a><span class="co">#&gt; Multiple R-squared:  0.0323, Adjusted R-squared:  0.03133 </span></span>
+<span id="cb352-22"><a href="因果推論-1.html#cb352-22" tabindex="-1"></a><span class="co">#&gt; F-statistic: 33.34 on 4 and 3995 DF,  p-value: &lt; 2.2e-16</span></span></code></pre></div>
+</div>
+<div id="rct-の限界" class="section level3 unnumbered hasAnchor">
+<h3>RCT の限界<a href="因果推論-1.html#rct-の限界" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li>費用・時間がかかる. 倫理的・法的に実施できない場合もある (一部の顧客だけに不利な条件を課す, 規制を一部の企業だけに適用する, など)</li>
+<li>結果を, 実験の対象・時期以外にも一般化できるか (<strong>外的妥当性</strong>, external validity)<a href="#fn7" class="footnote-ref" id="fnref7"><sup>7</sup></a>. 例えば, 20〜40代のネット取引の顧客で効果があったメールが, 60代の対面取引の顧客にも効くとは限らない</li>
+<li>割り当てどおりに処置を受けない人がいる (<strong>ノンコンプライアンス</strong>, noncompliance)<a href="#fn8" class="footnote-ref" id="fnref8"><sup>8</sup></a>. 例えば, 送付したメールを開かない人や, 対照群なのに別の経路で案内を見る人がいると, 「メールを送ったこと」の効果と「案内を実際に読んだこと」の効果は異なる</li>
+</ul>
+<p>そのため, 多くの場合に手元にあるのは, 処置が自己選択<a href="#fn9" class="footnote-ref" id="fnref9"><sup>9</sup></a>や制度で決まった<strong>観察データ</strong>である.</p>
+</div>
+</div>
+<div id="観察データと交絡" class="section level2 hasAnchor" number="13.3">
+<h2><span class="header-section-number">13.3</span> 観察データと交絡<a href="因果推論-1.html#観察データと交絡" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="交絡と-dag" class="section level3 unnumbered hasAnchor">
+<h3>交絡と DAG<a href="因果推論-1.html#交絡と-dag" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><strong>交絡因子</strong> (confounder) は, 処置 <span class="math inline">\(D\)</span> と結果 <span class="math inline">\(Y\)</span> の両方に影響する変数である.
+交絡があると, <span class="math inline">\(D\)</span> と <span class="math inline">\(Y\)</span> の相関には「<span class="math inline">\(D \to Y\)</span> の効果」と「<span class="math inline">\(X\)</span> を通じた見かけの関係」が混ざる.</p>
+<p>交絡の影響を取り除くには, 交絡因子を<strong>調整する</strong> (adjust for, control for) 必要がある.
+調整するとは, 「交絡因子の値が同じ人どうしで, 処置群と対照群を比べる」ことである.
+その方法には, 交絡因子を回帰の説明変数に加える (後の「回帰による調整」), 層別する (交絡因子の値ごとにグループに分けて比べ, 平均する), マッチングや重み付けを行う (次章の傾向スコア) などがある.
+「調整する = 回帰の説明変数に入れる」だけではないことに注意する.</p>
+<p>変数間の因果関係を矢印で表した図を, <strong>DAG</strong> (有向非巡回グラフ, directed acyclic graph) と呼ぶ.
+DAG を描くと, どの変数を調整すべきか (すべきでないか) を整理できる.</p>
+<p><img src="_main_files/figure-html/unnamed-chunk-180-1.png" alt="" width="75%" /></p>
+<ul>
+<li><strong>交絡因子</strong>: 調整する (説明変数に入れる, 層別する, など).</li>
+<li><strong>中間変数</strong> (mediator): 処置の結果として変化し, 結果に影響する変数. 処置の総効果を知りたいなら, 調整してはいけない (効果の一部を消してしまう).</li>
+<li><strong>合流点</strong> (collider): 処置と結果の両方から影響を受ける変数. 調整すると, もともとなかった見かけの関係が生じる.</li>
+</ul>
+<p>「関係のありそうな変数は全部入れる」のではなく, 処置より前に決まっている交絡因子を調整するのが原則である.</p>
+</div>
+<div id="因果効果を推定するための仮定" class="section level3 unnumbered hasAnchor">
+<h3>因果効果を推定するための仮定<a href="因果推論-1.html#因果効果を推定するための仮定" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>観察データから因果効果を推定するには, 次の仮定が必要である.</p>
+<ul>
+<li><strong>条件付き独立性</strong> (無視可能性, 交絡なし): 観測された交絡因子 <span class="math inline">\(X\)</span> が同じ人どうしでは, 処置の有無は潜在結果と独立 (<span class="math inline">\(\{Y(1), Y(0)\} \perp D \mid X\)</span>).
+すなわち, 必要な交絡因子はすべて観測されている.</li>
+<li><strong>共通サポート</strong> (overlap): どの <span class="math inline">\(X\)</span> の値の人にも, 処置を受ける人と受けない人の両方がいる (<span class="math inline">\(0 &lt; P(D=1 \mid X) &lt; 1\)</span>).</li>
+</ul>
+<p>条件付き独立性はデータからは検証できない. 「観測されない交絡因子 (投資への関心など) はないか」を, 分析の対象についての知識に基づいて考える必要がある.</p>
+</div>
+<div id="データ-投資セミナーの効果-観察データ-仮想データ" class="section level3 unnumbered hasAnchor">
+<h3>データ: 投資セミナーの効果 (観察データ, 仮想データ)<a href="因果推論-1.html#データ-投資セミナーの効果-観察データ-仮想データ" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<pre><code>- seminar_obs.csv, 3,000人
+  - seminar: 投資セミナーへの参加 (1/0) ← 本人が選ぶ (自己選択)
+  - invest: 翌年1年間の新規投資額 (万円)
+  - age: 年齢, income: 年収 (万円), fin_lit: 金融リテラシー (0〜10点), nisa: NISA 口座の有無 (1/0)
+※ 仮想データの「真の効果」(参加による投資額の増加) は +10万円</code></pre>
+<p><img src="_main_files/figure-html/unnamed-chunk-181-1.png" alt="" width="75%" /></p>
+<div class="sourceCode" id="cb354"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb354-1"><a href="因果推論-1.html#cb354-1" tabindex="-1"></a>obs <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;class/seminar_obs.csv&quot;</span>)</span>
+<span id="cb354-2"><a href="因果推論-1.html#cb354-2" tabindex="-1"></a></span>
+<span id="cb354-3"><a href="因果推論-1.html#cb354-3" tabindex="-1"></a><span class="co"># 単純比較 (ナイーブな推定)</span></span>
+<span id="cb354-4"><a href="因果推論-1.html#cb354-4" tabindex="-1"></a>obs <span class="sc">%&gt;%</span></span>
+<span id="cb354-5"><a href="因果推論-1.html#cb354-5" tabindex="-1"></a>  <span class="fu">group_by</span>(seminar) <span class="sc">%&gt;%</span></span>
+<span id="cb354-6"><a href="因果推論-1.html#cb354-6" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">invest =</span> <span class="fu">mean</span>(invest))</span>
+<span id="cb354-7"><a href="因果推論-1.html#cb354-7" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 3</span></span>
+<span id="cb354-8"><a href="因果推論-1.html#cb354-8" tabindex="-1"></a><span class="co">#&gt;   seminar     n invest</span></span>
+<span id="cb354-9"><a href="因果推論-1.html#cb354-9" tabindex="-1"></a><span class="co">#&gt;     &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;</span></span>
+<span id="cb354-10"><a href="因果推論-1.html#cb354-10" tabindex="-1"></a><span class="co">#&gt; 1       0  2176   50.7</span></span>
+<span id="cb354-11"><a href="因果推論-1.html#cb354-11" tabindex="-1"></a><span class="co">#&gt; 2       1   824   84.9</span></span>
+<span id="cb354-12"><a href="因果推論-1.html#cb354-12" tabindex="-1"></a>naive <span class="ot">&lt;-</span> <span class="fu">with</span>(obs, <span class="fu">mean</span>(invest[seminar <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(invest[seminar <span class="sc">==</span> <span class="dv">0</span>]))</span>
+<span id="cb354-13"><a href="因果推論-1.html#cb354-13" tabindex="-1"></a>naive</span>
+<span id="cb354-14"><a href="因果推論-1.html#cb354-14" tabindex="-1"></a><span class="co">#&gt; [1] 34.22961</span></span>
+<span id="cb354-15"><a href="因果推論-1.html#cb354-15" tabindex="-1"></a></span>
+<span id="cb354-16"><a href="因果推論-1.html#cb354-16" tabindex="-1"></a><span class="co"># 参加者と非参加者の属性の違い (交絡の確認)</span></span>
+<span id="cb354-17"><a href="因果推論-1.html#cb354-17" tabindex="-1"></a>obs <span class="sc">%&gt;%</span></span>
+<span id="cb354-18"><a href="因果推論-1.html#cb354-18" tabindex="-1"></a>  <span class="fu">group_by</span>(seminar) <span class="sc">%&gt;%</span></span>
+<span id="cb354-19"><a href="因果推論-1.html#cb354-19" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">age =</span> <span class="fu">mean</span>(age), <span class="at">income =</span> <span class="fu">mean</span>(income), <span class="at">fin_lit =</span> <span class="fu">mean</span>(fin_lit), <span class="at">nisa =</span> <span class="fu">mean</span>(nisa))</span>
+<span id="cb354-20"><a href="因果推論-1.html#cb354-20" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 5</span></span>
+<span id="cb354-21"><a href="因果推論-1.html#cb354-21" tabindex="-1"></a><span class="co">#&gt;   seminar   age income fin_lit  nisa</span></span>
+<span id="cb354-22"><a href="因果推論-1.html#cb354-22" tabindex="-1"></a><span class="co">#&gt;     &lt;int&gt; &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb354-23"><a href="因果推論-1.html#cb354-23" tabindex="-1"></a><span class="co">#&gt; 1       0  46.8   535.    4.64 0.333</span></span>
+<span id="cb354-24"><a href="因果推論-1.html#cb354-24" tabindex="-1"></a><span class="co">#&gt; 2       1  50.0   756.    5.83 0.612</span></span></code></pre></div>
+<p>単純比較では, 参加者の投資額は非参加者より約34.2万円多く, 真の効果 (+10万円) よりずっと大きい.
+参加者は, 年収・金融リテラシーが高く, NISA 口座を持っている割合も高い. これらが交絡因子となっている.</p>
+</div>
+<div id="回帰による調整" class="section level3 unnumbered hasAnchor">
+<h3>回帰による調整<a href="因果推論-1.html#回帰による調整" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>交絡因子を説明変数に加えた回帰モデル
+<span class="math display">\[
+Y = \alpha + \tau D + \beta_1 X_1 + \cdots + \beta_k X_k + \varepsilon
+\]</span>
+では, <span class="math inline">\(\tau\)</span> は「交絡因子を同じに保ったときの, <span class="math inline">\(D\)</span> による <span class="math inline">\(Y\)</span> の差」を表す.</p>
+<div class="sourceCode" id="cb355"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb355-1"><a href="因果推論-1.html#cb355-1" tabindex="-1"></a>res_reg <span class="ot">&lt;-</span> <span class="fu">lm</span>(invest <span class="sc">~</span> seminar <span class="sc">+</span> age <span class="sc">+</span> income <span class="sc">+</span> fin_lit <span class="sc">+</span> nisa, <span class="at">data =</span> obs)</span>
+<span id="cb355-2"><a href="因果推論-1.html#cb355-2" tabindex="-1"></a><span class="fu">summary</span>(res_reg)</span>
+<span id="cb355-3"><a href="因果推論-1.html#cb355-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb355-4"><a href="因果推論-1.html#cb355-4" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
+<span id="cb355-5"><a href="因果推論-1.html#cb355-5" tabindex="-1"></a><span class="co">#&gt; lm(formula = invest ~ seminar + age + income + fin_lit + nisa, </span></span>
+<span id="cb355-6"><a href="因果推論-1.html#cb355-6" tabindex="-1"></a><span class="co">#&gt;     data = obs)</span></span>
+<span id="cb355-7"><a href="因果推論-1.html#cb355-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb355-8"><a href="因果推論-1.html#cb355-8" tabindex="-1"></a><span class="co">#&gt; Residuals:</span></span>
+<span id="cb355-9"><a href="因果推論-1.html#cb355-9" tabindex="-1"></a><span class="co">#&gt;     Min      1Q  Median      3Q     Max </span></span>
+<span id="cb355-10"><a href="因果推論-1.html#cb355-10" tabindex="-1"></a><span class="co">#&gt; -42.248  -8.025  -0.052   8.110  37.657 </span></span>
+<span id="cb355-11"><a href="因果推論-1.html#cb355-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb355-12"><a href="因果推論-1.html#cb355-12" tabindex="-1"></a><span class="co">#&gt; Coefficients:</span></span>
+<span id="cb355-13"><a href="因果推論-1.html#cb355-13" tabindex="-1"></a><span class="co">#&gt;               Estimate Std. Error t value Pr(&gt;|t|)    </span></span>
+<span id="cb355-14"><a href="因果推論-1.html#cb355-14" tabindex="-1"></a><span class="co">#&gt; (Intercept) -27.427495   1.267441  -21.64   &lt;2e-16 ***</span></span>
+<span id="cb355-15"><a href="因果推論-1.html#cb355-15" tabindex="-1"></a><span class="co">#&gt; seminar      10.492761   0.570688   18.39   &lt;2e-16 ***</span></span>
+<span id="cb355-16"><a href="因果推論-1.html#cb355-16" tabindex="-1"></a><span class="co">#&gt; age           0.404125   0.019159   21.09   &lt;2e-16 ***</span></span>
+<span id="cb355-17"><a href="因果推論-1.html#cb355-17" tabindex="-1"></a><span class="co">#&gt; income        0.059904   0.001002   59.77   &lt;2e-16 ***</span></span>
+<span id="cb355-18"><a href="因果推論-1.html#cb355-18" tabindex="-1"></a><span class="co">#&gt; fin_lit       5.039666   0.118009   42.71   &lt;2e-16 ***</span></span>
+<span id="cb355-19"><a href="因果推論-1.html#cb355-19" tabindex="-1"></a><span class="co">#&gt; nisa         11.430543   0.481961   23.72   &lt;2e-16 ***</span></span>
+<span id="cb355-20"><a href="因果推論-1.html#cb355-20" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb355-21"><a href="因果推論-1.html#cb355-21" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span>
+<span id="cb355-22"><a href="因果推論-1.html#cb355-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb355-23"><a href="因果推論-1.html#cb355-23" tabindex="-1"></a><span class="co">#&gt; Residual standard error: 12.05 on 2994 degrees of freedom</span></span>
+<span id="cb355-24"><a href="因果推論-1.html#cb355-24" tabindex="-1"></a><span class="co">#&gt; Multiple R-squared:  0.7963, Adjusted R-squared:  0.796 </span></span>
+<span id="cb355-25"><a href="因果推論-1.html#cb355-25" tabindex="-1"></a><span class="co">#&gt; F-statistic:  2341 on 5 and 2994 DF,  p-value: &lt; 2.2e-16</span></span>
+<span id="cb355-26"><a href="因果推論-1.html#cb355-26" tabindex="-1"></a><span class="fu">coef</span>(res_reg)[<span class="st">&quot;seminar&quot;</span>]</span>
+<span id="cb355-27"><a href="因果推論-1.html#cb355-27" tabindex="-1"></a><span class="co">#&gt;  seminar </span></span>
+<span id="cb355-28"><a href="因果推論-1.html#cb355-28" tabindex="-1"></a><span class="co">#&gt; 10.49276</span></span></code></pre></div>
+<p>交絡因子を調整すると, 推定値は約10.5万円となり, 真の効果に近づいた.</p>
+<p>回帰による調整の注意点:</p>
+<ul>
+<li>必要な交絡因子が入っていないと, バイアスが残る (欠落変数バイアス<a href="#fn10" class="footnote-ref" id="fnref10"><sup>10</sup></a>).</li>
+<li>交絡因子と <span class="math inline">\(Y\)</span> の関係を線形と仮定している. 非線形な関係や交互作用があると, 調整が不十分になりうる.</li>
+<li>処置群と対照群で <span class="math inline">\(X\)</span> の分布が大きく違うと, モデルの外挿<a href="#fn11" class="footnote-ref" id="fnref11"><sup>11</sup></a>に頼ることになる.</li>
+<li><code>seminar</code> 以外の係数 (年収などの係数) を, 因果効果と解釈してはいけない.</li>
+</ul>
+<p><strong>RCT の回帰との違い</strong>: この回帰式は, RCT の節の <code>lm(start ~ treat + age + income + fin_lit)</code> と同じ形をしている.
+同じデータに同じ式を当てはめれば, 計算結果も同じになる (回帰分析は, データがどのように集められたかを知らない).
+違うのは, 処置の係数を因果効果と解釈できる<strong>根拠</strong>である.</p>
+<ul>
+<li>RCT: 処置は無作為に割り当てられており, 観測されない要因も含めて, 個人の属性と無関係に決まっている. これは仮定ではなく, 実験の設計によって保証されている. そのため, 処置の係数は, 共変量を入れても入れなくても, また回帰式の形 (線形性など) が正しくなくても, ATE の推定値となる.</li>
+<li>観察データ: 処置の係数を因果効果と解釈できるのは, (1) 必要な交絡因子がすべてモデルに入っており, (2) 回帰式の形が正しい場合に限られる. (1) はデータからは検証できないので, 結論は「これらの仮定が正しければ」という条件付きのものになる.</li>
+</ul>
+<p>つまり, 因果効果と解釈できるかどうかを決めるのは, 回帰式の形ではなく, <strong>処置がどのように決まったか</strong> (研究の設計) である. 詳しくは, 検定で有意になったときの結論の述べ方も含めて, 本章末の<a href="因果推論-1.html#note-design">技術的補足 B</a>を参照.</p>
+<p>観察データで交絡を調整するもう一つの方法である傾向スコアと, 処置の前後のデータを使う差の差分析 (DiD) は, 次章で扱う.</p>
+</div>
+</div>
+<div id="技術的補足" class="section level2 hasAnchor" number="13.4">
+<h2><span class="header-section-number">13.4</span> 技術的補足<a href="因果推論-1.html#技術的補足" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>本文の補足として, やや技術的な内容をまとめる.</p>
+<div id="note-onesided" class="section level3 unnumbered hasAnchor">
+<h3>A. 片側検定と両側検定<a href="因果推論-1.html#note-onesided" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>対立仮説を「効果 &gt; 0」とする<strong>片側検定</strong>が, RCT で使われることもある.
+例えば, 臨床試験で新薬が既存薬より優れていること (優越性) や, 劣っていないこと (非劣性) を示す場合や, Web の A/B テストで「改善したときだけ新しい施策を採用する」と決めている場合である.</p>
+<p>それでも, 因果推論では両側検定が標準的に用いられる. 主な理由は次のとおりである.</p>
+<ol style="list-style-type: decimal">
+<li><strong>逆方向の効果を見逃さないため</strong>: 施策が逆効果になることもある. 片側検定 (効果 &gt; 0) では, 逆方向にどれだけ大きな差が出ても「有意でない」で終わってしまう.</li>
+<li><strong>事後に片側を選ぶと, 実質的な有意水準が倍になるため</strong>: データを見てから都合のよい方向を選ぶと, 有意水準 5% のつもりが実質 10% になる. 片側検定を使うなら, 方向と有意水準をデータを見る前に決めておく必要がある. 臨床試験の国際的な指針 (ICH E9) では, 片側検定の有意水準を 2.5% (両側 5% と同じ厳しさ) とするのが標準である.</li>
+<li><strong>効果の大きさの推定を重視するため</strong>: 因果推論では, 「効果があるか」の検定より, 「効果がどれくらいか」の推定 (点推定と信頼区間) が重視される. 信頼区間は通常, 両側 95% で示す.</li>
+</ol>
+<p><code>summary(lm())</code> が表示する p 値は両側検定のものだが, 片側検定ができないわけではない.
+推定値の符号が対立仮説の向きと一致していれば, 片側検定の p 値は両側検定の p 値の半分になる.
+つまり, 両側検定を用いる理由は, 上の 1〜3 であって, 「<code>lm()</code> が両側検定の p 値を表示するから」ではない.</p>
+<p>R で片側検定を行うときは, 差の向きに注意する.
+<code>t.test(start ~ treat)</code> は「<code>treat</code> = 0 の平均 − <code>treat</code> = 1 の平均」, すなわち「対照群 − 処置群」を検定する.
+そのため, 「処置群の方が大きい」を対立仮説にするには <code>alternative = "less"</code> を指定する (<code>"greater"</code> とすると逆向きの検定になる).</p>
+<div class="sourceCode" id="cb356"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb356-1"><a href="因果推論-1.html#cb356-1" tabindex="-1"></a><span class="fu">t.test</span>(start <span class="sc">~</span> treat, <span class="at">data =</span> rct, <span class="at">alternative =</span> <span class="st">&quot;less&quot;</span>)<span class="sc">$</span>p.value  <span class="co"># 対照群 − 処置群 &lt; 0</span></span>
+<span id="cb356-2"><a href="因果推論-1.html#cb356-2" tabindex="-1"></a><span class="co">#&gt; [1] 1.936393e-06</span></span>
+<span id="cb356-3"><a href="因果推論-1.html#cb356-3" tabindex="-1"></a><span class="fu">t.test</span>(rct<span class="sc">$</span>start[rct<span class="sc">$</span>treat <span class="sc">==</span> <span class="dv">1</span>], rct<span class="sc">$</span>start[rct<span class="sc">$</span>treat <span class="sc">==</span> <span class="dv">0</span>], <span class="at">alternative =</span> <span class="st">&quot;greater&quot;</span>)<span class="sc">$</span>p.value  <span class="co"># 処置群 − 対照群 &gt; 0 (同じ検定)</span></span>
+<span id="cb356-4"><a href="因果推論-1.html#cb356-4" tabindex="-1"></a><span class="co">#&gt; [1] 1.936393e-06</span></span>
+<span id="cb356-5"><a href="因果推論-1.html#cb356-5" tabindex="-1"></a></span>
+<span id="cb356-6"><a href="因果推論-1.html#cb356-6" tabindex="-1"></a><span class="co"># lm() の係数についての片側検定の p 値</span></span>
+<span id="cb356-7"><a href="因果推論-1.html#cb356-7" tabindex="-1"></a>res_rct <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="fu">lm</span>(start <span class="sc">~</span> treat, <span class="at">data =</span> rct))</span>
+<span id="cb356-8"><a href="因果推論-1.html#cb356-8" tabindex="-1"></a>t_val <span class="ot">&lt;-</span> res_rct<span class="sc">$</span>coefficients[<span class="st">&quot;treat&quot;</span>, <span class="st">&quot;t value&quot;</span>]</span>
+<span id="cb356-9"><a href="因果推論-1.html#cb356-9" tabindex="-1"></a><span class="fu">pt</span>(t_val, <span class="at">df =</span> res_rct<span class="sc">$</span>df[<span class="dv">2</span>], <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)  <span class="co"># 両側の p 値の半分</span></span>
+<span id="cb356-10"><a href="因果推論-1.html#cb356-10" tabindex="-1"></a><span class="co">#&gt; [1] 1.988501e-06</span></span></code></pre></div>
+</div>
+<div id="note-design" class="section level3 unnumbered hasAnchor">
+<h3>B. RCT と観察データ: 同じ回帰式, 異なる根拠<a href="因果推論-1.html#note-design" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><strong>RCT の場合</strong>. 無作為化により, <span class="math inline">\(\{Y(1), Y(0)\} \perp D\)</span> と, 共変量 <span class="math inline">\(X\)</span> と <span class="math inline">\(D\)</span> の独立が, 設計によって成り立つ.
+そのため, 処置の係数は, 共変量の有無にかかわらず ATE の推定値となり, 回帰式の形が正しくなくても一致性 (標本が大きくなると真の値に近づく性質) を失わない.
+共変量を加えた回帰については, 小標本ではわずかなバイアスが生じうること, 精度がかえって悪くなる場合や通常の標準誤差が正しくない場合があることが指摘された (Freedman, 2008).
+これに対し, 処置と (平均を引いた) 共変量の交互作用を加え, ロバスト標準誤差を用いれば, 大標本では精度が悪くならず, 標準誤差も適切に推定できることが示されている (Lin, 2013). 小標本のバイアスは, 標本が大きくなれば無視できる.
+したがって, RCT での結論は, どの共変量を入れたか, 回帰式の形が正しいかに, ほとんど依存しない.</p>
+<p><strong>観察データの場合</strong>. 処置の係数を ATE と解釈するには, 次の2つが必要である.</p>
+<ol style="list-style-type: decimal">
+<li>必要な交絡因子がすべてモデルに入っている (条件付き独立性). データからは検証できない. 観測されない交絡因子 (投資への関心など) があれば, バイアスが残る.</li>
+<li>回帰式の形が正しい. 正しくないと, 調整が不十分になる. さらに, 処置効果が人によって異なる場合, 処置の係数は ATE ではなく, <span class="math inline">\(X\)</span> ごとの効果を「その <span class="math inline">\(X\)</span> での処置の分散」で重み付けした平均になる (Angrist, 1998; Angrist and Pischke, 2009, 3章). つまり, 推定しているもの自体がずれる.</li>
+</ol>
+<p>したがって, 観察データでの結論は, 入れた変数と回帰式の形に依存し, 「これらの仮定が正しければ」という条件付きの主張になる.</p>
+<p><strong>データの表だけでは区別できない</strong>. 数値の並び (データの表) を見ても, それが RCT のデータか観察データかは分からない.
+区別できるのは, <strong>処置がどのように割り当てられたかについての知識</strong>だけである.
+RCT では割り当ての仕組みを分析者が知っており, 自ら管理している. 観察データでは, それが分からず, 推測するしかない.
+「強い解釈」と「弱い解釈」の違いは, ここから生まれる.</p>
+<p>両方に共通する注意点として, 共変量は処置より前に決まった変数に限る (RCT でも, 処置の後に決まる変数を入れると「悪いコントロール」になる).
+また, 共変量 (年齢, 年収など) の係数は, どちらの場合も因果効果とは解釈できない.
+観察データでは, 結論の弱さを補うために, 「観測されない交絡がどの程度強ければ結論が覆るか」を調べる<strong>感度分析</strong> (Rosenbaum の感度分析, E-value など) がよく用いられる.</p>
+<p><strong>検定で有意になったとき, 結論をどう述べるか</strong>. 処置の係数 <span class="math inline">\(\tau\)</span> について, 帰無仮説 <span class="math inline">\(\tau = 0\)</span> (RCT の平均の差の検定なら「平均の差 = 0」) が棄却されたとする.
+検定の結論そのものは, RCT でも観察データでも同じで, 「効果がゼロという仮説はデータと整合的でなく, 効果がある (<span class="math inline">\(\tau \neq 0\)</span>) と判断する (有意水準 5%)」である.
+「因果関係がないとは言えない」のように結論を弱めて言う必要はない. このような二重否定の言い方は, 帰無仮説を棄却できなかったときの「効果があるとは言えない」と同じく, 判断を保留する表現である. 帰無仮説を棄却したときにこの表現を使うと, 得られた証拠を過小に伝えてしまうおそれがある.</p>
+<p>RCT と観察データで違いが出るのは, 検定の結論そのものではなく, その結論を<strong>因果効果についての結論として読める根拠</strong>である.</p>
+<ul>
+<li><strong>RCT</strong>: 無作為化そのものが根拠になる. 「(この集団で) 平均的な因果効果があると判断できる」と述べてよい.</li>
+<li><strong>観察データ</strong>: 根拠は, データからは検証できない仮定である. 「必要な交絡因子をすべて調整できている (かつ, 回帰式の形が正しい) という仮定の下で, 平均的な因果効果があると判断できる」と述べ, その仮定がどの程度もっともらしいか, 感度分析で仮定が崩れたときに結論がどう変わるかを合わせて示す.</li>
+</ul>
+<blockquote>
+<p><strong>要点</strong>: 慎重さは, 検定の結論そのものを弱めることで示すのではなく, <strong>どのような前提の下での結論かを添える</strong>ことで示す.</p>
+</blockquote>
+<p>どちらの場合にも共通して, 次の点は添えておくと良い.</p>
+<ol style="list-style-type: decimal">
+<li>検定は統計的な判断であり, p 値は「帰無仮説が正しい確率」ではない. 有意水準 5% なら, 効果が本当はゼロでも 5% の確率で棄却してしまう (第1種の過誤).</li>
+<li>推定しているのは<strong>平均的な</strong>効果 (ATE や ATT) であり, 個々人について因果関係があるとは限らない. また, 分析した集団・時期以外にも当てはまるか (外的妥当性) は別に検討が必要である.</li>
+<li>有意であることと, 効果が実務的に意味のある大きさであることは別である. 効果の大きさは, 推定値と信頼区間で判断する.</li>
+</ol>
+<p><strong>技術的補足の参考文献</strong></p>
+<ul>
+<li>Angrist, J. D. (1998) Estimating the labor market impact of voluntary military service using social security data on military applicants, <em>Econometrica</em>, 66(2), 249–288.</li>
+<li>Freedman, D. A. (2008) On regression adjustments to experimental data, <em>Advances in Applied Mathematics</em>, 40(2), 180–193.</li>
+<li>Lin, W. (2013) Agnostic notes on regression adjustments to experimental data: Reexamining Freedman’s critique, <em>Annals of Applied Statistics</em>, 7(1), 295–318.</li>
+</ul>
+<!-- 章末注のタイトル: 章の末尾にまとめて表示される脚注の前に「章末注」の見出しを入れる (公開サイトは章ごとのページなので, 脚注はこの章のページの末尾に置かれる) -->
+<script>
+(function () {
+  function addTitle() {
+    document.querySelectorAll(".footnotes").forEach(function (f) {
+      if (f.querySelector(".footnotes-title")) return;
+      var h = document.createElement("h4");
+      h.textContent = "章末注";
+      h.className = "footnotes-title";
+      var hr = f.querySelector("hr");
+      if (hr) { hr.insertAdjacentElement("afterend", h); } else { f.prepend(h); }
+    });
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", addTitle); } else { addTitle(); }
+})();
+</script>
+
+</div>
+</div>
+</div>
+<div class="footnotes">
+<hr />
+<ol start="1">
+<li id="fn1"><p><span class="math inline">\(E[\cdot]\)</span> は<strong>期待値</strong> (母集団での平均) を表す記号である. <span class="math inline">\(E[Y \mid D = 1]\)</span> のように縦棒 <span class="math inline">\(\mid\)</span> の右に条件を書くと, 「<span class="math inline">\(D = 1\)</span> の人たちに限った平均」(条件付き期待値) を表す. 本章では, 「平均」と読み替えて差し支えない.<a href="因果推論-1.html#fnref1" class="footnote-back">↩︎</a></p></li>
+<li id="fn2"><p><strong>処置群</strong>: 処置を受けたグループ (例: セミナーの参加者). <strong>対照群</strong> (コントロール群): 処置を受けなかったグループ (例: 非参加者).<a href="因果推論-1.html#fnref2" class="footnote-back">↩︎</a></p></li>
+<li id="fn3"><p>記号 <span class="math inline">\(\perp\)</span> は「独立」, すなわち一方の値を知っても, もう一方の分布 (起こりやすさ) が変わらないことを表す. <span class="math inline">\(\{Y(1), Y(0)\} \perp D\)</span> は, 処置を受けるかどうかが, その人の潜在結果 (処置を受けた場合・受けなかった場合の結果) と無関係に決まっていることを意味する. 後に出てくる <span class="math inline">\(\{Y(1), Y(0)\} \perp D \mid X\)</span> のように <span class="math inline">\(\mid X\)</span> が付くと, 「<span class="math inline">\(X\)</span> が同じ人どうしでは」独立, という意味になる.<a href="因果推論-1.html#fnref3" class="footnote-back">↩︎</a></p></li>
+<li id="fn4"><p><code>t.test()</code> の初期設定は <strong>Welch の t 検定</strong> (2群の分散が等しいことを仮定しない) である. 一方, <code>lm()</code> の係数の t 検定は, 2群の分散が等しいと仮定した t 検定 (<code>t.test(start ~ treat, data = rct, var.equal = TRUE)</code>) に一致する. 推定値 (平均の差) は同じで, t 値・p 値はわずかに異なりうるが, ここでは各群2,000人なので実質的に同じである.<a href="因果推論-1.html#fnref4" class="footnote-back">↩︎</a></p></li>
+<li id="fn5"><p><strong>共変量</strong>: 処置より前から決まっている, 個人の属性などの変数 (ここでは年齢, 年収, 金融リテラシー). 回帰分析の説明変数のうち, 関心の対象である処置以外のもの, と考えてよい.<a href="因果推論-1.html#fnref5" class="footnote-back">↩︎</a></p></li>
+<li id="fn6"><p><strong>標準誤差</strong>: 推定値のばらつき (不確かさ) の大きさ. 回帰分析の出力の <code>Std. Error</code> の列に表示される. 小さいほど推定の精度が高い.<a href="因果推論-1.html#fnref6" class="footnote-back">↩︎</a></p></li>
+<li id="fn7"><p>外的妥当性は「一般化可能性」とも言う. 対になる概念は<strong>内的妥当性</strong> (internal validity) で, その実験の中で因果効果を正しく推定できているか, を指す. RCT は内的妥当性が高いが, 外的妥当性は別に検討する必要がある.<a href="因果推論-1.html#fnref7" class="footnote-back">↩︎</a></p></li>
+<li id="fn8"><p>ここでの「コンプライアンス」は, 割り当てられた処置に従うこと (遵守) を意味し, ビジネスでいう「法令遵守」の意味ではない. 医療では, 服薬の指示を守ることを<strong>アドヒアランス</strong>と呼び, 意味が近い. ノンコンプライアンスがあるとき, 割り当てに基づいて2群を比べた効果を <strong>ITT 効果</strong> (intention-to-treat effect, 割り当ての効果) と呼ぶ. 割り当てどおりに処置を受ける人 (コンプライアー) にとっての処置の効果は, 割り当てを操作変数とする操作変数法で推定できる.<a href="因果推論-1.html#fnref8" class="footnote-back">↩︎</a></p></li>
+<li id="fn9"><p><strong>自己選択</strong>: 処置を受けるかどうかを, 本人が自分で選ぶこと. 選ぶ人と選ばない人は, もともと属性が違うことが多い.<a href="因果推論-1.html#fnref9" class="footnote-back">↩︎</a></p></li>
+<li id="fn10"><p><strong>欠落変数バイアス</strong>: モデルに入れるべき変数 (ここでは交絡因子) を入れなかったために, 残りの変数の係数に生じる偏り.<a href="因果推論-1.html#fnref10" class="footnote-back">↩︎</a></p></li>
+<li id="fn11"><p><strong>外挿</strong>: データのない範囲で, モデルの式を延長して値を求めること. ここでは, 処置群とよく似た対照群の人がほとんどいない領域で, 回帰式に頼って比べることを指す.<a href="因果推論-1.html#fnref11" class="footnote-back">↩︎</a></p></li>
+</ol>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="クラスター分析.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="因果推論-2.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
